@@ -5,6 +5,7 @@ import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import PWAProvider from "@/components/PWAProvider";
 
 // Code-split heavy Voice & Chat AI packaging consultant for instant initial page render
 const AIAgentConsultant = dynamic(() => import("@/components/AIAgentConsultant"), {
@@ -25,19 +26,39 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
-
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
   userScalable: true,
-  themeColor: "#0c0a09",
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#011C6B" },
+    { media: "(prefers-color-scheme: dark)", color: "#03153B" },
+  ],
 };
 
 export const metadata: Metadata = {
+  applicationName: "Executive Packs",
   title: "Executive Packs | Custom Packaging Manufacturer",
-  description: "Factory-direct custom packaging: Home & Kitchen boxes, E-commerce mailers, Heavy-duty cartons, Jars & Bottles, Wooden baskets, and ThermoCool insulation.",
+  description:
+    "Factory-direct custom packaging: Bakery boxes, rigid luxury boxes, carry bags, e-commerce mailers, and custom cartons with direct WhatsApp ordering.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Executive Packs",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: {
+    telephone: true,
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192x192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512x512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export default function RootLayout({
@@ -47,16 +68,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${plusJakarta.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
-      <body className="antialiased selection:bg-amber-100 selection:text-amber-900" suppressHydrationWarning>
+      <body className="antialiased selection:bg-sky-200 selection:text-[#00184F]" suppressHydrationWarning>
         {children}
-        {/* Global Floating WhatsApp Support Button (Above Mobile Nav) */}
-        <WhatsAppButton />
-        {/* Global Voice & Chat AI Packaging Consultant Agent (Above Mobile Nav) */}
-        <Suspense fallback={null}>
-          <AIAgentConsultant />
-        </Suspense>
-        {/* Native App-Style Bottom Navigation for Mobile Devices */}
-        <MobileBottomNav />
+        <div className="print:hidden">
+          <Suspense fallback={null}>
+            <PWAProvider />
+          </Suspense>
+          {/* Global Floating WhatsApp Support Button (Above Mobile Nav) */}
+          <WhatsAppButton />
+          {/* Global Voice & Chat AI Packaging Consultant Agent (Above Mobile Nav) */}
+          <Suspense fallback={null}>
+            <AIAgentConsultant />
+          </Suspense>
+          {/* Native App-Style Bottom Navigation for Mobile Devices */}
+          <MobileBottomNav />
+        </div>
       </body>
     </html>
   );

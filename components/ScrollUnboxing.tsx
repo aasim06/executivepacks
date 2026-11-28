@@ -269,25 +269,25 @@ export default function ScrollUnboxing() {
   const containerHeightClass = speedMode === 'turbo' ? 'h-[110vh] sm:h-[135vh]' : 'h-[120vh] sm:h-[175vh]';
 
   return (
-    <section ref={containerRef} id="unboxing-section" className={`relative ${containerHeightClass} bg-[#eae5dc] transition-all`}>
-      <div className="sticky top-14 sm:top-0 left-0 w-full h-[calc(100vh-56px)] sm:h-screen overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_50%,#faf8f5_0%,#eae4d8_100%)]">
+    <section ref={containerRef} id="unboxing-section" className={`relative ${containerHeightClass} bg-[#EEF4FF] transition-all`}>
+      <div className="sticky top-14 sm:top-0 left-0 w-full h-[calc(100vh-56px)] sm:h-screen overflow-hidden flex items-center justify-center bg-[radial-gradient(circle_at_50%_50%,#F8FAFF_0%,#E2EEFF_100%)]">
         
         {/* Top HUD Status Bar */}
         <div className="hidden sm:flex absolute top-16 sm:top-24 left-3 right-3 sm:left-4 sm:right-4 max-w-6xl mx-auto items-center justify-between pointer-events-none z-20">
           
           {/* Status Label */}
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/90 backdrop-blur-md border border-white/50 shadow-xs pointer-events-auto max-w-[70vw] sm:max-w-none truncate">
-            <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b] shrink-0"></span>
-            <span className="text-[11px] sm:text-xs font-bold text-stone-900 tracking-tight truncate">{stageLabel}</span>
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-xs pointer-events-auto max-w-[70vw] sm:max-w-none truncate">
+            <span className="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full bg-[#0058D4] shadow-[0_0_8px_#3CD4FB] shrink-0"></span>
+            <span className="text-[11px] sm:text-xs font-bold text-[#041238] tracking-tight truncate">{stageLabel}</span>
           </div>
 
           {/* Quick HUD Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
-            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-white/50 shadow-xs flex flex-col items-end">
-              <span className="font-mono text-xs sm:text-sm font-extrabold text-amber-900 leading-none">
+            <div className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-xs flex flex-col items-end">
+              <span className="font-mono text-xs sm:text-sm font-extrabold text-[#0039A2] leading-none">
                 {Math.round(progress * 100)}%
               </span>
-              <span className="text-[8px] sm:text-[9px] font-bold text-stone-500 tracking-wider">UNBOXED</span>
+              <span className="text-[8px] sm:text-[9px] font-bold text-slate-500 tracking-wider">UNBOXED</span>
             </div>
           </div>
 
@@ -300,18 +300,18 @@ export default function ScrollUnboxing() {
 
         {/* Floating Annotations */}
         {progress < 0.25 && (
-          <div className="hidden sm:block absolute bottom-16 sm:bottom-auto sm:top-[32%] left-3 right-3 sm:left-14 sm:right-auto sm:max-w-xs p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/50 shadow-xl transition-all animate-fade-in pointer-events-none z-20">
-            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-700 tracking-wider uppercase">01 / SEALED</span>
-            <h4 className="font-extrabold text-stone-900 text-xs sm:text-sm mt-0.5">Interlocking Gable Handle</h4>
-            <p className="text-[11px] sm:text-xs text-stone-600 mt-1">Die-cut handle tabs lock securely without adhesive tape. 450 GSM eco-kraft.</p>
+          <div className="hidden sm:block absolute bottom-16 sm:bottom-auto sm:top-[32%] left-3 right-3 sm:left-14 sm:right-auto sm:max-w-xs p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-xl transition-all animate-fade-in pointer-events-none z-20">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#0058D4] tracking-wider uppercase">01 / SEALED</span>
+            <h4 className="font-extrabold text-[#041238] text-xs sm:text-sm mt-0.5">Interlocking Gable Handle</h4>
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-1">Die-cut handle tabs lock securely without adhesive tape. 450 GSM eco-kraft.</p>
           </div>
         )}
 
         {progress > 0.75 && (
-          <div className="hidden sm:block absolute bottom-16 sm:bottom-28 left-3 right-3 sm:left-auto sm:right-14 sm:max-w-xs p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-white/50 shadow-xl transition-all animate-fade-in pointer-events-none z-20">
-            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-amber-700 tracking-wider uppercase">04 / REVEAL</span>
-            <h4 className="font-extrabold text-stone-900 text-xs sm:text-sm mt-0.5">Golden Interior Reveal</h4>
-            <p className="text-[11px] sm:text-xs text-stone-600 mt-1">Gable flaps rest fully open to reveal the product inside under warm ambient light.</p>
+          <div className="hidden sm:block absolute bottom-16 sm:bottom-28 left-3 right-3 sm:left-auto sm:right-14 sm:max-w-xs p-3.5 sm:p-4 rounded-2xl bg-white/90 backdrop-blur-md border border-[#BAE6FD] shadow-xl transition-all animate-fade-in pointer-events-none z-20">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#0058D4] tracking-wider uppercase">04 / REVEAL</span>
+            <h4 className="font-extrabold text-[#041238] text-xs sm:text-sm mt-0.5">Signature Interior Reveal</h4>
+            <p className="text-[11px] sm:text-xs text-slate-600 mt-1">Gable flaps rest fully open to reveal the product inside under studio ambient light.</p>
           </div>
         )}
 

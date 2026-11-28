@@ -8,11 +8,6 @@ import {
   BookOpen, 
   ArrowRight, 
   Clock, 
-  Sparkles, 
-  ShieldCheck, 
-  Layers, 
-  Package, 
-  Calendar,
   CheckCircle2
 } from 'lucide-react';
 
@@ -23,7 +18,7 @@ const BLOG_ARTICLES = [
     category: 'Food & Beverage',
     readTime: '6 min read',
     date: 'November 2026',
-    image: '/products/Custom-Printed-Frozen-Food-Boxes.webp',
+    image: '/products/ep/bakery-1.jpg',
     excerpt: 'Discover why food-grade barrier coatings, non-toxic soy inks, and FSC-certified virgin kraft are critical for takeout, bakery, and frozen food brands.',
     highlights: ['Food-Grade Virgin Kraft vs Recycled', 'Grease & Moisture Barrier Liners', 'FDA & Halal Food Packaging Compliance'],
   },
@@ -33,7 +28,7 @@ const BLOG_ARTICLES = [
     category: 'Materials & Engineering',
     readTime: '5 min read',
     date: 'October 2026',
-    image: '/products/kraft-boxes-wholesale.webp',
+    image: '/products/ep/hanger-5.jpg',
     excerpt: 'A comprehensive technical comparison between raw eco brown kraft and ultra-white SBS virgin paperboard for cosmetic, retail, and luxury packaging.',
     highlights: ['Burst Strength & GSM Comparison', 'Offset Color Fidelity & Foil Hot Stamping', 'Eco Sustainability & Recyclability'],
   },
@@ -43,7 +38,7 @@ const BLOG_ARTICLES = [
     category: 'Printing Technology',
     readTime: '7 min read',
     date: 'October 2026',
-    image: '/products/Custom-Printed-Lipstick-Boxes-1.webp',
+    image: '/products/ep/electric-1.jpg',
     excerpt: 'When to choose HP Indigo Digital printing for short runs versus Heidelberg CMYK Offset printing for high-volume wholesale packaging runs.',
     highlights: ['Per-Unit Cost Curves at 250 vs 10,000 units', 'Metallic Foil & Spot UV Lamination', 'Color Matching & Pantones'],
   },
@@ -53,7 +48,7 @@ const BLOG_ARTICLES = [
     category: 'Luxury Packaging',
     readTime: '8 min read',
     date: 'September 2026',
-    image: '/products/Custom-rigid-gift-boxes-01.webp',
+    image: '/products/ep/rigid-1.jpg',
     excerpt: 'How leading perfumes, watches, and jewelry brands engineer magnetic closure rigid setup boxes with custom high-density EVA foam inserts.',
     highlights: ['1.5mm - 3.0mm Chipboard Structure', 'Magnetic Flap Closures & Velvet Inlays', 'Embossing, Debossing & Soft-Touch Matte'],
   },
@@ -63,86 +58,86 @@ const BLOG_ARTICLES = [
     category: 'E-Commerce Logistics',
     readTime: '5 min read',
     date: 'August 2026',
-    image: '/products/custom-mailer-boxes.webp',
+    image: '/products/ep/electric-2.jpg',
     excerpt: 'Roll-end tuck-front (RETF) corrugated mailer boxes provide optimal unboxing excitement while eliminating courier damage during parcel transit.',
     highlights: ['E-Flute vs B-Flute Structural Rigidity', 'Inside-Out Dual-Sided Printing', 'Self-Locking Dust Flaps & Peel-and-Seal'],
   },
   {
-    id: 'reducing-packaging-costs-wholesale',
-    title: '5 Proven Ways to Reduce B2B Packaging Production Costs by 30%',
-    category: 'Factory Pricing',
+    id: 'optimizing-packaging-production-efficiency',
+    title: '5 Proven Ways to Streamline B2B Packaging Production & Turnaround',
+    category: 'Factory Guide',
     readTime: '6 min read',
     date: 'July 2026',
-    image: '/products/cake-box-5.webp',
-    excerpt: 'Smart dieline nesting, standard board sheet optimization, and seasonal bulk ordering tips direct from our manufacturing production floor.',
-    highlights: ['Dieline Nesting on Sheet Layouts', 'Standard vs Custom Tooling Dies', 'Volume Tier Price Scaling'],
+    image: '/products/ep/bakery-4.jpg',
+    excerpt: 'Smart dieline nesting, standard board sheet optimization, and seasonal batch planning tips direct from our manufacturing production floor.',
+    highlights: ['Dieline Nesting on Sheet Layouts', 'Standard vs Custom Tooling Dies', 'Batch Production Scheduling'],
   },
 ];
 
 export default function BlogsPage() {
   return (
-    <div className="min-h-screen bg-[#faf8f5] text-stone-900 flex flex-col justify-between">
+    <div className="min-h-screen bg-[#F5F8FF] text-[#071330] flex flex-col justify-between selection:bg-sky-200 selection:text-[#00184F]">
       <Navbar />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-14 pb-16 sm:pb-24">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/90 text-amber-900 text-xs font-bold mb-3 border border-amber-200">
-            <BookOpen className="w-3.5 h-3.5 text-amber-800" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E6F4FF] text-[#0039A2] text-xs font-bold mb-3 border border-[#99D6FF]">
+            <BookOpen className="w-3.5 h-3.5 text-[#0058D4]" />
             <span>Executive Packs Packaging Knowledge Hub</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#041238] tracking-tight leading-tight">
             Packaging Engineering, Materials & Printing Insights
           </h1>
-          <p className="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">
             Expert guides, material comparisons, dieline structural analysis, and factory printing specifications from our 42+ years of manufacturing experience.
           </p>
         </div>
 
         {/* Featured Article Card */}
-        <div className="mb-12 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-sm hover:shadow-md transition">
+        <div className="mb-12 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm hover:shadow-md transition">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-6 relative aspect-16/10 rounded-2xl overflow-hidden bg-stone-100 border border-stone-200">
+            <div className="lg:col-span-6 relative aspect-16/10 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img 
                 src={BLOG_ARTICLES[0].image} 
                 alt={BLOG_ARTICLES[0].title}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900 text-white text-[11px] font-bold shadow-md">
+              <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#011C6B] text-white text-[11px] font-bold shadow-md border border-[#3CD4FB]/40">
                 Featured Guide
               </span>
             </div>
             <div className="lg:col-span-6 space-y-4">
-              <div className="flex items-center gap-3 text-xs text-stone-500 font-medium">
-                <span className="text-amber-800 font-bold uppercase tracking-wider">{BLOG_ARTICLES[0].category}</span>
+              <div className="flex items-center gap-3 text-xs text-slate-500 font-medium">
+                <span className="text-[#0058D4] font-bold uppercase tracking-wider">{BLOG_ARTICLES[0].category}</span>
                 <span>•</span>
                 <span className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {BLOG_ARTICLES[0].readTime}</span>
                 <span>•</span>
                 <span>{BLOG_ARTICLES[0].date}</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-900 leading-snug">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#041238] leading-snug">
                 {BLOG_ARTICLES[0].title}
               </h2>
-              <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 {BLOG_ARTICLES[0].excerpt}
               </p>
               <div className="space-y-2 pt-2">
                 {BLOG_ARTICLES[0].highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs font-semibold text-stone-700">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <div key={i} className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#0058D4] shrink-0" />
                     <span>{h}</span>
                   </div>
                 ))}
               </div>
-              <div className="pt-4 flex items-center gap-4">
+              <div className="pt-4 flex flex-wrap items-center gap-4">
                 <Link
                   href="/order"
-                  className="px-6 py-3 rounded-full bg-stone-900 hover:bg-amber-800 text-white font-bold text-xs uppercase tracking-wider transition flex items-center gap-2 shadow-sm"
+                  className="px-6 py-3 rounded-full bg-[#011C6B] hover:bg-[#0058D4] text-white font-bold text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap shrink-0"
                 >
                   <span>Request Custom Dieline Proof</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
                 </Link>
               </div>
             </div>
@@ -154,45 +149,45 @@ export default function BlogsPage() {
           {BLOG_ARTICLES.slice(1).map((article) => (
             <div 
               key={article.id}
-              className="bg-white rounded-2xl overflow-hidden border border-stone-200/90 shadow-xs hover:shadow-md transition flex flex-col"
+              className="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#93C5FD] shadow-xs hover:shadow-md transition flex flex-col"
             >
-              <div className="relative aspect-16/10 bg-stone-100 overflow-hidden">
+              <div className="relative aspect-16/10 bg-slate-100 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
                   src={article.image} 
                   alt={article.title}
                   className="w-full h-full object-cover hover:scale-105 transition duration-500"
                 />
-                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-stone-900 text-[10px] font-bold border border-stone-200 shadow-xs">
+                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 text-[#0039A2] text-[10px] font-bold border border-[#BAE6FD] shadow-xs">
                   {article.category}
                 </span>
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <div className="flex items-center gap-2 text-[11px] text-stone-500 font-medium mb-2">
-                    <Clock className="w-3 h-3 text-stone-400" />
+                  <div className="flex items-center gap-2 text-[11px] text-slate-500 font-medium mb-2">
+                    <Clock className="w-3 h-3 text-slate-400" />
                     <span>{article.readTime}</span>
                     <span>•</span>
                     <span>{article.date}</span>
                   </div>
-                  <h3 className="text-base font-extrabold text-stone-900 leading-snug">
+                  <h3 className="text-base font-extrabold text-[#041238] leading-snug">
                     {article.title}
                   </h3>
-                  <p className="text-xs text-stone-600 mt-2 line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-slate-600 mt-2 line-clamp-3 leading-relaxed">
                     {article.excerpt}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <Link
                     href={`/order`}
-                    className="text-xs font-bold text-amber-800 hover:text-amber-900 inline-flex items-center gap-1 group"
+                    className="text-xs font-bold text-[#0058D4] hover:text-[#0039A2] inline-flex items-center gap-1 group whitespace-nowrap shrink-0"
                   >
                     <span>Get Wholesale Quote</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
+                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition shrink-0" />
                   </Link>
-                  <span className="text-[10px] font-mono text-stone-400">EXECUTIVE B2B</span>
+                  <span className="text-[10px] font-mono text-slate-400 whitespace-nowrap shrink-0">EXECUTIVE B2B</span>
                 </div>
               </div>
             </div>

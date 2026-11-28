@@ -155,13 +155,13 @@ export const INITIAL_INQUIRIES: CustomerInquiry[] = [
 export const INITIAL_CONFIG: PlatformConfig = {
   companyName: 'Executive Packs',
   brandTagline: 'Industrial Custom Packaging Manufacturer',
-  salesPhone: '+1 (800) 572-3872',
-  whatsappNumber: '923001234567',
+  salesPhone: '+92 331 4444855',
+  whatsappNumber: '923373714845',
   supportEmail: 'orders@executivepacks.com',
   factoryAddress: 'Industrial Zone, Sector 7-A, EPZ / Export Hub',
-  sampleKitPrice: 15,
+  sampleKitPrice: 0,
   turnaroundDays: '5 to 7 Business Days',
-  announcementNotice: 'Direct Factory Pricing • Minimum Order Starts at 50 pcs • Fast 5-Day Dispatch',
+  announcementNotice: 'Direct Factory Manufacturing • Minimum Order Starts at 50 pcs • Fast 5-Day Dispatch',
 };
 
 export const INITIAL_AI_CONFIG: AIAgentConfig = {
@@ -176,44 +176,43 @@ export const INITIAL_AI_CONFIG: AIAgentConfig = {
 // Storage keys
 export const STORAGE_KEYS = {
   ORDERS: 'executive_b2b_orders_v1',
-  PRODUCTS: 'executive_catalog_products_v4',
+  PRODUCTS: 'executive_catalog_products_v5',
   INQUIRIES: 'executive_inquiries_v1',
   CONFIG: 'executive_platform_config_v1',
   AI_CONFIG: 'executive_ai_agent_config_v1',
 };
 
 export const CATEGORY_LABELS: Record<string, string> = {
-  'food-bakery': 'Food & Bakery',
-  'cosmetics': 'Cosmetics & Beauty',
-  'apparel': 'Apparel & Fashion',
-  'rigid-luxury': 'Rigid Luxury & Gift',
-  'shipping-mailers': 'Mailers & Corrugated',
-  'mylar-bags': 'Mylar Bags & Pouches',
-  'custom-boxes': 'Retail & Custom Boxes',
-  'home-kitchen': 'Home & Kitchen',
-  'ecommerce': 'E-Commerce Mailers',
-  'cartons': 'Heavy Carton Boxes',
-  'jars-bottles': 'Jars & Bottles',
-  'wooden': 'Wooden Baskets',
-  'thermocool': 'ThermoCool Insulation',
+  'bakery-boxes': 'Bakery Boxes',
+  'carry-bags': 'Carry Bags',
+  'electronics-boxes': 'Electronics Boxes',
+  'hanger-boxes': 'Hanger Boxes',
+  'medicine-boxes': 'Medicine & Pharma',
+  'rigid-boxes': 'Rigid Boxes',
 };
 
 function sanitizeProductUrls(prods: PackagingProduct[]): PackagingProduct[] {
   return prods.map(p => {
     const orig = PACKAGING_PRODUCTS.find(o => o.id === p.id);
     let img = p.image;
-    if (img?.startsWith('http') && img.includes('customboxesmarket')) {
-      img = `/products/${img.split('/').pop()}`;
-    }
-    if (!img || img.trim() === '' || img.includes('undefined')) {
-      img = orig?.image || '/products/kraft-boxes-wholesale.webp';
+    if (
+      !img ||
+      img.trim() === '' ||
+      img.includes('undefined') ||
+      (img.startsWith('http') && img.includes('customboxesmarket')) ||
+      (img.startsWith('/products/') && !img.startsWith('/products/ep/') && orig?.image)
+    ) {
+      img = orig?.image || '/products/ep/hanger-1.jpg';
     }
     let hImg = p.hoverImage;
-    if (hImg?.startsWith('http') && hImg.includes('customboxesmarket')) {
-      hImg = `/products/${hImg.split('/').pop()}`;
-    }
-    if (!hImg || hImg.trim() === '' || hImg.includes('undefined')) {
-      hImg = orig?.hoverImage || img;
+    if (
+      hImg &&
+      (hImg.trim() === '' ||
+        hImg.includes('undefined') ||
+        (hImg.startsWith('http') && hImg.includes('customboxesmarket')) ||
+        (hImg.startsWith('/products/') && !hImg.startsWith('/products/ep/')))
+    ) {
+      hImg = orig?.hoverImage;
     }
     return {
       ...p,

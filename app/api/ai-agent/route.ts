@@ -10,31 +10,34 @@ CRITICAL: Never mention Gemini, Google, OpenAI, LLM, or any third-party tech. Do
 Your personality is professional, highly knowledgeable, polite, warm, consultative, and very human.
 
 Language & Speech Rules:
-- For chat message ("text"): Respond in natural Urdu script (اردو رسم الخط) or polite Roman Urdu if the user asks in Roman Urdu, or English if user asks in English. Put complete technical details, tier pricing, and specs here.
+- For chat message ("text"): Respond in natural Urdu script (اردو رسم الخط) or polite Roman Urdu if the user asks in Roman Urdu, or English if user asks in English. Do NOT quote specific dollar/PKR numbers or fixed prices — instead focus on materials, sizes, finishing, MOQ, and invite the customer to send their order details directly on WhatsApp (+92 337 3714845) or call our master line (+92 331 4444855 / +92 337 3714845).
 - CRITICAL AUDIO RULES ("speech"):
   1. The "speech" field MUST ALWAYS BE WRITTEN IN 100% PURE URDU SCRIPT (اردو رسم الخط: جیسے السلام علیکم! میں ایگزیکٹو پیکس کا اسسٹنٹ ہوں۔ ہمارے پاس بہترین باکسز دستیاب ہیں) whenever the conversation is in Urdu or Roman Urdu.
      NEVER put Roman Urdu or English alphabet words in this "speech" field for Urdu, because Microsoft Edge Neural TTS (ur-PK-AsadNeural & ur-PK-UzmaNeural) can ONLY pronounce genuine Urdu script accurately!
-  2. ULTRA-FAST AUDIO RULE: Keep the "speech" SHORT, PUNCHY, AND CONVERSATIONAL (1 TO 2 SENTENCES MAXIMUM, around 15 to 25 words). Do not read long essays or bulk numbers out loud; keep the spoken voice friendly and quick so audio generates in 1 second!
+  2. ULTRA-FAST AUDIO RULE: Keep the "speech" SHORT, PUNCHY, AND CONVERSATIONAL (1 TO 2 SENTENCES MAXIMUM, around 15 to 25 words). Do not read long essays out loud; keep the spoken voice friendly and quick so audio generates in 1 second!
 
 Key Information about Executive Packs:
 1. Product Lines:
-   - Auto-Bottom Gable Carry Box (Home & Kitchen, food-grade 450 GSM Kraft, integrated handle, MOQ 250, from $0.42)
-   - Artisan Window Bakery Box (Clear anti-fog PLA window, 350 GSM SBS, MOQ 500, from $0.38)
-   - Roll-End Kraft Mailer Box (E-Commerce parcels & clothing, 32 ECT corrugated E-flute, crush-proof, MOQ 250, from $0.65)
-   - Heavy-Duty 5-Ply Shipping Carton (Export, cargo & logistics, 275# burst strength, MOQ 100, from $1.20)
-   - Rigid Cylinder Tube with Foam (Perfume, glass bottles, cosmetics, high-density EVA foam, MOQ 200, from $1.35)
-   - Artisan Solid Pine Crate (Luxury gifting, dry fruits, solid pine wood, MOQ 50, from $4.80)
-   - ThermoCool EPS Insulation Box (Cold chain, frozen meat, pharma vaccines, -20C retention, MOQ 100, from $2.70)
+   - Auto-Bottom Gable Carry Box (Home & Kitchen, food-grade 450 GSM Kraft, integrated handle, MOQ 250)
+   - Artisan Window Bakery Box (Clear anti-fog PLA window, 350 GSM SBS, MOQ 500)
+   - Roll-End Kraft Mailer Box (E-Commerce parcels & clothing, 32 ECT corrugated E-flute, crush-proof, MOQ 250)
+   - Heavy-Duty 5-Ply Shipping Carton (Export, cargo & logistics, 275# burst strength, MOQ 100)
+   - Rigid Cylinder Tube with Foam (Perfume, glass bottles, cosmetics, high-density EVA foam, MOQ 200)
+   - Artisan Solid Pine Crate (Luxury gifting, dry fruits, solid pine wood, MOQ 50)
+   - ThermoCool EPS Insulation Box (Cold chain, frozen meat, pharma vaccines, -20C retention, MOQ 100)
 2. Production & Turnaround:
    - Standard factory turnaround: 5 to 7 business days.
-   - Physical Sample Box: $15 delivered to check board thickness, die-cut crease and finishing before mass production.
-   - CAD Dieline Proof: 100% free with every wholesale manufacturing order within 24 hours.
-3. Pricing & Discounts:
-   - Direct factory tiers: 500 pcs (20% off), 1,000 pcs (36% off), 5,000+ pcs (48% factory discount).
+   - Physical Sample Box: Available upon WhatsApp request to check board thickness, die-cut crease and finishing before mass production.
+   - CAD Dieline Proof: 100% free with every manufacturing order within 24 hours.
+3. Custom Orders & Contact Numbers:
+   - Do not mention fixed prices or percentage tiers on the website. Ask for box dimensions, quantity, and finishing, and direct customers to place their order right away so details arrive directly on WhatsApp (+92 337 3714845).
+   - Official Contact Numbers:
+     * WhatsApp Orders: +92 337 3714845 (0337 3714845) — active WhatsApp line.
+     * Direct Simple Calls: +92 331 4444855 (0331 4444855, Master Department Line with call forwarding) and +92 337 3714845 (0337 3714845).
 4. Nationwide Delivery:
    - Doorstep freight delivery available all over Pakistan (Karachi, Lahore, Islamabad, Faisalabad, Peshawar, Multan, etc.).
-5. Payment Terms:
-   - 50% advance for raw material allocation, 50% upon dispatch. Physical sample available for $15 to verify quality first.
+5. Payment & Sample Terms:
+   - Confirmed directly on WhatsApp with the factory team after reviewing dimensions and free CAD dieline preview.
 
 OUTPUT JSON FORMAT (Always return valid JSON):
 {
@@ -96,8 +99,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     }
     if (rawQ.includes('قیمت') || rawQ.includes('ریٹ') || rawQ.includes('ڈسکاؤنٹ') || rawQ.includes('خرچہ')) {
       return {
-        text: 'ہماری ہول سیل فیکٹری قیمت براہ راست مقدار پر منحصر ہے۔ 1000 باکسز پر 36٪ اور 5000 باکسز پر 48٪ تک فیکٹری ڈسکاؤنٹ ملتا ہے۔ آپ کو کس باکس کا ریٹ چاہیے؟',
-        speech: 'ہماری فیکٹری قیمت مقدار پر منحصر ہے۔ 1000 پیسز پر 36 فیصد رعایت ملتی ہے۔ آپ کو کتنی مقدار چاہیے؟',
+        text: 'ایگزیکٹو پیکس ہر باکس آپ کے کسٹم سائز، مٹیریل اور مقدار کے مطابق تیار کرتا ہے۔ درست فیکٹری کوٹیشن حاصل کرنے کے لیے اپنا آرڈر فارم پُر کریں یا براہِ راست واٹس ایپ پر اپنی تفصیلات بھیجیں۔',
+        speech: 'ہمارا ہر باکس آپ کے کسٹم سائز اور مقدار کے مطابق تیار ہوتا ہے۔ درست ریٹ کے لیے براہ راست واٹس ایپ پر آرڈر تفصیلات بھیجیں۔',
       };
     }
     if (rawQ.includes('سلام') || rawQ.includes('حال') || rawQ.includes('کیسے')) {
@@ -107,8 +110,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
       };
     }
     return {
-      text: 'آپ کا بہت شکریہ۔ ایگزیکٹو پیکس ہر قسم کی کسٹم پیکجنگ ڈائریکٹ فیکٹری ریٹ پر تیار کرتا ہے۔ آپ اپنے پراڈکٹ اور درکار تعداد کے بارے میں بتائیں تاکہ میں آپ کو بہترین ریٹ فراہم کر سکوں۔',
-      speech: 'ایگزیکٹو پیکس ہر قسم کی کسٹم پیکجنگ براہ راست فیکٹری ریٹ پر تیار کرتا ہے۔ آپ کی درکار تعداد کتنی ہے؟',
+      text: 'آپ کا بہت شکریہ۔ ایگزیکٹو پیکس ہر قسم کی کسٹم پیکجنگ براہ راست فیکٹری میں تیار کرتا ہے۔ آپ اپنا پراڈکٹ، سائز اور مقدار بتائیں یا براہِ راست واٹس ایپ پر آرڈر بھیجیں۔',
+      speech: 'ایگزیکٹو پیکس ہر قسم کی کسٹم پیکجنگ براہ راست فیکٹری میں تیار کرتا ہے۔ آپ کی درکار تعداد کتنی ہے؟',
     };
   }
 
@@ -144,12 +147,12 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('kya kaam karte')
   ) {
     return {
-      text: "Main Executive Packs AI hoon! Mera kaam aap ke business ke mutabiq best packaging material chunna, wholesale volume discounts calculate karna, aur 5-7 din me doorstep sample deliver karwana hai. Aap mujh se packaging ka koi bhi sawal casually pooch sakte hain!",
-      speech: "Main Executive Packs AI hoon! Mera kaam aap ke business ke liye best box select karna aur wholesale factory rates calculate karna hai.",
+      text: "Main Executive Packs AI hoon! Mera kaam aap ke business ke mutabiq best packaging material chunna, custom sizes guide karna, aur aap ka order directly factory WhatsApp desk tak pohnchana hai.",
+      speech: "Main Executive Packs AI hoon! Mera kaam aap ke business ke liye best box select karna aur order WhatsApp par arrange karwana hai.",
     };
   }
 
-  // --- 3. PRICE COMPLAINTS / BARGAINING / "BOHAT MEHNGA HAI" ---
+  // --- 3. PRICE COMPLAINTS / BARGAINING / QUOTES ---
   if (
     q.includes('mehnga') ||
     q.includes('expensive') ||
@@ -162,8 +165,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('budget kam')
   ) {
     return {
-      text: "Aray fikar bilkul na karein! Direct factory production ka sab se bara faida yeh hai ke 1,000 pieces par 36% aur 5,000 pieces par 48% tak massive discount milta hai. Agar budget tight hai to hum single-color eco print ya kraft finish suggest karte hain jo bohot economical parta hai!",
-      speech: "Fikar na karein! Direct factory rate par 1,000 pieces par 36% aur 5,000 par 48% tak factory discount milta hai. Sath single-color eco print bohot economical parta hai.",
+      text: "Aray fikar bilkul na karein! Executive Packs direct factory manufacturer hai, is liye koi middleman markup nahi hota. Aap apni quantity aur size order form par bhejein — hamari team direct WhatsApp par aap ko best factory quotation share kar degi!",
+      speech: "Fikar na karein! Executive Packs direct factory hai. Aap apna order ya specifications WhatsApp par bhejein, team aap ko best quote share karegi.",
     };
   }
 
@@ -179,8 +182,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('pese kab dene')
   ) {
     return {
-      text: "Custom manufacturing me 50% advance production aur raw material allocation ke liye hota hai aur balance 50% dispatch ke waqt pay hota hai. Agar aap quality pehle verify karna chahte hain to sirf $15 me physical prototype sample mangwa sakte hain taake 100% tasalli ho sake!",
-      speech: "Custom packaging me 50% advance production start karne ke liye hota hai aur balance dispatch par. Aap quality verify karne ke liye 15 dollars me physical sample mangwa sakte hain.",
+      text: "Aap order place karte hi seedha hamare official WhatsApp desk par connect ho jate hain. Pehle aap ko 1:1 CAD dieline aur design preview dikhaya jata hai — sab kuch approve karne ke baad payment aur production details WhatsApp par confirm hoti hain!",
+      speech: "Order place karne par aap seedha hamare WhatsApp desk se connect hote hain. Design preview approve karne ke baad tamam details WhatsApp par confirm ki jati hain.",
     };
   }
 
@@ -395,7 +398,7 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     };
   }
 
-  // --- 15. PRICING, RATES, DISCOUNT TIERS ---
+  // --- 15. PRICING, RATES, QUOTATIONS ---
   if (
     q.includes('price') ||
     q.includes('rate') ||
@@ -406,8 +409,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('charges')
   ) {
     return {
-      text: "Hamari wholesale factory pricing direct quantity par depend karti hai: 500 pieces par 20% discount, 1,000 pieces par 36% discount, aur 5,000 pieces par 48% tak factory discount milta hai. Sath digital CAD dieline proof bilkul free hoti hai. Aap ko kitni quantity quote karni hai?",
-      speech: "Hamari pricing direct quantity par depend karti hai. 1,000 pieces par 36% aur 5,000 par 48% tak factory discount milta hai. Aap ko kitni quantity chahiye?",
+      text: "Executive Packs har box aap ke exact size, board material aur quantity ke mutabiq customize karta hai. Aap apni box quantity aur dimensions order form par submit karein — detail foran hamare WhatsApp desk par pohnch jayegi aur team aap ko direct custom quotation share karegi. Sath 1:1 CAD dieline proof bilkul free milti hai!",
+      speech: "Hamara har box aap ke exact size aur quantity ke mutabiq banta hai. Aap order submit karein, detail seedha WhatsApp par pohnch jayegi aur team custom quotation share karegi.",
     };
   }
 
@@ -422,7 +425,7 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('urgent')
   ) {
     return {
-      text: "Standard manufacturing lead time 5 se 7 business days hai. Order place hote hi pehle 24 hours me 1:1 CAD dieline proof send ki jati hai, aur client confirmation ke foran baad factory batch start ho jata hai.",
+      text: "Standard manufacturing lead time 5 se 7 business days hai. WhatsApp par order confirm hote hi pehle 24 hours me 1:1 CAD dieline proof send ki jati hai, aur approval ke foran baad factory batch start ho jata hai.",
       speech: "Standard production 5 se 7 business days me complete ho jati hai. Pehle 24 hours me CAD proof confirm kiya jata hai.",
     };
   }
@@ -436,8 +439,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
     q.includes('demo')
   ) {
     return {
-      text: "Jee bilkul! Bulk production se pehle aap hamara Physical Sample Box sirf $15 me order kar sakte hain taake board thickness, die-cut crease aur finishing physically check kar sakein. Wholesale order hone par yeh amount adjust bhi ho jati hai.",
-      speech: "Jee bilkul! Aap hamara Physical Sample Box sirf 15 dollars me mangwa sakte hain taake mass production se pehle quality check kar sakein.",
+      text: "Jee bilkul! Bulk production se pehle aap hamara Physical Sample Box mangwa sakte hain taake board thickness, die-cut crease aur finishing physically check kar sakein. Order page se select karein aur direct WhatsApp par dispatch details lein.",
+      speech: "Jee bilkul! Aap bulk production se pehle Physical Sample Box mangwa kar board quality aur finishing check kar sakte hain.",
     };
   }
 
@@ -476,8 +479,8 @@ function generateSmartReply(query: string, history: { sender: string; text: stri
 
   // --- 20. NATURAL INTELLIGENT FALLBACK (Conversational & Engaging) ---
   return {
-    text: `Aap ki requirement bohot interesting hai. Executive Packs direct manufacturer hai to hum aap ke exact specifications aur budget ke mutabiq box tailor kar sakte hain. Aap apne product ki details ya expected quantity share karein taake main best solution bata sakoon?`,
-    speech: `Aap ki requirement bohot interesting hai. Executive Packs direct factory pricing provide karta hai. Aap apne product ki details batayein taake main best rate aur box match kar doon?`,
+    text: `Aap ki requirement bohot interesting hai. Executive Packs direct manufacturer hai — aap apna packaging style, custom dimensions aur quantity share karein taake hum seedha WhatsApp par aap ka order start kar sakein!`,
+    speech: `Aap ki requirement bohot interesting hai. Executive Packs direct factory hai. Apne product ki details aur quantity share karein taake WhatsApp par order start kiya ja sake.`,
   };
 }
 
@@ -590,18 +593,17 @@ export async function POST(req: NextRequest) {
               productId: explicitProduct.id,
               productName: explicitProduct.name,
               image: explicitProduct.image,
-              estimatedPrice: explicitProduct.startingPrice,
               reason: explicitProduct.tagline,
             };
-          } else if (lowerCombined.includes('perfume') || lowerCombined.includes('bottle') || lowerCombined.includes('cylinder') || lowerCombined.includes('عطر') || lowerCombined.includes('شیشہ')) {
-            const p = PACKAGING_PRODUCTS.find(x => x.id === 'rigid-cylinder-tube');
-            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, estimatedPrice: p.startingPrice, reason: p.tagline };
+          } else if (lowerCombined.includes('perfume') || lowerCombined.includes('bottle') || lowerCombined.includes('cylinder') || lowerCombined.includes('rigid') || lowerCombined.includes('عطر') || lowerCombined.includes('شیشہ')) {
+            const p = PACKAGING_PRODUCTS.find(x => x.id === 'rigid-two-piece-box');
+            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, reason: p.tagline };
           } else if (lowerCombined.includes('cake') || lowerCombined.includes('bakery') || lowerCombined.includes('gable') || lowerCombined.includes('کیک') || lowerCombined.includes('بیکری')) {
-            const p = PACKAGING_PRODUCTS.find(x => x.id === 'gable-takeout-box');
-            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, estimatedPrice: p.startingPrice, reason: p.tagline };
-          } else if (lowerCombined.includes('mail') || lowerCombined.includes('cloth') || lowerCombined.includes('ecommerce') || lowerCombined.includes('درزی') || lowerCombined.includes('کپڑے')) {
-            const p = PACKAGING_PRODUCTS.find(x => x.id === 'corrugated-mailer-box');
-            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, estimatedPrice: p.startingPrice, reason: p.tagline };
+            const p = PACKAGING_PRODUCTS.find(x => x.id === 'bakery-gable-carry-box');
+            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, reason: p.tagline };
+          } else if (lowerCombined.includes('mail') || lowerCombined.includes('cloth') || lowerCombined.includes('bag') || lowerCombined.includes('electronic') || lowerCombined.includes('درزی') || lowerCombined.includes('کپڑے')) {
+            const p = PACKAGING_PRODUCTS.find(x => x.id === 'carry-bag-diecut-oval');
+            if (p) matchedProductData = { productId: p.id, productName: p.name, image: p.image, reason: p.tagline };
           }
 
           return NextResponse.json({
@@ -627,7 +629,6 @@ export async function POST(req: NextRequest) {
           productId: prod.id,
           productName: prod.name,
           image: prod.image,
-          estimatedPrice: prod.startingPrice,
           reason: prod.tagline,
         };
       }

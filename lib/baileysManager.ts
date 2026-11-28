@@ -257,6 +257,66 @@ export async function sendBaileysMessage(to: string, message: string): Promise<{
   }
 }
 
+function formatWhatsAppJid(to: string): string {
+  let cleanNumber = to.replace(/[^0-9]/g, '');
+  if (cleanNumber.startsWith('0')) {
+    cleanNumber = '92' + cleanNumber.substring(1);
+  }
+  if (!cleanNumber.startsWith('92') && cleanNumber.length === 10) {
+    cleanNumber = '92' + cleanNumber;
+  }
+  return `${cleanNumber}@s.whatsapp.net`;
+}
+
+export async function sendBaileysMediaMessage(
+  to: string,
+  imageSource: string,
+  caption: string
+): Promise<{ success: boolean; messageId?: string; error?: string }> {
+  const g = getGlobal();
+
+  if (!g.sock || g.state.status !== 'connected') {
+    return { success: false, error: 'WhatsApp Gateway not connected.' };
+  }
+
+  try {
+    let imageBuffer: Buffer | null = null;
+
+    if (imageSource.startsWith('data:image/')) {
+      const base64Part = imageSource.split(',')[1];
+      if (base64Part) {
+        imageBuffer = Buffer.from(base64Part, 'base64');
+      }
+    } else if (imageSource.startsWith('/')) {
+      const publicRoot = path.resolve(process.cwd(), 'public');
+      const relativePath = imageSource.replace(/^\/+/, '');
+      const resolvedPath = path.resolve(publicRoot, relativePath);
+      if (resolvedPath.startsWith(publicRoot + path.sep) && fs.existsSync(resolvedPath)) {
+        imageBuffer = fs.readFileSync(resolvedPath);
+      }
+    }
+
+    const jid = formatWhatsAppJid(to);
+
+    if (!imageBuffer) {
+      const fallbackSent = await g.sock.sendMessage(jid, { text: caption });
+      return { success: true, messageId: fallbackSent?.key?.id || undefined };
+    }
+
+    const sent = await g.sock.sendMessage(jid, {
+      image: imageBuffer,
+      caption,
+    });
+
+    addLog(`Dispatched order photo + details via WhatsApp to +${jid.split('@')[0]}`, 'success');
+    return { success: true, messageId: sent?.key?.id || undefined };
+  } catch (err) {
+    const errorMsg = String(err);
+    addLog(`Failed to send order media to ${to}: ${errorMsg}`, 'error');
+    return { success: false, error: errorMsg };
+  }
+}
+
 export async function disconnectBaileysSocket(): Promise<BaileysState> {
   const g = getGlobal();
   addLog('User requested WhatsApp session disconnect...', 'warning');

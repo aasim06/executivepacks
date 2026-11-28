@@ -7,22 +7,22 @@ export default function WhatsAppButton() {
   const pathname = usePathname();
   const [showTooltip, setShowTooltip] = useState(false);
   
-  // Don't render customer floating button inside internal Admin Console or Order Checkout page
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/order')) {
+  // Don't render customer floating button inside internal Admin Console, Order Checkout, or Offline fallback
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/order') || pathname === '/offline') {
     return null;
   }
   
   // WhatsApp Number & Pre-filled Message
-  const whatsappNumber = '923001234567'; // Can be edited to client's exact number
+  const whatsappNumber = '923373714845';
   const message = encodeURIComponent('Hello Executive Packs! I would like to inquire about custom packaging boxes & wholesale quotation.');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 
   return (
-    <div className="fixed bottom-20 right-3 sm:bottom-6 sm:right-6 z-40 flex items-end gap-3 group">
+    <div className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] right-3 sm:bottom-6 sm:right-6 z-40 flex items-end gap-3 group">
       
       {/* Tooltip / Speech Bubble on Hover/Touch */}
       <div 
-        className={`hidden sm:flex flex-col items-start bg-white text-stone-900 rounded-2xl p-3.5 shadow-2xl border border-stone-200 transition-all duration-300 transform origin-bottom-right ${
+        className={`hidden sm:flex flex-col items-start bg-white text-[#041238] rounded-2xl p-3.5 shadow-2xl border border-slate-200 transition-all duration-300 transform origin-bottom-right ${
           showTooltip ? 'opacity-100 scale-100' : 'opacity-0 scale-95 pointer-events-none'
         }`}
         style={{ minWidth: '220px' }}
@@ -31,10 +31,10 @@ export default function WhatsAppButton() {
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Online Now</span>
         </div>
-        <p className="text-xs font-bold text-stone-900 leading-snug">
+        <p className="text-xs font-bold text-[#041238] leading-snug">
           Need an instant packaging quote?
         </p>
-        <p className="text-[11px] text-stone-500 mt-0.5">
+        <p className="text-[11px] text-slate-500 mt-0.5">
           Chat directly with our packaging team on WhatsApp.
         </p>
       </div>

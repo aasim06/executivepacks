@@ -1,7 +1,17 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Star, Quote, ChevronLeft, ChevronRight, Building2, MapPin } from 'lucide-react';
+import Link from 'next/link';
+import {
+  Star,
+  Quote,
+  ChevronLeft,
+  ChevronRight,
+  Building2,
+  MapPin,
+  CheckCircle2,
+  ArrowRight,
+} from 'lucide-react';
 
 const TESTIMONIALS = [
   {
@@ -11,7 +21,7 @@ const TESTIMONIALS = [
     company: 'Bloom Skincare',
     location: 'Karachi',
     avatar: 'FM',
-    avatarBg: 'bg-pink-100 text-pink-700',
+    avatarClass: 'bg-sky-100 text-[#0039A2] border-sky-200',
     stars: 5,
     badge: 'Cosmetic Packaging Client',
     quote:
@@ -25,7 +35,7 @@ const TESTIMONIALS = [
     company: 'FoodExpress PK',
     location: 'Lahore',
     avatar: 'AR',
-    avatarBg: 'bg-amber-100 text-amber-800',
+    avatarClass: 'bg-blue-100 text-[#0039A2] border-blue-200',
     stars: 5,
     badge: 'Food & Retail Client',
     quote:
@@ -39,12 +49,12 @@ const TESTIMONIALS = [
     company: 'Oud & Attar Studio',
     location: 'Islamabad',
     avatar: 'ZK',
-    avatarBg: 'bg-purple-100 text-purple-700',
+    avatarClass: 'bg-indigo-100 text-[#011C6B] border-indigo-200',
     stars: 5,
     badge: 'Luxury Gifting Client',
     quote:
-      'We launched a limited Eid collection and needed 300 premium rigid gift boxes in 6 days. Most vendors said impossible. Executive Packs not only delivered on time but added gold foil stamping that looked better than our original design spec. Absolutely recommend.',
-    tags: ['Rigid Gift Boxes', 'Gold Foil Stamp', 'Rush Order'],
+      'We launched a limited Eid collection and needed 300 premium rigid gift boxes in 6 days. Most vendors said impossible. Executive Packs not only delivered on time but added metallic foil stamping that looked better than our original design spec.',
+    tags: ['Rigid Gift Boxes', 'Foil Stamp', 'Rush Order'],
   },
   {
     id: 4,
@@ -53,12 +63,12 @@ const TESTIMONIALS = [
     company: 'TechDrop PK',
     location: 'Karachi',
     avatar: 'BS',
-    avatarBg: 'bg-blue-100 text-blue-700',
+    avatarClass: 'bg-cyan-100 text-[#0039A2] border-cyan-200',
     stars: 5,
     badge: 'E-Commerce Mailers Client',
     quote:
       'As an online store with 1,500+ monthly orders, packaging integrity is everything. We switched to Executive Packs corrugated mailer boxes 8 months ago — zero damage reports since then. The B-flute construction is genuinely crush-proof.',
-    tags: ['Mailer Boxes', 'B-Flute Corrugated', '1,500+ Orders/Month'],
+    tags: ['Mailer Boxes', 'B-Flute Corrugated', '1,500+ Orders/Mo'],
   },
   {
     id: 5,
@@ -67,7 +77,7 @@ const TESTIMONIALS = [
     company: 'Casa Living',
     location: 'Lahore',
     avatar: 'HT',
-    avatarBg: 'bg-emerald-100 text-emerald-700',
+    avatarClass: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     stars: 5,
     badge: 'Home & Kitchen Client',
     quote:
@@ -81,20 +91,25 @@ const TESTIMONIALS = [
     company: 'PharmaChain Ltd.',
     location: 'Karachi',
     avatar: 'UG',
-    avatarBg: 'bg-rose-100 text-rose-700',
+    avatarClass: 'bg-slate-100 text-[#041238] border-slate-200',
     stars: 5,
     badge: 'Medical Packaging Client',
     quote:
-      'Pharmaceutical packaging requires strict dimensional accuracy and tamper-evidence features. Executive Packs understood our compliance requirements from day one and delivered cartons with correct glue lines, die-cut precision, and batch-code printing. Very professional team.',
+      'Pharmaceutical packaging requires strict dimensional accuracy and tamper-evidence features. Executive Packs understood our compliance requirements from day one and delivered cartons with exact glue lines and crisp batch-code printing.',
     tags: ['Pharma Cartons', 'Tamper-Evident', 'Batch Printing'],
   },
 ];
 
-function StarRow({ count }: { count: number }) {
+function StarRow({ count, light = false }: { count: number; light?: boolean }) {
   return (
     <div className="flex items-center gap-0.5">
       {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+        <Star
+          key={i}
+          className={`w-3.5 h-3.5 ${
+            light ? 'fill-[#3CD4FB] text-[#3CD4FB]' : 'fill-amber-400 text-amber-400'
+          }`}
+        />
       ))}
     </div>
   );
@@ -102,48 +117,38 @@ function StarRow({ count }: { count: number }) {
 
 export default function TestimonialsSection() {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
   const autoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
 
   const goTo = (idx: number) => {
-    if (isAnimating) return;
-    setIsAnimating(true);
     setActiveIdx(idx);
-    setTimeout(() => setIsAnimating(false), 380);
   };
 
   const prev = () => goTo((activeIdx - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
   const next = () => goTo((activeIdx + 1) % TESTIMONIALS.length);
 
-  // Auto-advance carousel every 5 seconds
   useEffect(() => {
-    const start = () => {
-      autoTimerRef.current = setTimeout(() => {
-        setActiveIdx((i) => (i + 1) % TESTIMONIALS.length);
-        start();
-      }, 5000);
+    autoTimerRef.current = setTimeout(() => {
+      setActiveIdx((i) => (i + 1) % TESTIMONIALS.length);
+    }, 6000);
+    return () => {
+      if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
     };
-    start();
-    return () => { if (autoTimerRef.current) clearTimeout(autoTimerRef.current); };
   }, [activeIdx]);
 
-  // Scroll-reveal for header
   useEffect(() => {
     const el = headerRef.current;
     if (!el) return;
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(28px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        el.style.opacity = '1';
-        el.style.transform = 'translateY(0)';
-        observer.disconnect();
-      }
-    }, { threshold: 0.15 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
@@ -153,178 +158,202 @@ export default function TestimonialsSection() {
   return (
     <section
       id="testimonials-section"
-      ref={sectionRef}
-      className="w-full bg-stone-950 py-20 sm:py-28 overflow-hidden relative"
+      className="w-full bg-white py-16 sm:py-24 border-t border-slate-200/80 relative overflow-hidden"
     >
-      {/* Subtle radial amber glow */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,181,27,0.09)_0%,transparent_65%)]" />
+      {/* Subtle Clean Background Accent */}
+      <div className="absolute -top-28 right-0 w-96 h-96 bg-[#E6F4FF]/70 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-
-        {/* ── Header ── */}
-        <div ref={headerRef} className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-black uppercase tracking-widest mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-            Client Voices
+        {/* ── Top Split Header Row ── */}
+        <div
+          ref={headerRef}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12 transition-all duration-500"
+        >
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6F4FF] border border-[#99D6FF] text-[#0039A2] text-[11px] font-black uppercase tracking-widest mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0058D4] animate-pulse" />
+              Verified Client Reviews
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black text-[#041238] tracking-tight leading-tight">
+              Trusted by <span className="text-[#0058D4]">5,000+</span> Packaging Brands
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed font-medium">
+              From fast-moving food chains to boutique skincare founders — see why brands rely on Executive Packs for print consistency and on-time delivery.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight mb-3">
-            Trusted by{' '}
-            <span className="text-amber-400">5,000+</span> Brands
-          </h2>
-          <p className="text-sm sm:text-base text-stone-400 max-w-xl mx-auto leading-relaxed font-medium">
-            From boutique skincare startups to nationwide food chains — here's what our clients say.
-          </p>
+
+          {/* Aggregate Score Pill Card */}
+          <div className="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-[#F5F8FF] border border-slate-200/90 shadow-xs shrink-0 self-start lg:self-auto">
+            <div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-2xl sm:text-3xl font-black text-[#041238] leading-none">4.9</span>
+                <span className="text-xs font-bold text-slate-500">/ 5.0</span>
+              </div>
+              <div className="mt-1">
+                <StarRow count={5} />
+              </div>
+            </div>
+            <div className="h-9 w-px bg-slate-200" />
+            <div className="text-xs">
+              <div className="font-extrabold text-[#041238]">340+ Verified Orders</div>
+              <div className="text-slate-500 font-medium flex items-center gap-1 mt-0.5">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                <span>99.4% On-Time Dispatch</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* ── Aggregate Rating Bar ── */}
-        <div className="flex items-center justify-center gap-4 mb-12">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900 border border-stone-800">
-            <div className="flex gap-0.5">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />)}
-            </div>
-            <span className="text-white font-black text-sm">4.9</span>
-            <span className="text-stone-500 text-xs font-medium">/ 5.0</span>
-          </div>
-          <div className="text-stone-400 text-xs font-medium">Based on 340+ verified orders</div>
-        </div>
+        {/* ── Main Split Showcase: Featured Spotlight (Left 5 Cols) + Compact Interactive Grid (Right 7 Cols) ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left Spotlight Card */}
+          <div className="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-[#011C6B] via-[#01288F] to-[#0039A2] text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-[#011C6B]/15 border border-[#1E3A8A]/40 relative overflow-hidden">
+            <Quote className="absolute top-6 right-6 w-12 h-12 text-[#3CD4FB]/20 pointer-events-none" />
 
-        {/* ── Main Featured Testimonial Card ── */}
-        <div className="max-w-3xl mx-auto mb-10">
-          <div
-            className="relative bg-stone-900 border border-stone-800 rounded-3xl p-7 sm:p-10 shadow-2xl"
-            style={{
-              opacity: isAnimating ? 0.6 : 1,
-              transform: isAnimating ? 'scale(0.98)' : 'scale(1)',
-              transition: 'opacity 0.35s ease, transform 0.35s ease',
-            }}
-          >
-            {/* Quote Mark */}
-            <Quote className="absolute top-7 right-8 w-10 h-10 text-amber-500/20 sm:w-14 sm:h-14" />
-
-            {/* Badge */}
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-400 text-[10px] font-black uppercase tracking-wider mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-              {active.badge}
-            </div>
-
-            {/* Quote Text */}
-            <blockquote className="text-sm sm:text-lg text-stone-100 leading-relaxed font-medium mb-7 relative z-10">
-              "{active.quote}"
-            </blockquote>
-
-            {/* Tags */}
-            <div className="flex flex-wrap gap-1.5 mb-6">
-              {active.tags.map((tag) => (
-                <span key={tag} className="text-[10px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-400 border border-stone-700 font-mono font-semibold">
-                  {tag}
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-[#3CD4FB]/35 text-[#3CD4FB] text-[10px] font-black uppercase tracking-wider">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#3CD4FB]" />
+                  {active.badge}
                 </span>
-              ))}
+                <StarRow count={active.stars} light />
+              </div>
+
+              <blockquote className="text-sm sm:text-lg text-slate-50 leading-relaxed font-medium mb-6 min-h-[130px] transition-opacity duration-300">
+                &ldquo;{active.quote}&rdquo;
+              </blockquote>
+
+              <div className="flex flex-wrap gap-1.5 mb-6">
+                {active.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#000A45]/50 text-[#BAE6FD] border border-white/15 font-mono font-semibold"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            {/* Author Info */}
-            <div className="flex items-center justify-between flex-wrap gap-4">
-              <div className="flex items-center gap-3">
-                <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center font-black text-sm sm:text-base ${active.avatarBg} border border-white/10`}>
+            <div className="pt-5 border-t border-white/15 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-11 h-11 rounded-2xl bg-[#3CD4FB]/20 border border-[#3CD4FB]/40 text-[#3CD4FB] flex items-center justify-center font-black text-sm shrink-0">
                   {active.avatar}
                 </div>
-                <div>
-                  <div className="font-black text-white text-sm">{active.name}</div>
-                  <div className="text-stone-400 text-xs font-medium flex items-center gap-1 flex-wrap">
-                    <span>{active.role}</span>
-                    <span className="text-stone-700">·</span>
-                    <Building2 className="w-3 h-3" />
-                    <span>{active.company}</span>
-                    <span className="text-stone-700">·</span>
-                    <MapPin className="w-3 h-3" />
+                <div className="min-w-0">
+                  <div className="font-extrabold text-white text-sm truncate">{active.name}</div>
+                  <div className="text-sky-200/90 text-[11px] font-medium flex items-center gap-1 flex-wrap">
+                    <span className="truncate">{active.company}</span>
+                    <span>&middot;</span>
+                    <MapPin className="w-3 h-3 shrink-0" />
                     <span>{active.location}</span>
                   </div>
                 </div>
               </div>
-              <StarRow count={active.stars} />
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label="Previous review"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#3CD4FB] text-white hover:text-[#020B2D] border border-white/20 flex items-center justify-center transition"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label="Next review"
+                  className="w-8 h-8 rounded-full bg-white/10 hover:bg-[#3CD4FB] text-white hover:text-[#020B2D] border border-white/20 flex items-center justify-center transition"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* ── Navigation Controls ── */}
-        <div className="flex items-center justify-center gap-4 mb-10">
-          <button
-            onClick={prev}
-            aria-label="Previous testimonial"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-900 border border-stone-700 text-stone-300 hover:bg-amber-500 hover:text-stone-900 hover:border-amber-500 flex items-center justify-center transition-colors shadow-md"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+          {/* Right 2x3 Selectable Verified Reviews Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {TESTIMONIALS.map((t, i) => {
+              const isSelected = i === activeIdx;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => goTo(i)}
+                  className={`text-left p-4 sm:p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between group ${
+                    isSelected
+                      ? 'bg-[#EEF4FF] border-[#0058D4] shadow-md shadow-[#0039A2]/10 ring-1 ring-[#0058D4]/30'
+                      : 'bg-[#F8FAFF] border-slate-200/90 hover:bg-white hover:border-[#0058D4]/50 hover:shadow-sm'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2.5">
+                      <StarRow count={t.stars} />
+                      <span
+                        className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded-full uppercase ${
+                          isSelected
+                            ? 'bg-[#0039A2] text-white'
+                            : 'bg-white border border-slate-200 text-slate-600'
+                        }`}
+                      >
+                        {t.location}
+                      </span>
+                    </div>
 
-          {/* Dot indicators */}
-          <div className="flex items-center gap-1.5">
-            {TESTIMONIALS.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i)}
-                aria-label={`Go to testimonial ${i + 1}`}
-                className={`rounded-full transition-all duration-300 ${
-                  i === activeIdx
-                    ? 'w-6 h-2 bg-amber-400'
-                    : 'w-2 h-2 bg-stone-700 hover:bg-stone-500'
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            onClick={next}
-            aria-label="Next testimonial"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-stone-900 border border-stone-700 text-stone-300 hover:bg-amber-500 hover:text-stone-900 hover:border-amber-500 flex items-center justify-center transition-colors shadow-md"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* ── Thumbnail Scroll Grid (All 6 Reviews at a Glance) ── */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          {TESTIMONIALS.map((t, i) => (
-            <button
-              key={t.id}
-              onClick={() => goTo(i)}
-              className={`text-left p-3 rounded-2xl border transition-all duration-300 group ${
-                i === activeIdx
-                  ? 'bg-amber-500/10 border-amber-500/40 shadow-lg shadow-amber-500/10'
-                  : 'bg-stone-900 border-stone-800 hover:border-stone-600'
-              }`}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <div className={`w-7 h-7 rounded-xl flex items-center justify-center font-black text-[11px] ${t.avatarBg}`}>
-                  {t.avatar}
-                </div>
-                <div>
-                  <div className={`text-[11px] font-black leading-tight ${i === activeIdx ? 'text-amber-300' : 'text-stone-300'}`}>
-                    {t.name.split(' ')[0]}
+                    <p className="text-xs text-slate-700 leading-relaxed line-clamp-2 font-medium mb-3">
+                      &ldquo;{t.quote}&rdquo;
+                    </p>
                   </div>
-                  <div className="text-[9px] text-stone-600 font-medium truncate max-w-[70px]">{t.company}</div>
-                </div>
-              </div>
-              <div className="flex gap-0.5">
-                {[1,2,3,4,5].map(j => (
-                  <Star key={j} className={`w-2.5 h-2.5 ${i === activeIdx ? 'fill-amber-400 text-amber-400' : 'fill-stone-600 text-stone-600'}`} />
-                ))}
-              </div>
-            </button>
-          ))}
+
+                  <div className="flex items-center gap-2.5 pt-2.5 border-t border-slate-200/70">
+                    <div
+                      className={`w-8 h-8 rounded-xl border flex items-center justify-center font-black text-xs shrink-0 ${t.avatarClass}`}
+                    >
+                      {t.avatar}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold text-[#041238] truncate">
+                        {t.name}
+                      </div>
+                      <div className="text-[11px] text-slate-500 font-medium flex items-center gap-1 truncate">
+                        <Building2 className="w-3 h-3 shrink-0 text-[#0058D4]" />
+                        <span className="truncate">{t.company}</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* ── Closing Trust CTA ── */}
-        <div className="text-center mt-14">
-          <p className="text-stone-500 text-sm font-medium mb-4">
-            Join 5,000+ satisfied brands. No MOQ. Factory-direct. Fast delivery.
-          </p>
-          <a
-            href="#quote-section"
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FFB51B] hover:bg-amber-400 text-stone-900 font-black text-sm transition-colors shadow-[0_0_24px_rgba(255,181,27,0.3)] hover:shadow-[0_0_32px_rgba(255,181,27,0.5)]"
-          >
-            Get Your Free Quote Today
-          </a>
+        {/* ── Clean Light Closing CTA Strip (Separates crisply from Dark Footer below) ── */}
+        <div className="mt-10 sm:mt-12 p-6 sm:p-8 rounded-3xl bg-[#F5F8FF] border border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-center md:text-left">
+            <h3 className="text-lg sm:text-xl font-black text-[#041238]">
+              Ready to upgrade your packaging line?
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+              Join 5,000+ brands across Pakistan &mdash; No MOQ limit, free CAD dielines &amp; fast dispatch.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
+            <Link
+              href="/order"
+              className="px-5 py-3 rounded-full border border-slate-300 bg-white hover:bg-[#EEF4FF] text-[#041238] font-bold text-xs transition whitespace-nowrap shrink-0"
+            >
+              Order Sample Kit
+            </Link>
+            <a
+              href="#quote-section"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0039A2] hover:bg-[#0058D4] text-white font-extrabold text-xs shadow-md shadow-[#0039A2]/20 transition whitespace-nowrap shrink-0"
+            >
+              <span>Get Your Free Quote Today</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
+            </a>
+          </div>
         </div>
-
       </div>
     </section>
   );

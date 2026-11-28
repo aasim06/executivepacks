@@ -2,46 +2,48 @@ import React, { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import QuickOrderSteps from '@/components/QuickOrderSteps';
 import CategoryShowcase from '@/components/CategoryShowcase';
+import IndustryStylesShowcase from '@/components/IndustryStylesShowcase';
 import Footer from '@/components/Footer';
 
 // Code-split below-the-fold interactive modules
 const LivePriceCalculator = dynamic(() => import('@/components/LivePriceCalculator'), {
   loading: () => (
-    <div className="py-24 bg-[#f5efe4] flex items-center justify-center">
-      <div className="text-xs font-mono font-bold text-stone-500 animate-pulse">Loading B2B Instant Estimator...</div>
+    <div className="py-24 bg-[#EEF4FF] flex items-center justify-center">
+      <div className="text-xs font-mono font-bold text-[#0039A2] animate-pulse">Loading Custom Box Configurator...</div>
     </div>
   ),
 });
 
 const LogoCustomizer = dynamic(() => import('@/components/LogoCustomizer'), {
   loading: () => (
-    <div className="py-24 bg-stone-900 flex items-center justify-center">
-      <div className="text-xs font-mono font-bold text-stone-400 animate-pulse">Loading 3D Customizer Studio...</div>
+    <div className="py-24 bg-[#011C6B] flex items-center justify-center">
+      <div className="text-xs font-mono font-bold text-[#3CD4FB] animate-pulse">Loading 3D Customizer Studio...</div>
     </div>
   ),
 });
 
 const WhyExecutivePacks = dynamic(() => import('@/components/WhyExecutivePacks'), {
   loading: () => (
-    <div className="py-24 bg-[#f5efe4] flex items-center justify-center">
-      <div className="text-xs font-mono font-bold text-stone-400 animate-pulse">Loading Pillars...</div>
+    <div className="py-24 bg-[#EEF4FF] flex items-center justify-center">
+      <div className="text-xs font-mono font-bold text-[#0039A2] animate-pulse">Loading Pillars...</div>
     </div>
   ),
 });
 
 const AboutSection = dynamic(() => import('@/components/AboutSection'), {
   loading: () => (
-    <div className="py-24 bg-[#faf8f5] flex items-center justify-center">
-      <div className="text-xs font-mono font-bold text-stone-400 animate-pulse">Loading About Section...</div>
+    <div className="py-24 bg-[#F5F8FF] flex items-center justify-center">
+      <div className="text-xs font-mono font-bold text-[#0039A2] animate-pulse">Loading About Section...</div>
     </div>
   ),
 });
 
 const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSection'), {
   loading: () => (
-    <div className="py-24 bg-stone-950 flex items-center justify-center">
-      <div className="text-xs font-mono font-bold text-stone-500 animate-pulse">Loading Testimonials...</div>
+    <div className="py-24 bg-[#000A45] flex items-center justify-center">
+      <div className="text-xs font-mono font-bold text-[#3CD4FB] animate-pulse">Loading Testimonials...</div>
     </div>
   ),
 });
@@ -53,17 +55,23 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#faf8f5] text-stone-900 selection:bg-amber-200 selection:text-amber-900">
+    <main className="min-h-screen bg-[#F5F8FF] text-[#071330] selection:bg-sky-200 selection:text-[#00184F]">
       {/* 1. Header Navigation */}
       <Navbar />
 
-      {/* 2. Hero Section (3D Master Unboxing + 4 Spotlight Boxes) */}
-      <Suspense fallback={<div className="h-[100vh] bg-[#101014]" />}>
+      {/* 2. Hero Section (Scroll-Choreographed 4 Boxes -> 4 Spotlight Cards) */}
+      <Suspense fallback={<div className="h-[100vh] bg-[#020B2D]" />}>
         <Hero />
       </Suspense>
 
-      {/* 3. Industrial Categories Interactive Showcase (Browse 55+ Box Styles) */}
+      {/* 2B. Easy 3-Step Ordering Guide for Every Visitor */}
+      <QuickOrderSteps />
+
+      {/* 3. Executive Packs Originals Showcase */}
       <CategoryShowcase />
+
+      {/* 3B. Separate Reference Showcase Across 25 Industries (Option 1) */}
+      <IndustryStylesShowcase />
 
       {/* 4. Interactive Mockup Studio (Live Brand Logo Upload & 3D Stamper Studio) */}
       <LogoCustomizer />
@@ -72,17 +80,17 @@ export default function Home() {
       <LivePriceCalculator />
 
       {/* 6. Why Executive Packs — The 4 Pillars We Stand On */}
-      <Suspense fallback={<div className="py-24 bg-[#f5efe4]" />}>
+      <Suspense fallback={<div className="py-24 bg-[#EEF4FF]" />}>
         <WhyExecutivePacks />
       </Suspense>
 
       {/* 7. About Section — 42 Years Heritage, Trust, Stats & Timeline */}
-      <Suspense fallback={<div className="py-24 bg-[#faf8f5]" />}>
+      <Suspense fallback={<div className="py-24 bg-[#F5F8FF]" />}>
         <AboutSection />
       </Suspense>
 
       {/* 8. Testimonials — 6 Client Reviews with Auto-Carousel */}
-      <Suspense fallback={<div className="py-24 bg-stone-950" />}>
+      <Suspense fallback={<div className="py-24 bg-[#000A45]" />}>
         <TestimonialsSection />
       </Suspense>
 

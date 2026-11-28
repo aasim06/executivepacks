@@ -6,6 +6,7 @@ import Footer from '@/components/Footer';
 import CategoryModal from '@/components/CategoryModal';
 import { CATEGORIES_META } from '@/data/categoriesMeta';
 import { PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
+import { INDUSTRY_STYLE_ITEMS, toPackagingProduct } from '@/data/industryCatalog';
 import { 
   ShieldCheck, 
   Sparkles, 
@@ -35,13 +36,17 @@ export async function generateStaticParams() {
   return [...categorySlugs, ...productSlugs];
 }
 
+function getAllOrderableProducts(): PackagingProduct[] {
+  return [...PACKAGING_PRODUCTS, ...INDUSTRY_STYLE_ITEMS.map(toPackagingProduct)];
+}
+
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const meta = CATEGORIES_META[slug];
   
   if (!meta) {
-    // Check if it's a product
-    const prod = PACKAGING_PRODUCTS.find(p => p.id === slug);
+    // Check if it's a single product (EP Original or Industry Style)
+    const prod = getAllOrderableProducts().find(p => p.id === slug);
     if (prod) {
       return {
         title: `${prod.name} Wholesale | Executive Packs`,
@@ -65,10 +70,11 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
 
   // If slug is not in CATEGORIES_META, check if it's a single product
   if (!meta) {
-    const matchedProduct = PACKAGING_PRODUCTS.find(p => p.id === slug);
+    const allProds = getAllOrderableProducts();
+    const matchedProduct = allProds.find(p => p.id === slug);
     if (matchedProduct) {
-      // Find related products
-      const related = PACKAGING_PRODUCTS.filter(p => p.category === matchedProduct.category && p.id !== matchedProduct.id).slice(0, 6);
+      // Find related products from the same collection
+      const related = allProds.filter(p => p.category === matchedProduct.category && p.id !== matchedProduct.id).slice(0, 8);
       return (
         <CategoryDetailClient 
           isSingleProduct={true}
@@ -83,23 +89,29 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
   // Filter matching products for this category
   let matchedProducts: PackagingProduct[] = [];
 
-  if (meta.targetFilter === 'all') {
+  if (meta.targetFilter.startsWith('industry:')) {
+    const indKey = meta.targetFilter.slice('industry:'.length);
+    const industryMatched =
+      indKey === 'all'
+        ? INDUSTRY_STYLE_ITEMS
+        : INDUSTRY_STYLE_ITEMS.filter((item) => item.industry === indKey);
+    matchedProducts = industryMatched.map(toPackagingProduct);
+  } else if (meta.targetFilter === 'all') {
     matchedProducts = PACKAGING_PRODUCTS;
   } else if (meta.targetFilter === 'printing') {
-    // For printing items, show related luxury / custom printed products
-    matchedProducts = PACKAGING_PRODUCTS.filter(p => 
-      p.category === 'rigid-luxury' || p.category === 'custom-boxes'
-    ).slice(0, 8);
+    // For printing items, show related presentation & retail luxury samples
+    matchedProducts = INDUSTRY_STYLE_ITEMS.filter(
+      (item) => item.industry === 'presentation' || item.industry === 'gift' || item.industry === 'retail'
+    ).slice(0, 12).map(toPackagingProduct);
   } else {
-    // Match by target category or keywords
+    // Pure EP Originals matching by exact category
     matchedProducts = PACKAGING_PRODUCTS.filter(p => {
       if (p.category === meta.targetFilter) return true;
       const lowerName = p.name.toLowerCase();
       return meta.keywords.some(k => lowerName.includes(k));
     });
 
-    // If fewer than 4 items, supplement with category
-    if (matchedProducts.length < 4) {
+    if (matchedProducts.length < 2) {
       const fallback = PACKAGING_PRODUCTS.filter(p => p.category === meta.targetFilter);
       matchedProducts = Array.from(new Set([...matchedProducts, ...fallback]));
     }

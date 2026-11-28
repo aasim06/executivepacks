@@ -3,8 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #faf8f5;
-  --foreground: #1c1917;
+  --background: #f5f8ff;
+  --foreground: #071330;
+  --brand-midnight: #000a45;
+  --brand-navy: #011c6b;
+  --brand-cobalt: #0039a2;
+  --brand-royal: #0058d4;
+  --brand-cyan: #3cd4fb;
   --font-main: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: var(--font-space-grotesk), monospace;
 }
@@ -13,27 +18,58 @@ html {
   font-family: var(--font-main);
   background-color: var(--background);
   color: var(--foreground);
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: var(--font-main);
   overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom Sleek Scrollbar */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom Sleek Brand Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f5efe4;
+  background: #e9f1ff;
 }
 ::-webkit-scrollbar-thumb {
-  background: #c8a379;
+  background: #0039a2;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a67c52;
+  background: #0058d4;
 }
 
 /* Hide scrollbar for category tabs */

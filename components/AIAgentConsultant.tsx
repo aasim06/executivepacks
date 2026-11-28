@@ -27,7 +27,7 @@ interface Message {
     productId: string;
     productName: string;
     image: string;
-    estimatedPrice: string;
+    estimatedPrice?: string;
     reason: string;
   };
 }
@@ -52,15 +52,15 @@ export default function AIAgentConsultant() {
     {
       id: 'msg-welcome',
       sender: 'ai',
-      text: 'السلام علیکم! ایگزیکٹو پیکس میں خوش آمدید۔ میں آپ کا AI پیکیجنگ اسسٹنٹ ہوں۔ آپ مجھ سے باکسز، کسٹم ڈائز اور ہول سیل فیکٹری ریٹس کے بارے میں لائیو پوچھ سکتے ہیں۔',
-      speechText: 'السلام علیکم! ایگزیکٹو پیکس میں خوش آمدید۔ میں آپ کا اے آئی اسسٹنٹ ہوں۔ آپ مجھ سے پیکیجنگ میٹریل، کسٹم سائز، یا ہول سیل فیکٹری ریٹس کے بارے میں پوچھ سکتے ہیں۔',
+      text: 'السلام علیکم! ایگزیکٹو پیکس میں خوش آمدید۔ میں آپ کا AI پیکیجنگ اسسٹنٹ ہوں۔ آپ مجھ سے باکسز، کسٹم سائز، پرنٹنگ اور ڈائریکٹ واٹس ایپ آرڈر کے بارے میں پوچھ سکتے ہیں۔',
+      speechText: 'السلام علیکم! ایگزیکٹو پیکس میں خوش آمدید۔ میں آپ کا اے آئی اسسٹنٹ ہوں۔ آپ مجھ سے پیکیجنگ میٹریل، کسٹم سائز، یا ڈائریکٹ واٹس ایپ آرڈر کے بارے میں پوچھ سکتے ہیں۔',
       options: [
         'بیکری و کیک باکسز (Bakery Boxes)',
         'ای کامرس میلر باکسز (E-Commerce Mailers)',
         'پرفیوم و بوٹل ٹیوب (Perfume Tubes)',
         'شپنگ کارٹن باکسز (5-Ply Cartons)',
-        'ہول سیل ڈسکاؤنٹ و فیکٹری ریٹ',
-        'فزیکل سیمپل باکس ($15 Sample)',
+        'کسٹم سائز اور پرنٹنگ گائیڈ',
+        'فزیکل سیمپل باکس منگوائیں',
       ],
     },
   ]);
@@ -324,14 +324,14 @@ export default function AIAgentConsultant() {
     const welcomeMsg: Message = {
       id: `msg-${Date.now()}`,
       sender: 'ai',
-      text: 'السلام علیکم! میں ایگزیکٹو پیکس AI ہوں۔ آپ مجھ سے پیکیجنگ، پرائسنگ، کسٹم ڈائز یا ڈیلیوری کے بارے میں لائیو پوچھ سکتے ہیں۔',
-      speechText: 'السلام علیکم! میں ایگزیکٹو پیکس اے آئی ہوں۔ آپ پیکیجنگ تفصیلات یا ڈائریکٹ فیکٹری ریٹس کے بارے میں پوچھ سکتے ہیں۔',
+      text: 'السلام علیکم! میں ایگزیکٹو پیکس AI ہوں۔ آپ مجھ سے پیکیجنگ، کسٹم سائز، پرنٹنگ یا ڈائریکٹ واٹس ایپ آرڈر کے بارے میں لائیو پوچھ سکتے ہیں۔',
+      speechText: 'السلام علیکم! میں ایگزیکٹو پیکس اے آئی ہوں۔ آپ پیکیجنگ تفصیلات یا ڈائریکٹ واٹس ایپ آرڈر کے بارے میں پوچھ سکتے ہیں۔',
       options: [
         'بیکری و کیک باکسز',
         'ای کامرس میلر باکسز',
         'پرفیوم و بوٹل ٹیوب',
         'شپنگ کارٹن باکسز',
-        'ہول سیل ڈسکاؤنٹ',
+        'ڈائریکٹ واٹس ایپ آرڈر',
       ],
     };
     setMessages([welcomeMsg]);
@@ -382,13 +382,13 @@ export default function AIAgentConsultant() {
         let dynamicOptions: string[] = [];
         const lower = text.toLowerCase();
         if (lower.includes('sample') || lower.includes('check')) {
-          dynamicOptions = ['Order $15 Physical Sample Box', 'What is bulk volume discount?', 'Custom Dimensions'];
+          dynamicOptions = ['Order Physical Sample Box', 'Delivery Lead Time?', 'Custom Dimensions'];
         } else if (lower.includes('price') || lower.includes('rate') || lower.includes('cost') || lower.includes('discount')) {
-          dynamicOptions = ['Calculate for 1,000 pcs', 'Calculate for 5,000 pcs', 'Lead time & delivery days?'];
+          dynamicOptions = ['Order on WhatsApp Directly', 'Standard Sizes', 'Delivery Lead Time?'];
         } else if (data.recommendation) {
-          dynamicOptions = ['Order Sample Box ($15)', 'Wholesale Tier Calculate Karein', 'Dusri packaging category dekhni hai'];
+          dynamicOptions = ['Order on WhatsApp', 'Order Sample Box', 'Dusri packaging category dekhni hai'];
         } else {
-          dynamicOptions = ['Wholesale Pricing', 'Delivery Lead Time', 'Order Sample Box ($15)', 'Custom Logo Finish'];
+          dynamicOptions = ['Direct WhatsApp Order', 'Delivery Lead Time', 'Order Sample Box', 'Custom Logo Finish'];
         }
 
         const aiMsg: Message = {
@@ -408,59 +408,59 @@ export default function AIAgentConsultant() {
       const fallbackMsg: Message = {
         id: `ai-err-${Date.now()}`,
         sender: 'ai',
-        text: 'آپ کی بات سمجھ آگئی ہے! ایگزیکٹو پیکس براہ راست فیکٹری قیمت فراہم کرتا ہے۔ آپ کو کس سائز اور تعداد میں باکس چاہیے؟',
-        speechText: 'آپ کی بات سمجھ آگئی ہے! ایگزیکٹو پیکس براہ راست فیکٹری ریٹ دیتا ہے۔ آپ کو کتنی مقدار میں باکس چاہیے؟',
-        options: ['ہول سیل ریٹس', 'ڈیلیوری ٹائم', 'سیمپل باکس آرڈر'],
+        text: 'آپ کی بات سمجھ آگئی ہے! ایگزیکٹو پیکس براہ راست فیکٹری مینوفیکچرر ہے۔ آپ کو کس سائز اور تعداد میں باکس چاہیے؟ آرڈر کے لیے براہ راست واٹس ایپ (+92 337 3714845) یا کال (0331 4444855) پر رابطہ کریں۔',
+        speechText: 'آپ کی بات سمجھ آگئی ہے! ایگزیکٹو پیکس براہ راست فیکٹری ہے۔ آپ کو کتنی مقدار میں باکس چاہیے؟',
+        options: ['Direct WhatsApp Order', 'ڈیلیوری ٹائم', 'سیمپل باکس آرڈر'],
       };
       setMessages(prev => [...prev, fallbackMsg]);
       speakText(fallbackMsg.text, fallbackMsg.speechText);
     }
   };
 
-  if (pathname?.startsWith('/admin') || pathname?.startsWith('/order')) {
+  if (pathname?.startsWith('/admin') || pathname?.startsWith('/order') || pathname === '/offline') {
     return null;
   }
 
   return (
     <>
-      {/* Floating Trigger Button (Bottom Left, Elevated above Mobile Bottom Nav) */}
+      {/* Floating Trigger Button (Bottom Left, Elevated above Mobile Bottom Nav with Safe Area) */}
       {!isOpen && (
         <button
           onClick={handleOpenWidget}
-          className="fixed bottom-20 left-3 sm:bottom-6 sm:left-6 z-40 flex items-center justify-center w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-3 bg-stone-900 text-white rounded-full shadow-xl hover:bg-stone-800 transition transform hover:scale-105 active:scale-95 group border border-stone-700"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 sm:bottom-6 sm:left-6 z-40 flex items-center justify-center w-11 h-11 sm:w-auto sm:h-auto sm:px-4 sm:py-3 bg-[#011C6B] text-white rounded-full shadow-xl shadow-[#000A45]/30 hover:bg-[#0039A2] transition transform hover:scale-105 active:scale-95 group border border-[#3CD4FB]/40 gap-2.5 whitespace-nowrap"
           aria-label="Open Executive AI"
         >
-          <div className="relative w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-amber-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+          <div className="relative w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-[#0058D4] flex items-center justify-center text-white font-bold shadow-md shrink-0 ring-1 ring-[#3CD4FB]/60">
             <Bot className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 border border-stone-900 animate-pulse"></span>
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#3CD4FB] border border-[#011C6B] animate-pulse"></span>
           </div>
-          <div className="text-left hidden sm:block pr-1">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-stone-100 block">
+          <div className="text-left hidden sm:block pr-1 whitespace-nowrap">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-white block whitespace-nowrap">
               Executive AI
             </span>
-            <p className="text-[10px] text-stone-400 leading-tight">
+            <p className="text-[10px] text-[#7DD3FC] leading-tight whitespace-nowrap">
               Urdu Voice Agent
             </p>
           </div>
         </button>
       )}
 
-      {/* Main AI Agent Modal Window (App-like Bottom Sheet on Mobile) */}
+      {/* Main AI Agent Modal Window */}
       {isOpen && (
-        <div className="fixed bottom-16 sm:bottom-6 left-2 right-2 sm:left-6 sm:right-auto z-50 w-auto sm:w-[440px] max-h-[84vh] h-[580px] sm:h-[620px] flex flex-col bg-white rounded-3xl shadow-2xl border border-stone-300 overflow-hidden animate-fade-in">
+        <div className="fixed bottom-16 sm:bottom-6 left-2 right-2 sm:left-6 sm:right-auto z-50 w-auto sm:w-[440px] max-h-[84vh] h-[580px] sm:h-[620px] flex flex-col bg-white rounded-3xl shadow-2xl border border-slate-300 overflow-hidden animate-fade-in">
           
           {/* Header */}
-          <div className="bg-stone-900 text-white p-3.5 flex items-center justify-between border-b border-stone-800 shrink-0">
+          <div className="bg-gradient-to-r from-[#000A45] via-[#011C6B] to-[#0039A2] text-white p-3.5 flex items-center justify-between border-b border-white/15 shrink-0">
             <div className="flex items-center gap-2.5">
-              <div className="relative w-8 h-8 rounded-xl bg-amber-600 flex items-center justify-center text-white shadow-md">
+              <div className="relative w-8 h-8 rounded-xl bg-[#0058D4] flex items-center justify-center text-white shadow-md ring-1 ring-[#3CD4FB]/50">
                 <Bot className="w-4 h-4" />
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-stone-900"></span>
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#3CD4FB] border-2 border-[#011C6B]"></span>
               </div>
               <div>
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-white">
                   Executive Packs AI
                 </h3>
-                <p className="text-[10px] text-stone-400">
+                <p className="text-[10px] text-sky-200">
                   {isSpeaking ? 'Speaking...' : isThinking ? 'Thinking...' : 'Online'}
                 </p>
               </div>
@@ -475,10 +475,10 @@ export default function AIAgentConsultant() {
                   setSelectedUrduVoice(nextVoice);
                   stopAllSpeech();
                 }}
-                className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition border ${
+                className={`px-2 py-1 rounded-lg text-[10px] font-bold flex items-center gap-1 transition border whitespace-nowrap shrink-0 ${
                   selectedUrduVoice === 'ur-PK-AsadNeural'
-                    ? 'bg-amber-950/80 text-amber-300 border-amber-700/80 hover:bg-amber-900'
-                    : 'bg-purple-950/80 text-purple-300 border-purple-700/80 hover:bg-purple-900'
+                    ? 'bg-[#000A45]/70 text-[#3CD4FB] border-[#3CD4FB]/45 hover:bg-[#0058D4]'
+                    : 'bg-indigo-950/80 text-indigo-200 border-indigo-400/50 hover:bg-indigo-900'
                 }`}
                 title="Toggle Pakistani Urdu Voice: Asad (Male) / Uzma (Female)"
               >
@@ -494,7 +494,7 @@ export default function AIAgentConsultant() {
                   }
                   setVoiceEnabled(!voiceEnabled);
                 }}
-                className={`p-1.5 rounded-lg transition ${voiceEnabled ? 'bg-amber-950 text-amber-400 hover:bg-amber-900' : 'text-stone-400 hover:bg-stone-800'}`}
+                className={`p-1.5 rounded-lg transition ${voiceEnabled ? 'bg-[#000A45]/70 text-[#3CD4FB] hover:bg-[#0058D4]' : 'text-slate-300 hover:bg-white/10'}`}
                 title={voiceEnabled ? 'Mute Voice' : 'Enable Voice'}
               >
                 {voiceEnabled ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
@@ -503,7 +503,7 @@ export default function AIAgentConsultant() {
               {/* Reset Conversation */}
               <button
                 onClick={handleReset}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition"
+                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
                 title="Restart Chat"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -515,7 +515,7 @@ export default function AIAgentConsultant() {
                   stopAllSpeech();
                   setIsOpen(false);
                 }}
-                className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition"
+                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition"
                 title="Minimize Agent"
               >
                 <X className="w-3.5 h-3.5" />
@@ -525,24 +525,24 @@ export default function AIAgentConsultant() {
 
           {/* Sound Wave Animation (When AI is speaking with Edge-TTS) */}
           {isSpeaking && (
-            <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 flex items-center justify-between shrink-0">
+            <div className="bg-[#E6F4FF] border-b border-[#BAE6FD] px-4 py-2 flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <Volume2 className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
-                <span className="text-[10px] font-bold text-amber-800">
+                <Volume2 className="w-3.5 h-3.5 text-[#0058D4] animate-pulse" />
+                <span className="text-[10px] font-bold text-[#0039A2]">
                   Speaking via {selectedUrduVoice === 'ur-PK-AsadNeural' ? 'Asad (Male Urdu)' : 'Uzma (Female Urdu)'}...
                 </span>
               </div>
               <div className="flex items-center gap-1 h-3">
-                <span className="w-1 bg-amber-600 rounded-full animate-bounce h-2"></span>
-                <span className="w-1 bg-amber-600 rounded-full animate-bounce h-3 delay-75"></span>
-                <span className="w-1 bg-amber-600 rounded-full animate-bounce h-1.5 delay-150"></span>
-                <span className="w-1 bg-amber-600 rounded-full animate-bounce h-2.5 delay-100"></span>
+                <span className="w-1 bg-[#0058D4] rounded-full animate-bounce h-2"></span>
+                <span className="w-1 bg-[#0058D4] rounded-full animate-bounce h-3 delay-75"></span>
+                <span className="w-1 bg-[#0058D4] rounded-full animate-bounce h-1.5 delay-150"></span>
+                <span className="w-1 bg-[#0058D4] rounded-full animate-bounce h-2.5 delay-100"></span>
               </div>
             </div>
           )}
 
           {/* Messages Body */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-stone-50">
+          <div className="flex-1 p-4 overflow-y-auto space-y-3.5 bg-[#F5F8FF]">
             {messages.map((msg) => (
               <div
                 key={msg.id}
@@ -550,8 +550,8 @@ export default function AIAgentConsultant() {
               >
                 <div className="flex items-start gap-2 max-w-[88%]">
                   {msg.sender === 'ai' && (
-                    <div className="w-6 h-6 rounded-lg bg-stone-900 text-white flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
-                      <Bot className="w-3.5 h-3.5" />
+                    <div className="w-6 h-6 rounded-lg bg-[#011C6B] text-white flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
+                      <Bot className="w-3.5 h-3.5 text-[#3CD4FB]" />
                     </div>
                   )}
 
@@ -559,8 +559,8 @@ export default function AIAgentConsultant() {
                     <div
                       className={`p-3 rounded-2xl text-xs leading-relaxed font-medium shadow-sm ${
                         msg.sender === 'user'
-                          ? 'bg-stone-900 text-white rounded-tr-none'
-                          : 'bg-white text-stone-800 border border-stone-200 rounded-tl-none'
+                          ? 'bg-[#0039A2] text-white rounded-tr-none'
+                          : 'bg-white text-[#041238] border border-slate-200 rounded-tl-none'
                       }`}
                     >
                       {msg.text}
@@ -568,32 +568,49 @@ export default function AIAgentConsultant() {
 
                     {/* AI Product Recommendation Card */}
                     {msg.recommendation && (
-                      <div className="mt-2.5 p-3 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-center gap-3 shadow-sm">
+                      <div className="mt-2.5 p-3 rounded-2xl bg-[#EBF5FF] border border-[#99D6FF] flex items-center gap-3 shadow-sm">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={msg.recommendation.image}
                           alt={msg.recommendation.productName}
-                          className="w-14 h-14 rounded-xl object-cover border border-amber-200"
+                          className="w-14 h-14 rounded-xl object-cover border border-[#BAE6FD]"
                         />
                         <div className="flex-1 min-w-0">
-                          <span className="text-[9px] font-bold uppercase tracking-wider text-amber-800">
+                          <span className="text-[9px] font-bold uppercase tracking-wider text-[#0058D4]">
                             Recommended Box Line
                           </span>
-                          <h4 className="text-xs font-bold text-stone-900 truncate">
+                          <h4 className="text-xs font-bold text-[#041238] truncate">
                             {msg.recommendation.productName}
                           </h4>
-                          <p className="text-[10px] text-stone-600 line-clamp-1">
+                          <p className="text-[10px] text-slate-600 line-clamp-1">
                             {msg.recommendation.reason}
                           </p>
-                          <div className="flex items-center gap-2 mt-1">
-                            <span className="text-[11px] font-extrabold text-amber-900">
-                              {msg.recommendation.estimatedPrice}
+                          <div className="flex flex-wrap items-center gap-2 mt-1">
+                            <span className="text-[11px] font-extrabold text-emerald-700 whitespace-nowrap">
+                              Factory Direct
                             </span>
                             <a
-                              href={`/order?product=${msg.recommendation.productId}`}
-                              className="text-[10px] font-bold text-amber-800 hover:text-amber-900 flex items-center gap-0.5 underline"
+                              href={`https://wa.me/923373714845?text=${encodeURIComponent(
+                                `Assalam-o-Alaikum Executive Packs! Please guide me on ${msg.recommendation.productName}.\n- Box Photo: ${typeof window !== 'undefined' ? window.location.origin : ''}/box/${encodeURIComponent(msg.recommendation.productId)}`
+                              )}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => {
+                                if (msg.recommendation) {
+                                  void fetch('/api/order-whatsapp', {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({
+                                      productImage: msg.recommendation.image,
+                                      caption: `Assalam-o-Alaikum Executive Packs! Customer inquired via Executive AI for: ${msg.recommendation.productName}`,
+                                    }),
+                                    keepalive: true,
+                                  }).catch(() => {});
+                                }
+                              }}
+                              className="text-[10px] font-bold text-[#0058D4] hover:text-[#0039A2] flex items-center gap-0.5 underline whitespace-nowrap shrink-0"
                             >
-                              Configure Order <ArrowRight className="w-2.5 h-2.5" />
+                              Order on WhatsApp <ArrowRight className="w-2.5 h-2.5 shrink-0" />
                             </a>
                           </div>
                         </div>
@@ -607,7 +624,7 @@ export default function AIAgentConsultant() {
                           <button
                             key={i}
                             onClick={() => handleUserResponse(opt)}
-                            className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-stone-300 text-stone-700 hover:border-amber-700 hover:bg-amber-50 hover:text-amber-900 transition shadow-xs text-left"
+                            className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white border border-slate-300 text-slate-700 hover:border-[#0058D4] hover:bg-[#E6F4FF] hover:text-[#0039A2] transition shadow-xs text-left whitespace-nowrap"
                           >
                             {opt}
                           </button>
@@ -621,13 +638,13 @@ export default function AIAgentConsultant() {
 
             {/* Thinking / Processing Bubble */}
             {isThinking && (
-              <div className="flex items-center gap-2 text-stone-500 text-xs py-1">
-                <div className="w-6 h-6 rounded-lg bg-stone-900 text-white flex items-center justify-center shrink-0 text-[10px]">
-                  <Bot className="w-3.5 h-3.5" />
+              <div className="flex items-center gap-2 text-slate-500 text-xs py-1">
+                <div className="w-6 h-6 rounded-lg bg-[#011C6B] text-white flex items-center justify-center shrink-0 text-[10px]">
+                  <Bot className="w-3.5 h-3.5 text-[#3CD4FB]" />
                 </div>
-                <div className="bg-white px-3.5 py-2 rounded-2xl border border-stone-200 flex items-center gap-2 shadow-sm">
-                  <Loader2 className="w-3.5 h-3.5 text-amber-600 animate-spin" />
-                  <span className="text-xs font-medium text-stone-600">
+                <div className="bg-white px-3.5 py-2 rounded-2xl border border-slate-200 flex items-center gap-2 shadow-sm">
+                  <Loader2 className="w-3.5 h-3.5 text-[#0058D4] animate-spin" />
+                  <span className="text-xs font-medium text-slate-600">
                     Calculating packaging specifications...
                   </span>
                 </div>
@@ -656,7 +673,7 @@ export default function AIAgentConsultant() {
                     handleUserResponse(inputQuery);
                   }
                 }}
-                className="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold hover:bg-rose-700 shrink-0 ml-2"
+                className="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold hover:bg-rose-700 shrink-0 ml-2 whitespace-nowrap"
               >
                 Send
               </button>
@@ -664,7 +681,7 @@ export default function AIAgentConsultant() {
           )}
 
           {/* Footer Input Bar */}
-          <div className="p-3 bg-white border-t border-stone-200 shrink-0">
+          <div className="p-3 bg-white border-t border-slate-200 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -680,7 +697,7 @@ export default function AIAgentConsultant() {
                   const nextIdx = (cycle.indexOf(micLang) + 1) % cycle.length;
                   setMicLang(cycle[nextIdx]);
                 }}
-                className="px-1.5 py-1.5 rounded-lg text-[9px] font-extrabold uppercase bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition shrink-0"
+                className="px-1.5 py-1.5 rounded-lg text-[9px] font-extrabold uppercase bg-slate-100 hover:bg-[#E6F4FF] text-slate-700 border border-slate-300 transition shrink-0 whitespace-nowrap"
                 title="Click to switch mic language (Urdu, Roman Hindustani, or English)"
               >
                 {micLang === 'ur-PK' ? 'اردو' : micLang === 'hi-IN' ? 'Roman' : 'EN'}
@@ -693,7 +710,7 @@ export default function AIAgentConsultant() {
                 className={`p-2.5 rounded-full transition shrink-0 ${
                   isListening
                     ? 'bg-rose-600 text-white animate-pulse'
-                    : 'bg-stone-100 text-stone-700 hover:bg-stone-200 border border-stone-200'
+                    : 'bg-slate-100 text-slate-700 hover:bg-[#E6F4FF] hover:text-[#0039A2] border border-slate-200'
                 }`}
                 title={isListening ? 'Listening... click to stop' : 'Click to Speak via Mic'}
               >
@@ -706,20 +723,20 @@ export default function AIAgentConsultant() {
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder={isListening ? 'Listening to your voice...' : 'Ask about packaging, custom sizes, MOQ, rates...'}
-                className="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-200 text-xs font-semibold text-stone-900 bg-stone-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-700"
+                className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-[#041238] bg-[#F5F8FF] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0058D4]"
               />
 
               {/* Submit Button */}
               <button
                 type="submit"
                 disabled={!inputQuery.trim() || isThinking}
-                className="p-2.5 rounded-xl bg-stone-900 hover:bg-amber-800 disabled:opacity-40 text-white transition shrink-0"
+                className="p-2.5 rounded-xl bg-[#011C6B] hover:bg-[#0058D4] disabled:opacity-40 text-white transition shrink-0"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
-            <div className="flex items-center justify-between text-[10px] text-stone-400 mt-1.5 px-1 font-medium">
-              <span>Ask about perfume boxes, pricing, delivery, sample, or custom dimensions</span>
+            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1.5 px-1 font-medium">
+              <span>Ask about perfume boxes, custom sizes, delivery, sample, or WhatsApp order</span>
               <span>Executive Packs B2B</span>
             </div>
           </div>

@@ -1,79 +1,127 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Upload, Download, Sparkles, Move, RotateCw, ZoomIn, Sliders, Check, Layers, Image as ImageIcon, ChevronDown } from 'lucide-react';
+import {
+  Upload,
+  Download,
+  Sparkles,
+  Move,
+  RotateCw,
+  ZoomIn,
+  RefreshCw,
+  ArrowRight,
+  ImagePlus,
+} from 'lucide-react';
 
-const PRESET_BOXES = [
+interface PresetBox {
+  id: string;
+  name: string;
+  image: string;
+  category: string;
+  defaultPos: { x: number; y: number };
+  defaultScale: number;
+  defaultAngle: number;
+  recommendedFinish: PrintFinish;
+}
+
+type PrintFinish = 'navy-ink' | 'gold-foil' | 'white-ink' | 'original';
+
+const PRESET_BOXES: PresetBox[] = [
   {
-    id: 'gable-box',
-    name: 'Gable Carry Box',
-    image: '/assets/reference-box.jpg',
-    category: 'Home & Kitchen',
-    defaultPos: { x: 0.52, y: 0.62 },
-    defaultScale: 0.38,
+    id: 'kraft-gable',
+    name: 'Kraft Gable Box',
+    image: '/assets/mockup-blank-kraft.jpg',
+    category: 'Bakery & Takeout',
+    defaultPos: { x: 0.43, y: 0.63 },
+    defaultScale: 0.25,
+    defaultAngle: 4,
+    recommendedFinish: 'navy-ink',
+  },
+  {
+    id: 'navy-rigid',
+    name: 'Navy Magnetic Box',
+    image: '/assets/mockup-blank-navy.jpg',
+    category: 'Luxury Rigid',
+    defaultPos: { x: 0.50, y: 0.41 },
+    defaultScale: 0.24,
     defaultAngle: -5,
+    recommendedFinish: 'gold-foil',
+  },
+  {
+    id: 'white-rigid',
+    name: 'White Two-Piece Box',
+    image: '/assets/mockup-blank-white.jpg',
+    category: 'Retail & Gift',
+    defaultPos: { x: 0.39, y: 0.50 },
+    defaultScale: 0.24,
+    defaultAngle: 5,
+    recommendedFinish: 'navy-ink',
   },
   {
     id: 'kraft-mailer',
-    name: 'Roll-End Kraft Mailer',
-    image: '/assets/frame_1.jpg',
+    name: 'Corrugated Mailer',
+    image: '/assets/mockup-blank-mailer.jpg',
     category: 'E-Commerce',
-    defaultPos: { x: 0.50, y: 0.50 },
-    defaultScale: 0.35,
-    defaultAngle: 0,
+    defaultPos: { x: 0.38, y: 0.62 },
+    defaultScale: 0.25,
+    defaultAngle: 10,
+    recommendedFinish: 'navy-ink',
+  },
+];
+
+const FINISH_OPTIONS: {
+  id: PrintFinish;
+  label: string;
+  desc: string;
+  swatchClass: string;
+}[] = [
+  {
+    id: 'navy-ink',
+    label: 'Royal Navy Ink',
+    desc: 'Matte fiber blend',
+    swatchClass: 'bg-[#011C6B]',
   },
   {
-    id: 'black-mailer',
-    name: 'Luxury Obsidian Black Box',
-    image: '/assets/black-mailer.jpg',
-    category: 'Luxury Fashion',
-    defaultPos: { x: 0.50, y: 0.45 },
-    defaultScale: 0.32,
-    defaultAngle: 0,
+    id: 'gold-foil',
+    label: 'Metallic Foil',
+    desc: 'Hot-stamped sheen',
+    swatchClass: 'bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700',
   },
   {
-    id: 'master-carton',
-    name: 'Heavy-Duty Master Carton',
-    image: '/assets/master-carton.jpg',
-    category: 'Cartons & Logistics',
-    defaultPos: { x: 0.50, y: 0.55 },
-    defaultScale: 0.36,
-    defaultAngle: 0,
+    id: 'white-ink',
+    label: 'Crisp White Ink',
+    desc: 'High-opacity screen',
+    swatchClass: 'bg-white border border-slate-300',
   },
   {
-    id: 'wooden-crate',
-    name: 'Artisan Solid Pine Crate',
-    image: '/assets/wooden-crate.jpg',
-    category: 'Wooden Hampers',
-    defaultPos: { x: 0.50, y: 0.50 },
-    defaultScale: 0.34,
-    defaultAngle: 0,
+    id: 'original',
+    label: 'Full CMYK Color',
+    desc: 'True full-color logo',
+    swatchClass: 'bg-gradient-to-br from-[#3CD4FB] via-[#0058D4] to-[#011C6B]',
   },
 ];
 
 export default function LogoCustomizer() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  
-  // Box State
-  const [selectedBoxId, setSelectedBoxId] = useState<string>('gable-box');
+
+  const [selectedBoxId, setSelectedBoxId] = useState<string>('kraft-gable');
   const [customBoxUrl, setCustomBoxUrl] = useState<string | null>(null);
 
-  // Logo State
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [brandText, setBrandText] = useState('EXECUTIVE PACKS');
-  const [logoPos, setLogoPos] = useState({ x: 0.52, y: 0.62 }); // normalized 0 to 1
-  const [logoScale, setLogoScale] = useState(0.38); // relative to canvas width
-  const [logoRotation, setLogoRotation] = useState(-5); // degrees
-  const [printFinish, setPrintFinish] = useState<'black-ink' | 'gold-foil' | 'white-ink' | 'original'>('black-ink');
+  const [logoPos, setLogoPos] = useState(PRESET_BOXES[0].defaultPos);
+  const [logoScale, setLogoScale] = useState(PRESET_BOXES[0].defaultScale);
+  const [logoRotation, setLogoRotation] = useState(PRESET_BOXES[0].defaultAngle);
+  const [printFinish, setPrintFinish] = useState<PrintFinish>('navy-ink');
+  const [isDragging, setIsDragging] = useState(false);
 
-  // Dragging interaction state
   const isDraggingRef = useRef(false);
   const dragStartRef = useRef({ x: 0, y: 0 });
 
-  // Current active box image URL
-  const currentBoxImage = customBoxUrl || PRESET_BOXES.find(b => b.id === selectedBoxId)?.image || PRESET_BOXES[0].image;
+  const activePreset = PRESET_BOXES.find((b) => b.id === selectedBoxId) || PRESET_BOXES[0];
+  const currentBoxImage = customBoxUrl || activePreset.image;
 
-  // Draw on Canvas
+  // Render clean high-resolution studio canvas (no dashed wireframe UI lines baked in)
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -84,22 +132,29 @@ export default function LogoCustomizer() {
     baseImg.crossOrigin = 'anonymous';
 
     baseImg.onload = () => {
-      // Set high resolution canvas dimensions matching container aspect
       const w = 1200;
       const h = 900;
       canvas.width = w;
       canvas.height = h;
 
-      // Draw background box image
       ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(baseImg, 0, 0, w, h);
+      // Draw cover-fitted base box cleanly at 4:3
+      const imgAspect = baseImg.width / baseImg.height;
+      const targetAspect = w / h;
+      let sx = 0, sy = 0, sw = baseImg.width, sh = baseImg.height;
+      if (imgAspect > targetAspect) {
+        sw = baseImg.height * targetAspect;
+        sx = (baseImg.width - sw) / 2;
+      } else {
+        sh = baseImg.width / targetAspect;
+        sy = (baseImg.height - sh) / 2;
+      }
+      ctx.drawImage(baseImg, sx, sy, sw, sh, 0, 0, w, h);
 
-      // Draw Logo
       const drawLogoLayer = (imgToDraw: HTMLImageElement | null) => {
         ctx.save();
         const posX = logoPos.x * w;
         const posY = logoPos.y * h;
-
         ctx.translate(posX, posY);
         ctx.rotate((logoRotation * Math.PI) / 180);
 
@@ -109,92 +164,78 @@ export default function LogoCustomizer() {
           const ratio = imgToDraw.height / imgToDraw.width;
           const targetH = targetW * ratio;
 
-          // Apply Print Finish Blend Modes
-          if (printFinish === 'black-ink') {
-            // Authentic flexo ink pressed into cardboard fibers
+          if (printFinish === 'navy-ink') {
             ctx.globalCompositeOperation = 'multiply';
-            ctx.globalAlpha = 0.92;
-            ctx.filter = 'contrast(130%) brightness(85%)';
+            ctx.globalAlpha = 0.9;
             ctx.drawImage(imgToDraw, -targetW / 2, -targetH / 2, targetW, targetH);
           } else if (printFinish === 'white-ink') {
-            // Opaque white screen-print with slight edge bleed
             ctx.globalCompositeOperation = 'source-over';
-            ctx.globalAlpha = 0.95;
-            ctx.filter = 'brightness(200%) drop-shadow(0 2px 4px rgba(0,0,0,0.15))';
+            ctx.globalAlpha = 0.96;
+            ctx.filter = 'brightness(220%) contrast(110%) drop-shadow(0 2px 6px rgba(0,0,0,0.22))';
             ctx.drawImage(imgToDraw, -targetW / 2, -targetH / 2, targetW, targetH);
           } else if (printFinish === 'gold-foil') {
-            // Metallic Gold Hot Foil Stamping
             ctx.globalCompositeOperation = 'source-over';
             ctx.globalAlpha = 1;
             ctx.shadowColor = 'rgba(217, 119, 6, 0.45)';
             ctx.shadowBlur = 10;
             ctx.drawImage(imgToDraw, -targetW / 2, -targetH / 2, targetW, targetH);
 
-            // Shimmer overlay
             ctx.globalCompositeOperation = 'source-atop';
             const goldGrad = ctx.createLinearGradient(-targetW / 2, -targetH / 2, targetW / 2, targetH / 2);
-            goldGrad.addColorStop(0, '#f59e0b');
-            goldGrad.addColorStop(0.5, '#fef3c7');
-            goldGrad.addColorStop(1, '#b45309');
+            goldGrad.addColorStop(0, '#FDE68A');
+            goldGrad.addColorStop(0.45, '#EAB308');
+            goldGrad.addColorStop(1, '#B45309');
             ctx.fillStyle = goldGrad;
             ctx.fillRect(-targetW / 2, -targetH / 2, targetW, targetH);
           } else {
-            // Original Full Color
             ctx.globalCompositeOperation = 'source-over';
             ctx.globalAlpha = 1;
             ctx.drawImage(imgToDraw, -targetW / 2, -targetH / 2, targetW, targetH);
           }
-
-          // Active bounding box dashed indicator
-          ctx.restore();
-          ctx.save();
-          ctx.translate(posX, posY);
-          ctx.rotate((logoRotation * Math.PI) / 180);
-          ctx.strokeStyle = 'rgba(217, 119, 6, 0.75)';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([8, 4]);
-          ctx.strokeRect(-targetW / 2 - 8, -targetH / 2 - 8, targetW + 16, targetH + 16);
-          ctx.restore();
-
         } else {
-          // Default Typography Monogram Stamp
-          const stampW = targetW;
-          const stampH = targetW * 0.52;
+          // Clean vector typography stamp (no sloppy wireframe boxes!)
+          const title = (brandText || 'YOUR BRAND').trim().toUpperCase();
+          const fontSize = Math.max(22, Math.round(targetW * 0.145));
+          const subSize = Math.max(10, Math.round(targetW * 0.052));
 
-          ctx.save();
-          if (printFinish === 'black-ink') {
-            ctx.globalCompositeOperation = 'multiply';
-            ctx.fillStyle = 'rgba(28, 25, 23, 0.88)';
-            ctx.strokeStyle = 'rgba(28, 25, 23, 0.88)';
-          } else if (printFinish === 'gold-foil') {
-            ctx.fillStyle = '#b45309';
-            ctx.strokeStyle = '#f59e0b';
-            ctx.shadowColor = '#d97706';
-            ctx.shadowBlur = 8;
-          } else {
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = '#ffffff';
-          }
-
-          ctx.lineWidth = 4;
-          ctx.setLineDash([12, 6]);
-          ctx.strokeRect(-stampW / 2, -stampH / 2, stampW, stampH);
-
-          ctx.font = `bold ${Math.round(stampW * 0.12)}px "Space Grotesk", sans-serif`;
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(brandText.toUpperCase(), 0, -stampH * 0.1);
 
-          ctx.font = `bold ${Math.round(stampW * 0.045)}px sans-serif`;
-          ctx.letterSpacing = '2px';
-          ctx.fillText('CUSTOM PACKAGING CERTIFIED', 0, stampH * 0.22);
-          ctx.restore();
+          if (printFinish === 'navy-ink') {
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.fillStyle = 'rgba(1, 22, 84, 0.92)';
+            ctx.strokeStyle = 'rgba(1, 22, 84, 0.75)';
+          } else if (printFinish === 'gold-foil') {
+            const goldGrad = ctx.createLinearGradient(-targetW / 2, -fontSize, targetW / 2, fontSize);
+            goldGrad.addColorStop(0, '#FEF08A');
+            goldGrad.addColorStop(0.5, '#F59E0B');
+            goldGrad.addColorStop(1, '#D97706');
+            ctx.fillStyle = goldGrad;
+            ctx.strokeStyle = '#FDE047';
+            ctx.shadowColor = 'rgba(245, 158, 11, 0.45)';
+            ctx.shadowBlur = 8;
+          } else if (printFinish === 'original') {
+            ctx.fillStyle = '#0039A2';
+            ctx.strokeStyle = '#3CD4FB';
+          } else {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.25)';
+            ctx.shadowBlur = 4;
+          }
 
-          // Selection border
-          ctx.strokeStyle = 'rgba(217, 119, 6, 0.6)';
+          // Subtle accent line above & below cleanly framed wordmark
+          ctx.font = `800 ${fontSize}px "Space Grotesk", "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText(title, 0, -subSize * 0.65);
+
           ctx.lineWidth = 2;
-          ctx.setLineDash([6, 3]);
-          ctx.strokeRect(-stampW / 2 - 6, -stampH / 2 - 6, stampW + 12, stampH + 12);
+          ctx.beginPath();
+          ctx.moveTo(-targetW * 0.34, subSize * 0.55);
+          ctx.lineTo(targetW * 0.34, subSize * 0.55);
+          ctx.stroke();
+
+          ctx.font = `700 ${subSize}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillText('FROM IMPACT TO INTACT', 0, subSize * 1.9);
         }
 
         ctx.restore();
@@ -213,9 +254,18 @@ export default function LogoCustomizer() {
     baseImg.src = currentBoxImage;
   }, [currentBoxImage, logoUrl, brandText, logoPos, logoScale, logoRotation, printFinish]);
 
-  // Mouse & Touch Drag Handlers
+  const handleSelectBox = (box: PresetBox) => {
+    setSelectedBoxId(box.id);
+    setCustomBoxUrl(null);
+    setLogoPos(box.defaultPos);
+    setLogoScale(box.defaultScale);
+    setLogoRotation(box.defaultAngle);
+    setPrintFinish(box.recommendedFinish);
+  };
+
   const handlePointerDown = (clientX: number, clientY: number) => {
     isDraggingRef.current = true;
+    setIsDragging(true);
     dragStartRef.current = { x: clientX, y: clientY };
   };
 
@@ -226,17 +276,17 @@ export default function LogoCustomizer() {
     const dy = (clientY - dragStartRef.current.y) / rect.height;
     dragStartRef.current = { x: clientX, y: clientY };
 
-    setLogoPos(prev => ({
-      x: Math.max(0.1, Math.min(0.9, prev.x + dx)),
-      y: Math.max(0.1, Math.min(0.9, prev.y + dy)),
+    setLogoPos((prev) => ({
+      x: Math.max(0.12, Math.min(0.88, prev.x + dx)),
+      y: Math.max(0.12, Math.min(0.88, prev.y + dy)),
     }));
   };
 
   const handlePointerUp = () => {
     isDraggingRef.current = false;
+    setIsDragging(false);
   };
 
-  // Upload Custom Box Photo
   const handleBoxUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -249,245 +299,275 @@ export default function LogoCustomizer() {
     }
   };
 
-  // Upload Custom Logo
   const handleLogoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       const reader = new FileReader();
       reader.onload = (ev) => {
         setLogoUrl(ev.target?.result as string);
+        setPrintFinish('original');
       };
       reader.readAsDataURL(file);
     }
   };
 
-  // Download High-Res Mockup
+  const handleResetPlacement = () => {
+    setLogoPos(activePreset.defaultPos);
+    setLogoScale(activePreset.defaultScale);
+    setLogoRotation(activePreset.defaultAngle);
+  };
+
   const handleDownloadMockup = () => {
     if (!canvasRef.current) return;
     const link = document.createElement('a');
-    link.download = `executive-packs-mockup-${Date.now()}.png`;
+    link.download = `executive-packs-mockup-${selectedBoxId}-${Date.now()}.png`;
     link.href = canvasRef.current.toDataURL('image/png', 1.0);
     link.click();
   };
 
   return (
-    <section id="customizer-section" className="py-10 sm:py-24 bg-white border-t border-stone-200">
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-900 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-amber-700" /> Interactive Mockup Studio
+    <section
+      id="customizer-section"
+      className="py-14 sm:py-24 bg-gradient-to-br from-[#020B2D] via-[#011654] to-[#000A45] text-white border-y border-[#1E3A8A]/60 relative overflow-hidden"
+    >
+      {/* Studio Ambient Lighting */}
+      <div className="absolute -top-32 right-1/4 w-[560px] h-[340px] bg-[#0058D4]/25 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 left-1/4 w-[440px] h-[280px] bg-[#3CD4FB]/10 rounded-full blur-3xl pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Top Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 sm:mb-10">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#3CD4FB]/15 border border-[#3CD4FB]/35 text-[#3CD4FB] text-[11px] font-black uppercase tracking-widest mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-[#3CD4FB]" />
+              <span>Interactive Brand Mockup Studio</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-white">
+              Preview Your Brand on <span className="text-[#3CD4FB]">Clean Studio Packaging</span>
+            </h2>
+            <p className="text-xs sm:text-base text-slate-300 mt-2 font-medium leading-relaxed">
+              Choose an unprinted box model or upload your own photo. Drop your logo, drag it directly onto the box face, test foil &amp; ink finishes, and download your high-res proof.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight">
-            See Your Logo Razor-Sharp on Real Packaging
-          </h2>
-          <p className="text-xs sm:text-base text-stone-600 mt-2 sm:mt-3 font-medium px-2">
-            Upload your packaging box or select a studio model below. Drop your logo, drag it to position, and preview authentic factory printing finishes.
-          </p>
+
+          <button
+            type="button"
+            onClick={() => {
+              setLogoUrl('/assets/executive-packs-logo.jpg');
+              setPrintFinish('original');
+            }}
+            className="self-start lg:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#3CD4FB] hover:text-[#020B2D] text-white border border-white/20 text-xs font-bold flex items-center gap-2 transition whitespace-nowrap shrink-0"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/executive-packs-logo.jpg"
+              alt="EP Logo"
+              className="w-5 h-5 rounded-md object-cover shrink-0"
+            />
+            <span>Preview Official EP Logo</span>
+          </button>
         </div>
 
-        {/* 2-Column Mockup Workspace */}
-        <div className="bg-[#faf8f5] rounded-2xl sm:rounded-3xl border border-stone-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          
-          {/* Column 1: Interactive Controls (lg: 5 cols) */}
-          <div className="p-4 sm:p-8 lg:p-10 lg:col-span-5 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200 space-y-5 sm:space-y-7">
-            <div className="space-y-5 sm:space-y-6">
-
-              {/* Step 1: Select Box or Upload Custom Box */}
+        {/* Full-Width 12-Col Dark Studio Workbench */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          {/* Left Panel: Visual Controls */}
+          <div className="lg:col-span-5 bg-[#041856]/80 backdrop-blur-md border border-[#1E3A8A]/80 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5 shadow-2xl">
+            <div className="space-y-5">
+              {/* Step 1: Visual Box Selector Grid */}
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-bold text-stone-700 uppercase tracking-wider">
-                    1. Select Packaging Box:
-                  </label>
-                  <label className="text-xs font-bold text-amber-800 hover:text-amber-900 cursor-pointer flex items-center gap-1">
-                    <Upload className="w-3 h-3" />
-                    <span>Upload Own Box</span>
+                <div className="flex items-center justify-between mb-2.5">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
+                    1. Select Unprinted Box Model
+                  </span>
+                  <label className="text-[11px] font-bold text-[#3CD4FB] hover:underline cursor-pointer flex items-center gap-1">
+                    <ImagePlus className="w-3.5 h-3.5" />
+                    <span>Upload Box</span>
                     <input type="file" accept="image/*" onChange={handleBoxUpload} className="hidden" />
                   </label>
                 </div>
 
-                {/* Clean Dropdown Selector */}
-                <div className="relative">
-                  <select
-                    value={customBoxUrl ? 'custom' : selectedBoxId}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val === 'custom') return;
-                      const box = PRESET_BOXES.find(b => b.id === val);
-                      if (box) {
-                        setSelectedBoxId(box.id);
-                        setCustomBoxUrl(null);
-                        setLogoPos(box.defaultPos);
-                        setLogoScale(box.defaultScale);
-                        setLogoRotation(box.defaultAngle);
-                      }
-                    }}
-                    className="w-full appearance-none bg-white border border-stone-300 hover:border-stone-400 focus:border-amber-700 rounded-xl px-3.5 py-2.5 text-xs font-bold text-stone-800 shadow-2xs focus:outline-none transition pr-10 cursor-pointer"
-                  >
-                    {PRESET_BOXES.map((b) => (
-                      <option key={b.id} value={b.id}>
-                        {b.name} — ({b.category})
-                      </option>
-                    ))}
-                    {customBoxUrl && <option value="custom">Uploaded Custom Box Photo</option>}
-                  </select>
-                  <ChevronDown className="w-4 h-4 text-stone-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                </div>
-
-                {/* Selected Active Box Compact Bar */}
-                <div className="mt-2 flex items-center gap-2.5 p-2 rounded-xl bg-white border border-stone-200 shadow-2xs">
-                  <div className="w-10 h-8 rounded-lg overflow-hidden bg-stone-100 shrink-0 border border-stone-200">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={currentBoxImage} 
-                      alt="Selected Box" 
-                      className="w-full h-full object-cover" 
-                    />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-stone-900 truncate">
-                      {customBoxUrl ? 'Custom Box Model' : (PRESET_BOXES.find(b => b.id === selectedBoxId)?.name || 'Packaging Box')}
-                    </p>
-                    <p className="text-[10px] text-stone-500 font-medium truncate">
-                      {customBoxUrl ? 'User uploaded custom photo' : (PRESET_BOXES.find(b => b.id === selectedBoxId)?.category || 'Studio Model')}
-                    </p>
-                  </div>
-                  <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 shrink-0">
-                    Selected
-                  </span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
+                  {PRESET_BOXES.map((box) => {
+                    const isActive = !customBoxUrl && selectedBoxId === box.id;
+                    return (
+                      <button
+                        key={box.id}
+                        type="button"
+                        onClick={() => handleSelectBox(box)}
+                        className={`flex items-center gap-2.5 p-2 rounded-2xl border text-left transition ${
+                          isActive
+                            ? 'bg-[#0039A2]/60 border-[#3CD4FB] shadow-md shadow-[#3CD4FB]/15'
+                            : 'bg-[#011245]/70 border-[#1E3A8A]/70 hover:border-[#3CD4FB]/45 hover:bg-[#061D6B]'
+                        }`}
+                      >
+                        <div className="w-11 h-9 rounded-xl overflow-hidden bg-[#EDEDED] shrink-0 border border-white/10">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={box.image} alt={box.name} className="w-full h-full object-cover" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-[11px] font-bold text-white truncate">{box.name}</div>
+                          <div className="text-[9px] text-sky-200/80 font-medium truncate">{box.category}</div>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Step 2: Upload Brand Logo */}
+              {/* Step 2: Logo Upload or Brand Typography */}
               <div>
-                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block mb-2">
-                  2. Upload Brand Logo (.PNG, .JPG, .SVG):
-                </label>
-                <div className="flex gap-2">
-                  <label className="flex-1 flex items-center justify-center gap-2 p-2.5 sm:p-3 rounded-xl border-2 border-dashed border-stone-300 hover:border-amber-700 bg-white cursor-pointer transition group">
-                    <Upload className="w-3.5 h-3.5 text-stone-400 group-hover:text-amber-700" />
-                    <span className="text-xs font-bold text-stone-800">
-                      {logoUrl ? 'Change Logo' : 'Choose Logo File'}
-                    </span>
-                    <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
-                  </label>
-
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">
+                    2. Your Brand Logo or Text
+                  </span>
                   {logoUrl && (
                     <button
-                      onClick={() => setLogoUrl(null)}
-                      className="px-3 py-2 text-xs font-bold text-stone-500 hover:text-red-600 bg-stone-100 rounded-xl"
+                      type="button"
+                      onClick={() => {
+                        setLogoUrl(null);
+                        setPrintFinish(activePreset.recommendedFinish);
+                      }}
+                      className="text-[11px] font-bold text-rose-300 hover:text-rose-200 whitespace-nowrap shrink-0"
                     >
-                      Reset
+                      Clear Logo
                     </button>
                   )}
                 </div>
 
+                <div className="flex gap-2">
+                  <label className="flex-1 flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-[#3CD4FB]/45 hover:border-[#3CD4FB] bg-[#011245]/70 cursor-pointer transition whitespace-nowrap">
+                    <Upload className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
+                    <span className="text-xs font-bold text-white whitespace-nowrap truncate">
+                      {logoUrl ? 'Upload Different Logo (.PNG / .SVG)' : 'Upload Your Logo (.PNG / .JPG)'}
+                    </span>
+                    <input type="file" accept="image/*" onChange={handleLogoUpload} className="hidden" />
+                  </label>
+                </div>
+
                 {!logoUrl && (
-                  <div className="mt-2">
-                    <input
-                      type="text"
-                      value={brandText}
-                      onChange={(e) => setBrandText(e.target.value)}
-                      placeholder="Or enter brand name stamp..."
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 font-bold text-stone-900 text-xs focus:outline-none focus:border-amber-700"
-                    />
-                  </div>
+                  <input
+                    type="text"
+                    value={brandText}
+                    onChange={(e) => setBrandText(e.target.value)}
+                    placeholder="Type brand name to preview live..."
+                    className="mt-2 w-full px-3.5 py-2.5 rounded-xl bg-[#011245]/90 border border-[#1E3A8A] text-white placeholder-slate-400 font-bold text-xs focus:outline-none focus:border-[#3CD4FB]"
+                  />
                 )}
               </div>
 
-              {/* Step 3: Print Finish Selector */}
+              {/* Step 3: Finish Swatches */}
               <div>
-                <label className="text-xs font-bold text-stone-700 uppercase tracking-wider block mb-2">
-                  3. Realistic Print Finish:
-                </label>
-                <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
-                  {[
-                    { id: 'black-ink', label: 'Eco Black Ink', desc: 'Blends into fibers' },
-                    { id: 'gold-foil', label: 'Gold Hot Foil', desc: 'Metallic shine' },
-                    { id: 'white-ink', label: 'Opaque White', desc: 'Screenprint ink' },
-                    { id: 'original', label: 'Full CMYK Color', desc: 'True photo color' },
-                  ].map((fin) => (
-                    <button
-                      key={fin.id}
-                      onClick={() => setPrintFinish(fin.id as any)}
-                      className={`p-2 sm:p-2.5 rounded-xl text-left border transition active:scale-95 ${
-                        printFinish === fin.id
-                          ? 'border-amber-700 bg-amber-50/80 shadow-2xs'
-                          : 'border-stone-200 bg-white hover:bg-stone-50'
-                      }`}
-                    >
-                      <span className="block text-xs font-bold text-stone-900">{fin.label}</span>
-                      <span className="block text-[9px] sm:text-[10px] text-stone-500">{fin.desc}</span>
-                    </button>
-                  ))}
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-200 block mb-2">
+                  3. Select Print Finish
+                </span>
+                <div className="grid grid-cols-2 gap-2">
+                  {FINISH_OPTIONS.map((fin) => {
+                    const active = printFinish === fin.id;
+                    return (
+                      <button
+                        key={fin.id}
+                        type="button"
+                        onClick={() => setPrintFinish(fin.id)}
+                        className={`flex items-center gap-2.5 p-2.5 rounded-xl text-left border transition ${
+                          active
+                            ? 'border-[#3CD4FB] bg-[#0039A2]/60 shadow-sm'
+                            : 'border-[#1E3A8A]/70 bg-[#011245]/60 hover:border-white/30'
+                        }`}
+                      >
+                        <span className={`w-5 h-5 rounded-full shrink-0 shadow-inner ${fin.swatchClass}`} />
+                        <div className="min-w-0">
+                          <span className="block text-[11px] font-bold text-white truncate">{fin.label}</span>
+                          <span className="block text-[9px] text-sky-200/75 truncate">{fin.desc}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Step 4: Scale & Rotation Fine Sliders */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-stone-200/90 space-y-3">
-                <div>
-                  <div className="flex justify-between text-xs font-semibold text-stone-600 mb-1">
-                    <span className="flex items-center gap-1"><ZoomIn className="w-3.5 h-3.5 text-stone-400" /> Logo Scale:</span>
-                    <span className="font-mono font-bold text-stone-900">{Math.round(logoScale * 100)}%</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="0.15"
-                    max="0.65"
-                    step="0.01"
-                    value={logoScale}
-                    onChange={(e) => setLogoScale(Number(e.target.value))}
-                    className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-700"
-                  />
+              {/* Step 4: Scale, Rotation & Center Reset */}
+              <div className="p-3.5 rounded-2xl bg-[#011245]/75 border border-[#1E3A8A]/80 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-sky-200 whitespace-nowrap">
+                    Fine Alignment
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleResetPlacement}
+                    className="inline-flex items-center gap-1 text-[10px] font-bold text-[#3CD4FB] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    <RefreshCw className="w-3 h-3 shrink-0" />
+                    <span>Center on Box</span>
+                  </button>
                 </div>
 
-                <div>
-                  <div className="flex justify-between text-xs font-semibold text-stone-600 mb-1">
-                    <span className="flex items-center gap-1"><RotateCw className="w-3.5 h-3.5 text-stone-400" /> Rotation Angle:</span>
-                    <span className="font-mono font-bold text-stone-900">{logoRotation}°</span>
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <div className="flex justify-between text-[11px] font-semibold text-slate-300 mb-1">
+                      <span className="flex items-center gap-1">
+                        <ZoomIn className="w-3 h-3 text-[#3CD4FB]" /> Size
+                      </span>
+                      <span className="font-mono font-bold text-white">{Math.round(logoScale * 100)}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="0.12"
+                      max="0.55"
+                      step="0.01"
+                      value={logoScale}
+                      onChange={(e) => setLogoScale(Number(e.target.value))}
+                      className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#3CD4FB]"
+                    />
                   </div>
-                  <input
-                    type="range"
-                    min="-45"
-                    max="45"
-                    step="1"
-                    value={logoRotation}
-                    onChange={(e) => setLogoRotation(Number(e.target.value))}
-                    className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-amber-700"
-                  />
+
+                  <div>
+                    <div className="flex justify-between text-[11px] font-semibold text-slate-300 mb-1">
+                      <span className="flex items-center gap-1">
+                        <RotateCw className="w-3 h-3 text-[#3CD4FB]" /> Angle
+                      </span>
+                      <span className="font-mono font-bold text-white">{logoRotation}&deg;</span>
+                    </div>
+                    <input
+                      type="range"
+                      min="-35"
+                      max="35"
+                      step="1"
+                      value={logoRotation}
+                      onChange={(e) => setLogoRotation(Number(e.target.value))}
+                      className="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#3CD4FB]"
+                    />
+                  </div>
                 </div>
               </div>
-
             </div>
 
-            {/* Clean Desktop Action Buttons Row */}
-            <div className="hidden lg:flex items-center gap-2.5 pt-4">
+            {/* Action CTA Buttons */}
+            <div className="flex flex-wrap sm:flex-nowrap gap-2.5 pt-2">
               <button
+                type="button"
                 onClick={handleDownloadMockup}
-                className="flex-1 py-3 px-4 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition"
+                className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 whitespace-nowrap shrink-0"
               >
-                <Download className="w-4 h-4 text-amber-400" />
-                <span>Download Mockup</span>
+                <Download className="w-4 h-4 text-[#3CD4FB] shrink-0" />
+                <span>Download Proof</span>
               </button>
 
               <a
                 href="#quote-section"
-                className="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-stone-950 font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition text-center"
+                className="flex-1 py-3 px-4 rounded-xl bg-[#3CD4FB] hover:bg-[#6BE0FC] text-[#020B2D] font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-[#3CD4FB]/25 transition active:scale-95 whitespace-nowrap shrink-0"
               >
-                <Sparkles className="w-4 h-4" />
-                <span>Get Factory Quote</span>
+                <span>Order This Box</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
             </div>
-
           </div>
 
-          {/* Column 2: High-Res Interactive Canvas (lg: 7 cols) */}
-          <div className="p-4 sm:p-6 lg:p-8 lg:col-span-7 flex flex-col items-center justify-center bg-stone-100 relative min-h-[360px] sm:min-h-[500px]">
-            
-            {/* Canvas Container with Integrated Subtle Floating Chip */}
-            <div 
-              className="relative w-full max-w-xl aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-stone-300 bg-white cursor-grab active:cursor-grabbing select-none"
+          {/* Right Panel: Expansive Clean Studio Canvas */}
+          <div className="lg:col-span-7 flex flex-col justify-between bg-[#041856]/55 backdrop-blur-md border border-[#1E3A8A]/80 rounded-3xl p-4 sm:p-6 shadow-2xl">
+            <div
+              className={`relative w-full aspect-[4/3] rounded-2xl overflow-hidden bg-[#EDEDED] border-2 transition cursor-grab active:cursor-grabbing select-none ${
+                isDragging ? 'border-[#3CD4FB] shadow-[0_0_30px_rgba(60,212,251,0.28)]' : 'border-white/15'
+              }`}
               onMouseDown={(e) => handlePointerDown(e.clientX, e.clientY)}
               onMouseMove={(e) => handlePointerMove(e.clientX, e.clientY)}
               onMouseUp={handlePointerUp}
@@ -498,47 +578,29 @@ export default function LogoCustomizer() {
             >
               <canvas ref={canvasRef} className="w-full h-full object-cover" />
 
-              {/* Subtle Touch/Drag Indicator Inside Canvas */}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-medium flex items-center gap-1.5 shadow-sm pointer-events-none">
-                <Move className="w-3 h-3 text-amber-300" />
-                <span>Touch & drag logo</span>
+              {/* Clean Floating Studio Pill Indicators (Not baked into exported PNG!) */}
+              <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#011C6B]/85 backdrop-blur-md text-white text-[10px] font-semibold flex items-center gap-1.5 border border-white/15 shadow-sm pointer-events-none whitespace-nowrap">
+                <Move className="w-3 h-3 text-[#3CD4FB] shrink-0" />
+                <span>Drag anywhere on box to position</span>
               </div>
 
-              {/* Canvas Resolution Chip */}
-              <div className="hidden sm:block absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-stone-300 text-[10px] font-mono pointer-events-none">
-                1200 × 900 Ultra-Sharp
+              <div className="hidden sm:flex items-center gap-1.5 absolute top-3 right-3 px-3 py-1 rounded-full bg-[#011C6B]/85 backdrop-blur-md text-sky-200 text-[10px] font-mono font-bold border border-white/15 pointer-events-none whitespace-nowrap">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                <span>1200 &times; 900 Clean Export</span>
               </div>
             </div>
 
-            {/* Mobile-Only Action Buttons Bar (Clean, Compact, Side-by-Side right below canvas) */}
-            <div className="lg:hidden w-full max-w-xl flex items-center gap-2 mt-3.5">
-              <button
-                onClick={handleDownloadMockup}
-                className="flex-1 py-3 px-3.5 rounded-xl bg-stone-900 active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition"
-              >
-                <Download className="w-4 h-4 text-amber-400 shrink-0" />
-                <span className="truncate">Download Mockup</span>
-              </button>
-
-              <a
-                href="#quote-section"
-                className="flex-1 py-3 px-3.5 rounded-xl bg-amber-500 active:scale-95 text-stone-950 font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition text-center"
-              >
-                <Sparkles className="w-4 h-4 shrink-0" />
-                <span className="truncate">Get Quote</span>
-              </a>
+            {/* Subtle Helper Bar Below Canvas */}
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-sky-200/80 px-1">
+              <span>
+                Active Box: <strong className="text-white">{customBoxUrl ? 'Custom Upload' : activePreset.name}</strong>
+              </span>
+              <span className="font-mono text-[10px] text-[#3CD4FB]">
+                Tip: Try &ldquo;Metallic Foil&rdquo; on Navy Magnetic Box or &ldquo;Royal Navy Ink&rdquo; on Kraft
+              </span>
             </div>
-
-            {/* Bottom Tip */}
-            <div className="mt-3 text-center text-[11px] sm:text-xs text-stone-500 font-medium flex items-center justify-center gap-1.5 px-2">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-              <span>Pro Tip: Use <strong className="text-stone-700">Eco Black Ink</strong> for kraft, or <strong className="text-stone-700">Gold Hot Foil</strong> for luxury gifts.</span>
-            </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

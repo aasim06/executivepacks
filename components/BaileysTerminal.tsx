@@ -49,7 +49,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
   });
 
   const [isLoading, setIsLoading] = useState(false);
-  const [recipientPhone, setRecipientPhone] = useState('03001234567');
+  const [recipientPhone, setRecipientPhone] = useState('03373714845');
   const [messageBody, setMessageBody] = useState('Assalam-o-Alaikum! Executive Packs factory se quotation and dieline proof update.');
   const [isSending, setIsSending] = useState(false);
 
@@ -175,7 +175,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
     <div className="space-y-6 w-full">
       
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-800/80">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#1E3A8A]/80">
         <div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -190,7 +190,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                   v7 Multi-Device
                 </span>
               </div>
-              <p className="text-xs text-stone-400 mt-0.5">
+              <p className="text-xs text-slate-300 mt-0.5">
                 Scan QR code to authorize official WhatsApp session. Dispatch quotes, dieline dockets &amp; auto-replies.
               </p>
             </div>
@@ -198,17 +198,17 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
         </div>
 
         {/* Action Controls */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={handleToggleAutoReply}
-            className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border ${
+            className={`px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border whitespace-nowrap shrink-0 ${
               baileysState.autoReply
                 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
-                : 'bg-stone-900 text-stone-400 border-stone-800 hover:text-white'
+                : 'bg-[#041447] text-slate-300 border-[#1E3A8A] hover:text-white'
             }`}
             title="Toggle instant welcome auto-response for incoming customer messages"
           >
-            <Bot className="w-3.5 h-3.5" />
+            <Bot className="w-3.5 h-3.5 shrink-0" />
             <span>Auto-Reply: {baileysState.autoReply ? 'ON' : 'OFF'}</span>
           </button>
 
@@ -216,18 +216,18 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
             <button
               onClick={handleDisconnect}
               disabled={isLoading}
-              className="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
             >
-              <Power className="w-3.5 h-3.5" />
+              <Power className="w-3.5 h-3.5 shrink-0" />
               <span>Disconnect Session</span>
             </button>
           ) : (
             <button
               onClick={handleStart}
               disabled={isLoading}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white text-xs font-bold shadow-lg shadow-emerald-950 transition flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 shrink-0 ${isLoading ? 'animate-spin' : ''}`} />
               <span>{baileysState.status === 'connecting' ? 'Refresh QR Code' : 'Generate WhatsApp QR'}</span>
             </button>
           )}
@@ -235,14 +235,14 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
       </div>
 
       {/* Status Ribbon */}
-      <div className="p-4 rounded-2xl bg-stone-900/60 border border-stone-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-2xl bg-[#041447]/60 border border-[#1E3A8A]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
           <span className={`w-3 h-3 rounded-full ${
             baileysState.status === 'connected'
               ? 'bg-emerald-400 shadow-[0_0_10px_#34d399]'
               : baileysState.status === 'connecting'
-              ? 'bg-amber-400 animate-ping'
-              : 'bg-stone-500'
+              ? 'bg-[#3CD4FB] animate-ping'
+              : 'bg-slate-500'
           }`}></span>
           <div>
             <span className="font-bold text-white uppercase tracking-wider font-mono text-[11px]">
@@ -252,8 +252,8 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
               baileysState.status === 'connected'
                 ? 'text-emerald-400'
                 : baileysState.status === 'connecting'
-                ? 'text-amber-400'
-                : 'text-stone-400'
+                ? 'text-[#3CD4FB]'
+                : 'text-slate-400'
             }`}>
               {baileysState.status === 'connected'
                 ? `Connected (Phone: +${baileysState.user?.id})`
@@ -264,7 +264,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-stone-400 text-[11px] font-mono">
+        <div className="flex items-center gap-4 text-slate-300 text-[11px] font-mono">
           <span>Transport: WebSocket</span>
           <span>•</span>
           <span>Auth: Multi-File</span>
@@ -277,7 +277,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         {/* Left Column: QR Scan Terminal or Connected Dashboard (6 cols) */}
-        <div className="lg:col-span-6 bg-stone-900/70 border border-stone-800/80 rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[460px]">
+        <div className="lg:col-span-6 bg-[#041447]/70 border border-[#1E3A8A]/80 rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[460px]">
           
           {baileysState.status === 'connected' ? (
             <div className="w-full space-y-6 py-6 animate-in fade-in">
@@ -292,23 +292,23 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                 <h3 className="text-2xl font-black text-white pt-2">
                   +{baileysState.user?.id}
                 </h3>
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-slate-300">
                   {baileysState.user?.name || 'Executive Packs Manufacturing Official'}
                 </p>
               </div>
 
-              <div className="p-4 rounded-2xl bg-stone-950/80 border border-stone-800 text-left space-y-2 text-xs font-mono">
-                <div className="flex items-center justify-between text-stone-400">
+              <div className="p-4 rounded-2xl bg-[#000A45]/80 border border-[#1E3A8A] text-left space-y-2 text-xs font-mono">
+                <div className="flex items-center justify-between text-slate-300">
                   <span>Device Protocol:</span>
                   <span className="text-emerald-400 font-bold">WhatsApp Web Companion</span>
                 </div>
-                <div className="flex items-center justify-between text-stone-400">
+                <div className="flex items-center justify-between text-slate-300">
                   <span>Automatic Responses:</span>
-                  <span className={baileysState.autoReply ? 'text-emerald-400' : 'text-stone-500'}>
+                  <span className={baileysState.autoReply ? 'text-emerald-400' : 'text-slate-400'}>
                     {baileysState.autoReply ? 'Enabled (Active)' : 'Disabled'}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-stone-400">
+                <div className="flex items-center justify-between text-slate-300">
                   <span>Status:</span>
                   <span className="text-emerald-400 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -319,7 +319,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
 
               <button
                 onClick={handleDisconnect}
-                className="px-5 py-2.5 rounded-xl bg-stone-800 hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800/60 border border-stone-700 text-xs font-bold text-stone-300 transition cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-[#1E3A8A] hover:bg-rose-950/50 hover:text-rose-300 hover:border-rose-800/60 border border-[#1E3A8A] text-xs font-bold text-slate-200 transition cursor-pointer whitespace-nowrap"
               >
                 Log Out / Change Linked Phone
               </button>
@@ -327,19 +327,19 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
           ) : baileysState.status === 'connecting' && baileysState.qr ? (
             <div className="space-y-6 w-full animate-in fade-in">
               <div className="space-y-1 text-center">
-                <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                <span className="px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-[#3CD4FB]/15 text-[#3CD4FB] border border-[#3CD4FB]/35">
                   Point Smartphone Camera Below
                 </span>
                 <h3 className="text-xl font-black text-white pt-2">
                   Scan WhatsApp Web QR Code
                 </h3>
-                <p className="text-xs text-stone-400 max-w-sm mx-auto">
+                <p className="text-xs text-slate-300 max-w-sm mx-auto">
                   Open WhatsApp on your phone, navigate to <strong>Linked Devices</strong>, and scan this QR code to link your account.
                 </p>
               </div>
 
               {/* The QR Image */}
-              <div className="relative inline-block mx-auto p-4 rounded-3xl bg-white shadow-2xl border-4 border-amber-500/30">
+              <div className="relative inline-block mx-auto p-4 rounded-3xl bg-white shadow-2xl border-4 border-[#3CD4FB]/40">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={baileysState.qr}
@@ -350,17 +350,17 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
 
               {/* Instructions Steps */}
               <div className="grid grid-cols-3 gap-2 text-left max-w-md mx-auto pt-2">
-                <div className="p-2.5 rounded-xl bg-stone-950 border border-stone-800 text-[11px]">
-                  <span className="text-amber-400 font-bold block mb-1">1. Open WhatsApp</span>
-                  <span className="text-stone-400">Go to Settings &gt; Linked Devices.</span>
+                <div className="p-2.5 rounded-xl bg-[#000A45] border border-[#1E3A8A] text-[11px]">
+                  <span className="text-[#3CD4FB] font-bold block mb-1">1. Open WhatsApp</span>
+                  <span className="text-slate-300">Go to Settings &gt; Linked Devices.</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-stone-950 border border-stone-800 text-[11px]">
-                  <span className="text-amber-400 font-bold block mb-1">2. Tap Link</span>
-                  <span className="text-stone-400">Tap &ldquo;Link a Device&rdquo; button.</span>
+                <div className="p-2.5 rounded-xl bg-[#000A45] border border-[#1E3A8A] text-[11px]">
+                  <span className="text-[#3CD4FB] font-bold block mb-1">2. Tap Link</span>
+                  <span className="text-slate-300">Tap &ldquo;Link a Device&rdquo; button.</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-stone-950 border border-stone-800 text-[11px]">
-                  <span className="text-amber-400 font-bold block mb-1">3. Scan QR</span>
-                  <span className="text-stone-400">Aim camera at this box.</span>
+                <div className="p-2.5 rounded-xl bg-[#000A45] border border-[#1E3A8A] text-[11px]">
+                  <span className="text-[#3CD4FB] font-bold block mb-1">3. Scan QR</span>
+                  <span className="text-slate-300">Aim camera at this box.</span>
                 </div>
               </div>
 
@@ -368,32 +368,32 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                 <button
                   onClick={handleStart}
                   disabled={isLoading}
-                  className="text-xs font-mono text-amber-400 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-mono text-[#3CD4FB] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                 >
-                  <RefreshCw className="w-3 h-3" />
+                  <RefreshCw className="w-3 h-3 shrink-0" />
                   <span>QR not scanning? Click here to refresh</span>
                 </button>
               </div>
             </div>
           ) : (
             <div className="space-y-5 py-10 max-w-sm mx-auto text-center">
-              <div className="w-16 h-16 rounded-2xl bg-stone-800 border border-stone-700 flex items-center justify-center text-stone-400 mx-auto">
-                <Smartphone className="w-8 h-8 text-amber-400" />
+              <div className="w-16 h-16 rounded-2xl bg-[#061852] border border-[#1E3A8A] flex items-center justify-center text-slate-300 mx-auto">
+                <Smartphone className="w-8 h-8 text-[#3CD4FB]" />
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white mb-1">
                   No Active WhatsApp Session
                 </h3>
-                <p className="text-xs text-stone-400 leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   Click the button below to initialize the Baileys multi-device gateway and display your pairing QR code.
                 </p>
               </div>
               <button
                 onClick={handleStart}
                 disabled={isLoading}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white font-bold text-xs uppercase tracking-wider shadow-lg transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 whitespace-nowrap"
               >
-                <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-4 h-4 shrink-0 ${isLoading ? 'animate-spin' : ''}`} />
                 <span>Launch Baileys &amp; Generate QR</span>
               </button>
             </div>
@@ -405,8 +405,8 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
         <div className="lg:col-span-6 space-y-6">
           
           {/* Direct Dispatcher Form */}
-          <div className="bg-stone-900/70 border border-stone-800/80 rounded-3xl p-6 sm:p-7 shadow-xl">
-            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-stone-800/80">
+          <div className="bg-[#041447]/70 border border-[#1E3A8A]/80 rounded-3xl p-6 sm:p-7 shadow-xl">
+            <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-[#1E3A8A]/80">
               <Send className="w-4 h-4 text-emerald-400" />
               <h3 className="text-sm font-bold text-white uppercase tracking-wider">
                 Send Message via Linked WhatsApp
@@ -415,7 +415,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
 
             <form onSubmit={handleSendMessage} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-stone-300 mb-1.5 font-mono">
+                <label className="block text-xs font-bold text-slate-200 mb-1.5 font-mono">
                   Recipient WhatsApp Number (Pakistan or International)
                 </label>
                 <input
@@ -423,17 +423,17 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                   required
                   value={recipientPhone}
                   onChange={(e) => setRecipientPhone(e.target.value)}
-                  placeholder="e.g. 03001234567 or 923001234567"
-                  className="w-full bg-stone-950 border border-stone-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 font-mono"
+                  placeholder="e.g. 03373714845 or 923373714845"
+                  className="w-full bg-[#000A45] border border-[#1E3A8A] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 font-mono"
                 />
-                <span className="text-[10px] text-stone-400 mt-1 block">
+                <span className="text-[10px] text-slate-300 mt-1 block">
                   Local 03xx numbers are automatically formatted to Pakistan international format (+92).
                 </span>
               </div>
 
               {/* Quick Template Chips */}
               <div>
-                <label className="block text-[11px] font-bold text-stone-400 mb-1.5 uppercase font-mono">
+                <label className="block text-[11px] font-bold text-slate-300 mb-1.5 uppercase font-mono">
                   Quick Presets:
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -442,16 +442,16 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                     onClick={() => setMessageBody(
                       'Assalam-o-Alaikum! Executive Packs se baat kar raha hoon. Aapka custom CAD dieline proof ready hai, review ke liye WhatsApp par share kar rahe hain.'
                     )}
-                    className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[11px] font-medium text-stone-300 border border-stone-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#1E3A8A] hover:bg-[#1E3A8A] text-[11px] font-medium text-slate-200 border border-[#1E3A8A] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     CAD Dieline Proof
                   </button>
                   <button
                     type="button"
                     onClick={() => setMessageBody(
-                      'Assalam-o-Alaikum! Executive Packs factory se aapke 5,000 Gable Boxes ka formal wholesale rate $0.42/unit calculate ho gaya hai. Dispatch timeline 5 days hai.'
+                      'Assalam-o-Alaikum! Executive Packs factory se aapke 5,000 Gable Boxes ka order confirm ho gaya hai aur production queue mein lag chuka hai. Dispatch timeline 5 days hai.'
                     )}
-                    className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[11px] font-medium text-stone-300 border border-stone-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#1E3A8A] hover:bg-[#1E3A8A] text-[11px] font-medium text-slate-200 border border-[#1E3A8A] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Wholesale Quote
                   </button>
@@ -460,7 +460,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                     onClick={() => setMessageBody(
                       'Dear Client, aapka Executive Packs physical sample box dispatch ho chuka hai. Tracking details shortly share kar di jayengi.'
                     )}
-                    className="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 text-[11px] font-medium text-stone-300 border border-stone-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-[#1E3A8A] hover:bg-[#1E3A8A] text-[11px] font-medium text-slate-200 border border-[#1E3A8A] cursor-pointer whitespace-nowrap shrink-0"
                   >
                     Sample Box Dispatch
                   </button>
@@ -468,7 +468,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-300 mb-1.5 font-mono">
+                <label className="block text-xs font-bold text-slate-200 mb-1.5 font-mono">
                   Message Body
                 </label>
                 <textarea
@@ -477,27 +477,27 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                   value={messageBody}
                   onChange={(e) => setMessageBody(e.target.value)}
                   placeholder="Type WhatsApp message here..."
-                  className="w-full bg-stone-950 border border-stone-800 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-stone-100 font-sans resize-none"
+                  className="w-full bg-[#000A45] border border-[#1E3A8A] focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-xs text-slate-100 font-sans resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSending || baileysState.status !== 'connected'}
-                className={`w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 ${
+                className={`w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 whitespace-nowrap ${
                   baileysState.status === 'connected'
                     ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-950 cursor-pointer'
-                    : 'bg-stone-800 text-stone-400 cursor-not-allowed border border-stone-700'
+                    : 'bg-[#1E3A8A] text-slate-300 cursor-not-allowed border border-[#1E3A8A]'
                 }`}
               >
                 {isSending ? (
                   <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <RefreshCw className="w-4 h-4 animate-spin shrink-0" />
                     <span>Transmitting via Baileys WebSocket...</span>
                   </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4" />
+                    <Send className="w-4 h-4 shrink-0" />
                     <span>
                       {baileysState.status === 'connected'
                         ? 'Send Message via Official WhatsApp'
@@ -510,7 +510,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
           </div>
 
           {/* Auto-Responder Preview Card */}
-          <div className="bg-stone-900/70 border border-stone-800/80 rounded-3xl p-5 text-xs text-stone-300 space-y-2">
+          <div className="bg-[#041447]/70 border border-[#1E3A8A]/80 rounded-3xl p-5 text-xs text-slate-200 space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <Bot className="w-4 h-4 text-emerald-400" />
@@ -519,12 +519,12 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
               <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                 baileysState.autoReply 
                   ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' 
-                  : 'bg-stone-800 text-stone-500'
+                  : 'bg-[#1E3A8A] text-slate-400'
               }`}>
                 {baileysState.autoReply ? 'ACTIVE' : 'MUTED'}
               </span>
             </div>
-            <p className="text-[11px] text-stone-400 leading-relaxed">
+            <p className="text-[11px] text-slate-300 leading-relaxed">
               Jab koi naya customer aap ke connected WhatsApp number par message karega, to system foran Executive Packs ka official welcome message aur packaging catalog lines send kar dega.
             </p>
           </div>
@@ -534,13 +534,13 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
       </div>
 
       {/* Bottom: Real-Time Event Stream Terminal */}
-      <div className="bg-stone-950 border border-stone-800/90 rounded-3xl p-6 shadow-2xl space-y-3 font-mono">
-        <div className="flex items-center justify-between pb-3 border-b border-stone-800/60">
-          <div className="flex items-center gap-2 text-xs font-bold text-stone-300">
+      <div className="bg-[#000A45] border border-[#1E3A8A]/90 rounded-3xl p-6 shadow-2xl space-y-3 font-mono">
+        <div className="flex items-center justify-between pb-3 border-b border-[#1E3A8A]/60">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
             <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
             <span>Live Baileys WebSocket Event Console</span>
           </div>
-          <span className="text-[10px] text-stone-400">
+          <span className="text-[10px] text-slate-300">
             Auto-logging real-time scans &amp; messages
           </span>
         </div>
@@ -549,7 +549,7 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
           {baileysState.logs && baileysState.logs.length > 0 ? (
             baileysState.logs.map((log) => (
               <div key={log.id} className="flex items-start gap-2.5 py-0.5">
-                <span className="text-stone-400 text-[11px] shrink-0 font-bold">
+                <span className="text-slate-300 text-[11px] shrink-0 font-bold">
                   [{log.timestamp}]
                 </span>
                 <span className={`text-[11px] leading-tight ${
@@ -558,15 +558,15 @@ export default function BaileysTerminal({ flashToast }: BaileysTerminalProps) {
                     : log.type === 'error'
                     ? 'text-rose-400'
                     : log.type === 'warning'
-                    ? 'text-amber-400'
-                    : 'text-stone-300'
+                    ? 'text-[#3CD4FB]'
+                    : 'text-slate-200'
                 }`}>
                   {log.text}
                 </span>
               </div>
             ))
           ) : (
-            <div className="text-stone-400 text-xs py-4 text-center">
+            <div className="text-slate-300 text-xs py-4 text-center">
               Listening for incoming socket events...
             </div>
           )}

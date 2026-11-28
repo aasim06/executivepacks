@@ -10,7 +10,7 @@ export interface PackagingProduct {
   badge: string;
   badgeColor: string;
   moq: number;
-  startingPrice: string;
+  startingPrice?: string;
   leadTime: string;
   materials: string[];
   features: string[];
@@ -18,2772 +18,683 @@ export interface PackagingProduct {
     standard: string;
     customizable: boolean;
   };
-  pricingTiers: {
+  pricingTiers?: {
     qty: string;
-    unitPrice: string;
+    unitPrice?: string;
     savings?: string;
   }[];
 }
 
 export const CATEGORIES_LIST = [
   { id: 'all', label: 'All Packaging' },
-  { id: 'food-bakery', label: 'Food & Bakery' },
-  { id: 'cosmetics', label: 'Cosmetics & Beauty' },
-  { id: 'apparel', label: 'Apparel & Fashion' },
-  { id: 'rigid-luxury', label: 'Rigid Luxury & Gift' },
-  { id: 'shipping-mailers', label: 'E-Commerce Mailers' },
-  { id: 'mylar-bags', label: 'Mylar Bags & Pouches' },
-  { id: 'custom-boxes', label: 'Retail & Display' },
+  { id: 'bakery-boxes', label: 'Bakery Boxes' },
+  { id: 'carry-bags', label: 'Carry Bags' },
+  { id: 'electronics-boxes', label: 'Electronics Boxes' },
+  { id: 'hanger-boxes', label: 'Hanger Boxes' },
+  { id: 'medicine-boxes', label: 'Medicine & Pharma' },
+  { id: 'rigid-boxes', label: 'Rigid Boxes' },
 ] as const;
 
 export const PACKAGING_PRODUCTS: PackagingProduct[] = [
+  // ==========================================
+  // 1. BAKERY BOXES (9 Products — bakery-1 to bakery-9)
+  // ==========================================
   {
-    "id": "custom-frozen-food-boxes",
-    "name": "Custom Frozen Food Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured frozen food boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Printed-Frozen-Food-Boxes.webp",
-    "hoverImage": "/products/Customized-Frozen-Food-Boxes.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-window-flip-box',
+    name: 'Window Flip-Top Bakery Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Front-opening bakery display box with crystal-clear top viewing window and thumb latch tab.',
+    description: 'Precision die-cut pastry and bakery carton designed for cakes, cookies, and artisanal treats. Features an easy-lift flip lid with royal blue thumb tab and clear PET showcase window.',
+    image: '/products/ep/bakery-1.jpg',
+    badge: 'Food-Grade SBS',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Bleached Food-Grade SBS', 'Crystal-Clear PET Window Film', 'Soy-Based Food-Safe Inks'],
+    features: ['Crystal-clear top display window', 'Grease-resistant food-safe interior', 'Quick-fold flip-top thumb closure'],
+    dimensions: { standard: '220mm × 160mm × 85mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-cereal-boxes",
-    "name": "Custom Cereal Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured cereal boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Cereal-Boxes-Wholesale.webp",
-    "hoverImage": "/products/Customized-Cereal-Boxes.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-long-eclair-box',
+    name: 'Long Window Pastry & Éclair Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Elongated bakery carry carton with rounded dual cutouts and interlocking side tuck flaps.',
+    description: 'Engineered specifically for éclairs, Swiss rolls, brownies, and elongated gourmet pastries. Reinforced tuck-lock wings hold delicate confections securely in place during transit.',
+    image: '/products/ep/bakery-2.jpg',
+    badge: 'Food-Grade SBS',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Food-Grade Virgin Card', 'Moisture-Resistant Inner Coat', 'FDA Certified Food Inks'],
+    features: ['Dual rounded viewing window cutouts', 'Side-lock retention dust flaps', 'Flat-packed space-saving storage'],
+    dimensions: { standard: '260mm × 110mm × 80mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-chocolate-boxes",
-    "name": "Custom Chocolate Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured chocolate boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Printed-Chocolate-Boxes.webp",
-    "hoverImage": "/products/custom-chocolate-boxes-wholesale.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-open-pie-display',
+    name: 'Angled Front-Tuck Pie & Tart Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Beveled front-opening bakery and pie carton with crisp royal blue base locking tab.',
+    description: 'Sloped display-front box crafted for tarts, pies, slices, and bakery counters. Wide hinged access ensures effortless sliding of delicate frosted goods without edge smudging.',
+    image: '/products/ep/bakery-3.jpg',
+    badge: 'Food-Grade SBS',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380 GSM Rigid Food Board', 'Anti-Grease PE Barrier Liner', 'Offset CMYK + Matte Varnish'],
+    features: ['Wide angled loading access', 'Interlocking front latch tab', 'High stacking crush strength'],
+    dimensions: { standard: '240mm × 240mm × 90mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-burger-boxes",
-    "name": "Custom Burger Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured burger boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-burger-boxes-wholesale.webp",
-    "hoverImage": "/products/Cardboard-burger-boxes-1.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-square-cake-box',
+    name: 'Square Tuck-Top Cake Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'High-wall square cake and layer dessert carton featuring clean white & royal blue branding.',
+    description: 'Tall vertical cake box designed to accommodate tall layered cakes, cupcakes, and bakery center-pieces cleanly. Rigid walls and reinforced base handle heavy tiered cakes confidently.',
+    image: '/products/ep/bakery-4.jpg',
+    badge: 'Heavy-Duty Cake Grade',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 200,
+    leadTime: '5-7 Business Days',
+    materials: ['400 GSM Heavy SBS Board', 'Reinforced Bottom Crash-Lock', 'Moisture & Oil Resistant Gloss Coat'],
+    features: ['Extra-tall headroom for cream toppings', 'Sturdy crash-lock bottom support', 'Smooth full-cover top tuck flap'],
+    dimensions: { standard: '200mm × 200mm × 180mm', customizable: true },
+    pricingTiers: [
+      { qty: '200 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-happy-meal-boxes",
-    "name": "Custom Happy Meal Boxes",
-    "category": "custom-boxes",
-    "categoryLabel": "Retail & Custom Boxes",
-    "tagline": "Wholesale custom manufactured happy meal boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/custom-happy-meal-boxes-01.webp",
-    "hoverImage": "/products/custom-happy-meal-boxes-02.webp",
-    "badge": "Custom Printed",
-    "badgeColor": "bg-stone-100 text-stone-800 border-stone-300",
-    "moq": 250,
-    "startingPrice": "$0.45 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "350 GSM Bleached SBS Cardstock",
-      "Eco-Friendly Soy Inks",
-      "Matte / Gloss Coating"
+    id: 'bakery-clamshell-box',
+    name: 'Clamshell Fast-Food & Pastry Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'One-piece hinged clamshell carton with high-contrast royal blue tray base.',
+    description: 'Pre-formed clamshell takeout box ideal for gourmet burgers, filled croissants, sandwiches, and café bakery combos. Hinged dome lid retains warmth and locks securely in a single snap.',
+    image: '/products/ep/bakery-5.jpg',
+    badge: 'Heat-Retention Takeout',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 500,
+    leadTime: '5-7 Business Days',
+    materials: ['320 GSM Food-Grade Virgin Kraft', 'Grease-Proof Barrier Lining', 'Non-Toxic Soy Printing'],
+    features: ['Single-motion hinged snap closure', 'Steam venting micro-slots optional', 'Oil & sauce leak resistance'],
+    dimensions: { standard: '165mm × 145mm × 95mm', customizable: true },
+    pricingTiers: [
+      { qty: '500 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Custom die-cut sizing",
-      "CMYK full color printing",
-      "Flat shipping for low freight cost"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.81"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.59",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.50",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.45",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-sandwich-boxes",
-    "name": "Custom Sandwich Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured sandwich boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Sandwich-Boxes-1.webp",
-    "hoverImage": "/products/Custom-Sandwich-Boxes-3.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-gable-carry-box',
+    name: 'Curved Gable Handle Bakery Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Signature dome-handle gable carrier with interlocking gussets and reinforced royal blue panels.',
+    description: 'Executive Packs flagship bakery & meal carry carton combining generous internal capacity with an integrated ergonomic top handle — eliminating extra shopping bags.',
+    image: '/products/ep/bakery-6.jpg',
+    badge: 'Bestseller Gable',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380 GSM Food-Safe Ivory Board', 'Auto-Lock Stress-Tested Base', 'Matte Protective Varnish'],
+    features: ['Integrated curved grip carry handle', 'Supports heavy bakery combos & gift sets', 'Fast 2-second pop-and-lock assembly'],
+    dimensions: { standard: '210mm × 150mm × 165mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-food-boats",
-    "name": "Custom Food Boats",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured food boats with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Food-Boats-01.webp",
-    "hoverImage": "/products/Custom-Food-Boats-03.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-donut-window-tray',
+    name: 'Open-Top Window Donut & Dessert Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Wide panoramic top-window pastry & donut tray box with signature royal blue border frame.',
+    description: 'Designed to showcase colorful glazed donuts, cupcakes, macarons, and assorted patisserie boxes at full visibility. Built with rigid double-folded edges to prevent box sagging.',
+    image: '/products/ep/bakery-7.jpg',
+    badge: 'Panoramic Window',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Food-Grade White SBS', 'High-Clarity PET Window Sheet', 'Food-Safe Matte Finish'],
+    features: ['Full-top presentation viewing area', 'Grease-proof food-grade base liner', 'Clean snap-tuck front closure'],
+    dimensions: { standard: '280mm × 200mm × 75mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-fast-food-boxes",
-    "name": "Custom Fast Food Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured fast food boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-fast-food-packaging-boxes-01.webp",
-    "hoverImage": "/products/Custom-fast-food-packaging-boxes-02.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'bakery-tall-favor-box',
+    name: 'Tall Heart-Tab Bakery & Treat Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Vertical upright confectionery & dessert gift box crowned with a signature royal blue heart tab.',
+    description: 'Tall slender packaging structure crafted for biscotti, macarons, gourmet cookies, specialty confectionery jars, and bakery favors requiring vertical shelf impact.',
+    image: '/products/ep/bakery-8.jpg',
+    badge: 'Gift Bakery Tower',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Coated Art Card', 'Food-Safe Interior Lamination', 'Spot UV / Foil Stamping Ready'],
+    features: ['Die-cut signature heart handle finial', 'Tall narrow display silhouette', 'Auto-lock sturdy bottom flaps'],
+    dimensions: { standard: '110mm × 110mm × 240mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-soap-boxes",
-    "name": "Custom Soap Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured soap boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Soap-Boxes-Wholesale-1.webp",
-    "hoverImage": "/products/Custom-Soap-Boxes-Wholesale-With-Logo-1.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'bakery-vertical-flip-box',
+    name: 'Vertical Flip-Lid Confectionery Box',
+    category: 'bakery-boxes',
+    categoryLabel: 'Bakery Boxes',
+    tagline: 'Slim upright flip-top bakery & coffee roast box with royal blue base accent band.',
+    description: 'Tall flip-top confection carton tailored for packaged chocolates, tea canisters, artisan cookies, and cafe specialty items with crisp full-bleed branding panels.',
+    image: '/products/ep/bakery-9.jpg',
+    badge: 'Food-Grade SBS',
+    badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380 GSM SBS Paperboard', 'Protective Matte Scuff Varnish', 'Soy-Based Food Safe Printing'],
+    features: ['Flip-open hinged upper lid', 'Clean front branding billboard', 'Dust-flap fresh seal protection'],
+    dimensions: { standard: '120mm × 85mm × 210mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
+  },
+
+  // ==========================================
+  // 2. CARRY BAGS (4 Products — carry-bag-1 to carry-bag-4)
+  // ==========================================
+  {
+    id: 'carry-bag-diecut-oval',
+    name: 'Die-Cut Oval Handle Paper Carry Bag',
+    category: 'carry-bags',
+    categoryLabel: 'Carry Bags',
+    tagline: 'Reinforced vertical retail paper carry bag featuring solid royal blue top cuffs and gussets.',
+    description: 'Durable branded shopping carry bag with folded turn-top reinforcement and precision die-cut oval grip handles. Ideal for pharmacies, boutiques, takeaways, and branded merchandise.',
+    image: '/products/ep/carry-bag-1.jpg',
+    badge: 'Reinforced Handle',
+    badgeColor: 'bg-indigo-100 text-[#0039A2] border-indigo-300',
+    moq: 300,
+    leadTime: '5-7 Business Days',
+    materials: ['250-300 GSM Ivory Art Card', 'Reinforced Bottom Cardboard Insert', 'Matte Laminated Surface'],
+    features: ['Die-cut ergonomic oval handle grip', 'Side gusset expansion for boxy items', 'High-tensile glue seam base'],
+    dimensions: { standard: '240mm × 100mm × 320mm', customizable: true },
+    pricingTiers: [
+      { qty: '300 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-lip-balm-boxes",
-    "name": "Custom Lip Balm Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured lip balm boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Customised-Lip-Balm-Boxes-1.webp",
-    "hoverImage": "/products/lip-balm-packaging-boxes-1-1.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'carry-bag-arched-loop',
+    name: 'Arched Handle Retail Shopping Bag',
+    category: 'carry-bags',
+    categoryLabel: 'Carry Bags',
+    tagline: 'Architectural paper carry bag with integrated die-cut loop arches and royal blue side gussets.',
+    description: 'Clean contemporary paper shopping bag featuring sculpted arched handles cut cleanly into a thickened top cuff — eliminating separate cord strings while maximizing brand billboard space.',
+    image: '/products/ep/carry-bag-2.jpg',
+    badge: 'Die-Cut Arch Grip',
+    badgeColor: 'bg-indigo-100 text-[#0039A2] border-indigo-300',
+    moq: 300,
+    leadTime: '5-7 Business Days',
+    materials: ['270 GSM Coated Art Paper', 'Double-Folded Cuff Reinforcement', '100% Recyclable Kraft/SBS'],
+    features: ['Zero-string integrated arched handles', 'Crisp color-blocked triangle side gusset', 'Heavy square-bottom flat standing base'],
+    dimensions: { standard: '250mm × 110mm × 330mm', customizable: true },
+    pricingTiers: [
+      { qty: '300 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "25mm × 25mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-lipstick-boxes",
-    "name": "Custom Lipstick Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured lipstick boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Printed-Lipstick-Boxes-1.webp",
-    "hoverImage": "/products/Custom-Lipstick-Packaging-Boxes-1.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'carry-bag-rope-luxury',
+    name: 'Luxury Rope-Handle Gift & Boutique Bag',
+    category: 'carry-bags',
+    categoryLabel: 'Carry Bags',
+    tagline: 'Tall prestige paper shopping bag fitted with soft braided cord handles and rigid bottom base.',
+    description: 'Signature boutique and corporate gift carry bag combining soft-touch matte lamination, knotted poly-cotton rope handles, and a royal blue contrast interior cuff.',
+    image: '/products/ep/carry-bag-3.jpg',
+    badge: 'Luxury Boutique Bag',
+    badgeColor: 'bg-indigo-100 text-[#0039A2] border-indigo-300',
+    moq: 250,
+    leadTime: '6-8 Business Days',
+    materials: ['300 GSM Soft-Touch Art Card', 'Braided Cotton-Poly Cord Handles', '400 GSM Bottom Base Card'],
+    features: ['Heavy-duty knotted textile rope handles', 'Anti-scuff matte velvet lamination', 'Supports heavy retail boxes & bottles'],
+    dimensions: { standard: '260mm × 120mm × 360mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "25mm × 25mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-eyelash-boxes",
-    "name": "Custom Eyelash Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured eyelash boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/eyelash-boxes-with-window-1.webp",
-    "hoverImage": "/products/Eyelash-Boxes-wholesale.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'carry-bag-wide-takeout',
+    name: 'Wide Takeout & Merch Paper Carry Bag',
+    category: 'carry-bags',
+    categoryLabel: 'Carry Bags',
+    tagline: 'Wide-gusset flared paper carry bag built to carry stacked takeout boxes and apparel kits.',
+    description: 'Generous flat-bottom paper tote engineered for wide bakery boxes, stacked takeaway meals, and retail bundles. Reinforced top fold grip comfortably supports high weights.',
+    image: '/products/ep/carry-bag-4.jpg',
+    badge: 'Wide Base Capacity',
+    badgeColor: 'bg-indigo-100 text-[#0039A2] border-indigo-300',
+    moq: 300,
+    leadTime: '5-7 Business Days',
+    materials: ['280 GSM Heavy Kraft / SBS Board', 'Reinforced Gusseted Flat Base', 'High-Tack Industrial Hot Melt Glue'],
+    features: ['Wide footprint fits standard takeaway boxes', 'Comfortable smooth die-cut carry slot', 'Full four-panel CMYK brand print'],
+    dimensions: { standard: '310mm × 180mm × 260mm', customizable: true },
+    pricingTiers: [
+      { qty: '300 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
+  },
+
+  // ==========================================
+  // 3. ELECTRONICS BOXES (3 Products — electric-1 to electric-3)
+  // ==========================================
+  {
+    id: 'electronics-vertical-euro-box',
+    name: 'Vertical Euro-Slot Electronics Retail Box',
+    category: 'electronics-boxes',
+    categoryLabel: 'Electronics Boxes',
+    tagline: 'Tall folding carton with royal blue euro-slot hang header for chargers, cables, and accessories.',
+    description: 'Pegboard-ready consumer electronics retail carton crafted to secure mobile chargers, charging cables, power banks, and earphones. Dense cardstock protects devices cleanly.',
+    image: '/products/ep/electric-1.jpg',
+    badge: 'Pegboard Retail Ready',
+    badgeColor: 'bg-cyan-100 text-[#0039A2] border-cyan-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380-400 GSM Virgin SBS Card', 'Double-Folded Tear-Proof Euro Tab', 'Anti-Static Matte Coat Optional'],
+    features: ['Universal Euro-slot retail hanging tab', 'Crush-resistant vertical sidewalls', 'High-contrast tech spec print surface'],
+    dimensions: { standard: '105mm × 45mm × 185mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-bath-bomb-boxes",
-    "name": "Custom Bath Bomb Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured bath bomb boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Bath-Bomb-Boxes-With-Logo.webp",
-    "hoverImage": "/products/Custom-Bath-Bomb-Box-Packaging.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'electronics-wide-euro-box',
+    name: 'Wide Euro-Slot Gadget & Hardware Box',
+    category: 'electronics-boxes',
+    categoryLabel: 'Electronics Boxes',
+    tagline: 'Broad-face retail electronics carton with recessed blue hanging cutout for adapters and peripherals.',
+    description: 'High-rigidity retail gadget packaging box tailored for computer mice, routers, LED bulbs, and automotive tech accessories. Built with a clean wide billboard and recessed euro-slot header.',
+    image: '/products/ep/electric-2.jpg',
+    badge: 'Hardware Retail Spec',
+    badgeColor: 'bg-cyan-100 text-[#0039A2] border-cyan-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['400 GSM Duplex / SBS Board', 'E-Flute Corrugated Lining Option', 'Scratch-Proof UV Coating'],
+    features: ['Reinforced recessed euro-hanger tab', 'Wide front display panel for specs', 'Compatible with internal molded trays'],
+    dimensions: { standard: '175mm × 60mm × 195mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-perfume-boxes",
-    "name": "Custom Perfume Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured perfume boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Perfume-Boxes-Wholesale-1.webp",
-    "hoverImage": "/products/Customised-Perfume-Boxes-Packaging-1.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'electronics-tall-handle-box',
+    name: 'Handle-Top Appliance & Device Box',
+    category: 'electronics-boxes',
+    categoryLabel: 'Electronics Boxes',
+    tagline: 'Heavy-duty vertical appliance and electronics box featuring a flush top carry cutout and blue lid.',
+    description: 'Corrugated-grade tall device carton engineered for kitchen appliances, speakers, lighting fixtures, and industrial hardware tools requiring effortless customer carry and stacked protection.',
+    image: '/products/ep/electric-3.jpg',
+    badge: 'Heavy Appliance Grade',
+    badgeColor: 'bg-cyan-100 text-[#0039A2] border-cyan-300',
+    moq: 200,
+    leadTime: '6-8 Business Days',
+    materials: ['E-Flute / B-Flute Corrugated Laminated Board', 'High-ECT Crush Resistance', 'Reinforced Top Carry Handle'],
+    features: ['Flush-cut top hand grip for heavy hardware', 'High compression strength for pallet stacking', 'Vibrant full-wrap gloss or matte lamination'],
+    dimensions: { standard: '190mm × 140mm × 290mm', customizable: true },
+    pricingTiers: [
+      { qty: '200 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
+  },
+
+  // ==========================================
+  // 4. HANGER BOXES (6 Products — hanger-1 to hanger-6)
+  // ==========================================
+  {
+    id: 'hanger-arched-euro-box',
+    name: 'Arched Header Retail Hanger Box',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Retail tuck carton with rounded arched royal blue header tab and centered euro-slot.',
+    description: 'Versatile retail display carton tailored for supermarket shelves and rack merchandisers. Curved upper header panel draws instant shopper attention while tuck flaps lock securely.',
+    image: '/products/ep/hanger-1.jpg',
+    badge: 'Shelf & Hook Ready',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Ivory Art Card / SBS', 'Reinforced Double-Ply Top Header', 'Matte or Gloss Lamination'],
+    features: ['Curved top header panel for hero branding', 'Tear-resistant euro peg hook cutout', 'Clean straight or reverse tuck base'],
+    dimensions: { standard: '160mm × 55mm × 145mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "dimensions": {
-      "standard": "75mm × 75mm × 140mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-beard-oil-boxes",
-    "name": "Custom Beard Oil Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured beard oil boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/custom-beard-oil-boxes.webp",
-    "hoverImage": "/products/beard-packaging-boxes.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'hanger-stepped-slim-box',
+    name: 'Stepped-Shoulder Hanger Carton',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Precision die-cut stepped-neck folding carton featuring a royal blue euro-slot tab.',
+    description: 'Distinctive stepped-shoulder structural profile ideal for socks, hardware fittings, stationery packs, and personal care items displayed on hanging retail racks.',
+    image: '/products/ep/hanger-2.jpg',
+    badge: 'Stepped Profile',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380 GSM SBS Paperboard', 'Pre-Scored Precision Shoulder Creases', 'Offset CMYK + Aqueous Seal'],
+    features: ['Stepped top silhouette stands out on hooks', 'Thick double-ply euro hang tab', 'Fast flat-packed assembly'],
+    dimensions: { standard: '210mm × 50mm × 135mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-serum-boxes",
-    "name": "Custom Serum Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured serum boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Serum-Boxes-Wholesale.webp",
-    "hoverImage": "/products/Customized-Serum-Boxes.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
+    id: 'hanger-wide-stepped-box',
+    name: 'Wide Stepped Display Hanger Box',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Broad-width stepped-neck retail hanger box with generous front graphics and euro slot.',
+    description: 'Wide-format stepped shoulder hanger carton crafted for tools, grooming kits, automotive spares, and boxed apparel sets that require spacious graphic real estate.',
+    image: '/products/ep/hanger-3.jpg',
+    badge: 'Wide Billboard',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['400 GSM Heavy Duplex / SBS', 'Tear-Proof Reinforced Hanger Neck', 'Anti-Scuff Matte Film'],
+    features: ['Extra-wide retail display panel', 'Reinforced weight-bearing neck fold', '1-2-3 Snap or Auto-Lock Bottom option'],
+    dimensions: { standard: '240mm × 65mm × 165mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-pizza-boxes",
-    "name": "Custom Pizza Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured pizza boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/custom-pizza-boxes-wholesale.webp",
-    "hoverImage": "/products/pizza-packaging-boxes-wholesale.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'hanger-curved-arch-cube',
+    name: 'Curved Carry-Arch Hanger Cube',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Square retail presentation box topped with a sweeping royal blue carry handle arch.',
+    description: 'Hybrid grab-and-go cube carton combining a sturdy retail box body with an ergonomic rounded top handle arch — suited for gifts, promotional bundles, and compact retail sets.',
+    image: '/products/ep/hanger-4.jpg',
+    badge: 'Grab-and-Go Handle',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['380 GSM SBS Paperboard', 'Curved Integral Carry Handle Arch', 'Vibrant Spot Color Printing'],
+    features: ['Rounded ergonomic carry handle arch', 'Clean square shelf-stacking footprint', 'Optional die-cut side window'],
+    dimensions: { standard: '150mm × 150mm × 155mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "320mm × 320mm × 45mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-pie-boxes",
-    "name": "Custom Pie Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured pie boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Pie-Boxes-Wholesale.webp",
-    "hoverImage": "/products/Custom-Pie-Boxes-With-Logo.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'hanger-heavy-pegboard-box',
+    name: 'Wide Pegboard & Carry Hanger Box',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Extra-wide stepped hanger carton featuring an integrated oblong hand-slot header cutout.',
+    description: 'Built for wider multi-piece retail kits, hardware sets, and automotive bulbs requiring a sturdy hand-grip header cutout capable of supporting heavier shelf weights.',
+    image: '/products/ep/hanger-5.jpg',
+    badge: 'Heavy Retail Hanger',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['420 GSM Heavy SBS / E-Flute', 'Double-Layered Handle Cutout Collar', 'Protective Gloss or Matte Coat'],
+    features: ['Oblong carry & heavy peg hanging slot', 'High sidewall stiffness against bowing', 'Ships flat for efficient logistics'],
+    dimensions: { standard: '270mm × 75mm × 150mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-cake-boxes",
-    "name": "Custom Cake Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured cake boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/cake-box-5.webp",
-    "hoverImage": "/products/cake-box-2.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'hanger-tall-header-box',
+    name: 'Tall Header Cut-Out Hanger Box',
+    category: 'hanger-boxes',
+    categoryLabel: 'Hanger Boxes',
+    tagline: 'Full-width folding carton crowned by an upright integrated punch-handle billboard header.',
+    description: 'Maximizes vertical retail signage while giving shoppers a natural carry handle. Well suited for household goods, toys, apparel packs, and heavy retail kits.',
+    image: '/products/ep/hanger-6.jpg',
+    badge: 'Extended Header',
+    badgeColor: 'bg-blue-100 text-[#0039A2] border-blue-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['400 GSM Virgin Duplex Board', 'Punch-Handle Billboard Extension', 'CMYK + Spot UV Finishing Ready'],
+    features: ['Extended header boosts brand visibility', 'Dual carry handle & rack display function', 'Reinforced interlocking base panels'],
+    dimensions: { standard: '240mm × 90mm × 180mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
+  },
+
+  // ==========================================
+  // 5. MEDICINE & PHARMA BOXES (5 Products — medicine-1 to medicine-5)
+  // ==========================================
+  {
+    id: 'medicine-supplement-hanger-box',
+    name: 'Supplement & Nutrition Hanger Box',
+    category: 'medicine-boxes',
+    categoryLabel: 'Medicine & Pharma',
+    tagline: 'Tall nutraceutical & sports-nutrition carton topped with a royal blue euro-slot hang header.',
+    description: 'Clean medical-grade retail hanger carton designed for sachets, sports supplements, ORS packs, and pharmacy point-of-sale peg hooks. Crisp print clarity for ingredients and dosage facts.',
+    image: '/products/ep/medicine-1.jpg',
+    badge: 'Nutraceutical Grade',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 500,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Virgin Medical-Grade SBS', 'High-Resolution Micro-Text Offset', 'Tamper-Evident Seal Compatible'],
+    features: ['Crisp nutrition facts & barcode printability', 'Reinforced euro-slot pharmacy hang tab', 'Anti-counterfeit batch area ready'],
+    dimensions: { standard: '100mm × 40mm × 190mm', customizable: true },
+    pricingTiers: [
+      { qty: '500 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "dimensions": {
-      "standard": "250mm × 250mm × 150mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-donut-boxes",
-    "name": "Custom Donut Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured donut boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Donut-Boxes-With-Logo.webp",
-    "hoverImage": "/products/Custom-Donut-Boxes-01.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'medicine-herbal-carton',
+    name: 'Herbal & Botanical Medicine Box',
+    category: 'medicine-boxes',
+    categoryLabel: 'Medicine & Pharma',
+    tagline: 'Horizontal pharmaceutical & herbal carton finished with apothecary botanical iconography.',
+    description: 'Regulatory-compliant medicine outer box crafted for herbal extracts, tablets, topical ointments, and nutraceutical blister strips. Precision creasing ensures smooth machine cartoning.',
+    image: '/products/ep/medicine-2.jpg',
+    badge: 'Pharma ISO Compliant',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 500,
+    leadTime: '5-7 Business Days',
+    materials: ['300-350 GSM Ivory Virgin SBS', 'Medical-Grade Non-Toxic Coating', 'Braille & Lot-Code Emboss Ready'],
+    features: ['Machine-fill straight/reverse tuck dieline', 'Sharp micro-font regulatory legibility', 'Moisture-barrier aqueous varnish'],
+    dimensions: { standard: '150mm × 45mm × 95mm', customizable: true },
+    pricingTiers: [
+      { qty: '500 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-lollipop-boxes",
-    "name": "Custom Lollipop Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured lollipop boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Lollipop-Boxes-1.webp",
-    "hoverImage": "/products/Custom-Lollipop-Boxes-2.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'medicine-tuck-pharma-box',
+    name: 'Clinical Tuck-End Medicine Box',
+    category: 'medicine-boxes',
+    categoryLabel: 'Medicine & Pharma',
+    tagline: 'Flat pharmaceutical blister-pack tuck carton with open dust flaps and medical emblem.',
+    description: 'Precision die-cut medicine sleeve and tuck carton built for blister tablet sheets, test kits, and dropper sachets. Smooth open-tuck geometry speeds manual or automated packing lines.',
+    image: '/products/ep/medicine-3.jpg',
+    badge: 'Pharma Blister Spec',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 500,
+    leadTime: '5-7 Business Days',
+    materials: ['300 GSM Bleached Ivory Board', 'Food/Pharma Safe Soy Ink', 'Batch Expiry Overprint Window'],
+    features: ['Friction-lock dust flaps for hygiene', 'Compact flat storage & fast erection', 'Dedicated batch, MFG & expiry print zone'],
+    dimensions: { standard: '130mm × 30mm × 95mm', customizable: true },
+    pricingTiers: [
+      { qty: '500 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-candy-boxes",
-    "name": "Custom Candy Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured candy boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Candy-Boxes-1.webp",
-    "hoverImage": "/products/Custom-Candy-Boxes-2.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'medicine-counter-display-box',
+    name: 'Pharmacy Counter POP Display Box',
+    category: 'medicine-boxes',
+    categoryLabel: 'Medicine & Pharma',
+    tagline: 'Open-front pharmacy tabletop dispenser box topped with a high-visibility wellness header.',
+    description: 'Retail checkout POP display carton engineered to hold 12–24 unit medicine strips, throat lozenges, wellness sachets, or diagnostic strips right at pharmacy billing counters.',
+    image: '/products/ep/medicine-4.jpg',
+    badge: 'POP Counter Dispenser',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 250,
+    leadTime: '5-7 Business Days',
+    materials: ['400 GSM Rigid Ivory Board / E-Flute', 'Die-Cut Front Access Dip Lip', 'High-Gloss or Matte UV Seal'],
+    features: ['Integrated rear promotional header card', 'Perforated tear-away shipping hood option', 'Stable countertop base footprint'],
+    dimensions: { standard: '210mm × 140mm × 230mm', customizable: true },
+    pricingTiers: [
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-coffee-boxes",
-    "name": "Custom Coffee Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured coffee boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Coffee-Boxes-UK.webp",
-    "hoverImage": "/products/Custom-Coffee-Boxes-2.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'medicine-vertical-bottle-box',
+    name: 'Vertical Bottle & Capsule Pharma Box',
+    category: 'medicine-boxes',
+    categoryLabel: 'Medicine & Pharma',
+    tagline: 'Tall vertical pharmacy carton tailored for vitamin bottles, syrups, serums, and capsule jars.',
+    description: 'High-strength upright pharmaceutical box featuring crisp capsule and botanical artwork, secure tuck-top closure, and reinforced base flaps to carry glass or HDPE medicine bottles safely.',
+    image: '/products/ep/medicine-5.jpg',
+    badge: 'Syrup & Bottle Fit',
+    badgeColor: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+    moq: 500,
+    leadTime: '5-7 Business Days',
+    materials: ['350 GSM Medical SBS Virgin Board', '1-2-3 Bottom / Auto-Lock Options', 'Scratch-Resistant Aqueous Varnish'],
+    features: ['Designed for 60ml–200ml syrup & pill bottles', 'Optional inner corrugated bottle divider', 'Braille & tamper-seal compatible panels'],
+    dimensions: { standard: '65mm × 65mm × 145mm', customizable: true },
+    pricingTiers: [
+      { qty: '500 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500 pcs' },
+      { qty: '5000+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
+  },
+
+  // ==========================================
+  // 6. RIGID BOXES (2 Products — rigid-1 to rigid-2)
+  // ==========================================
+  {
+    id: 'rigid-magnetic-flip-box',
+    name: 'Magnetic Book-Style Rigid Setup Box',
+    category: 'rigid-boxes',
+    categoryLabel: 'Rigid Boxes',
+    tagline: 'Handcrafted heavy chipboard rigid box featuring concealed magnets and royal blue side trim.',
+    description: 'Executive luxury presentation box constructed from dense 1200 GSM rigid greyboard wrapped in matte white art paper with solid royal blue end panels. Built for high-value gifts, apparel, watches, and corporate PR kits.',
+    image: '/products/ep/rigid-1.jpg',
+    badge: '1200 GSM Magnetic Rigid',
+    badgeColor: 'bg-blue-950 text-[#3CD4FB] border-blue-800',
+    moq: 50,
+    leadTime: '7-10 Business Days',
+    materials: ['1200 GSM High-Density Rigid Greyboard', 'Soft-Touch Matte Art Paper Wrap', 'Concealed Rare-Earth Magnetic Closures'],
+    features: ['Zero-collapse prestige rigid construction', 'Smooth 180-degree hinged book-style lid', 'Custom CNC EVA foam or velvet inlay ready'],
+    dimensions: { standard: '310mm × 220mm × 95mm', customizable: true },
+    pricingTiers: [
+      { qty: '50 pcs' },
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500+ pcs' },
     ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
   {
-    "id": "custom-ice-cream-boxes",
-    "name": "Custom Ice Cream Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured ice cream boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Ice-Cream-Boxes-1.webp",
-    "hoverImage": "/products/Custom-Ice-Cream-Boxes-2.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
+    id: 'rigid-two-piece-box',
+    name: 'Two-Piece Telescoping Rigid Box',
+    category: 'rigid-boxes',
+    categoryLabel: 'Rigid Boxes',
+    tagline: 'Classic lift-off rigid lid-and-base setup box pairing a solid royal blue lid with crisp white base.',
+    description: 'Timeless two-piece telescoping rigid packaging offering an unforgettable slow-reveal unboxing experience. Ideal for luxury perfumes, footwear, smartphones, watches, and corporate gifting.',
+    image: '/products/ep/rigid-2.jpg',
+    badge: 'Two-Piece Setup Box',
+    badgeColor: 'bg-blue-950 text-[#3CD4FB] border-blue-800',
+    moq: 50,
+    leadTime: '7-10 Business Days',
+    materials: ['2.0mm Rigid Chipboard Core', 'Dyed Royal Blue & Crisp White Wrap', 'Spot UV / Foil Emboss Ready'],
+    features: ['Precision friction-fit telescoping lid', 'Ultra-clean 90-degree V-grooved sharp corners', 'Compatible with custom slotted inserts'],
+    dimensions: { standard: '260mm × 200mm × 85mm', customizable: true },
+    pricingTiers: [
+      { qty: '50 pcs' },
+      { qty: '250 pcs' },
+      { qty: '1000 pcs' },
+      { qty: '2500+ pcs' },
     ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
   },
-  {
-    "id": "custom-t-shirt-boxes",
-    "name": "Custom T Shirt Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured t shirt boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Shirt-Boxes-With-Logo-2.webp",
-    "hoverImage": "/products/Customised-Shirt-Boxes-Wholesale-2.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "360mm × 260mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-tie-boxes",
-    "name": "Custom Tie Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured tie boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Tie-Boxes-wholesale.webp",
-    "hoverImage": "/products/Custom-bow-tie-boxes.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-socks-boxes",
-    "name": "Custom Socks Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured socks boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Customized-Socks-Boxes.webp",
-    "hoverImage": "/products/Custom-Printed-Socks-Boxes.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-lingerie-boxes",
-    "name": "Custom Lingerie Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured lingerie boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/lingerie-boxes-1.webp",
-    "hoverImage": "/products/Custom-Lingerie-Boxes-02.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-belt-boxes",
-    "name": "Custom Belt Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured belt boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-belt-boxes-01.webp",
-    "hoverImage": "/products/Custom-belt-boxes-02.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-shoe-boxes",
-    "name": "Custom Shoe Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured shoe boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Shoe-Boxes-01.jpg",
-    "hoverImage": "/products/Custom-Shoe-Boxes-02.jpg",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "340mm × 200mm × 120mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-rigid-apparel-boxes",
-    "name": "Custom Rigid Apparel Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured rigid apparel boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-rigid-apparel-boxes-01-1.webp",
-    "hoverImage": "/products/Custom-rigid-apparel-boxes-02-1.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-sunglasses-boxes",
-    "name": "Custom Sunglasses Boxes",
-    "category": "apparel",
-    "categoryLabel": "Apparel & Fashion",
-    "tagline": "Wholesale custom manufactured sunglasses boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Printed-Sunglasses-Boxes.webp",
-    "hoverImage": "/products/Custom-Sunglasses-Boxes-With-Logo-1-1.webp",
-    "badge": "Premium Fashion Grade",
-    "badgeColor": "bg-indigo-100 text-indigo-800 border-indigo-300",
-    "moq": 150,
-    "startingPrice": "$0.85 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "450 GSM Heavy Duplex / Kraft Board",
-      "Anti-Scuff Lamination",
-      "Tissue Paper Lining"
-    ],
-    "features": [
-      "Two-piece lid & base setup",
-      "High-end apparel presentation",
-      "Sturdy structural sidewalls"
-    ],
-    "dimensions": {
-      "standard": "180mm × 120mm × 60mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "150 pcs",
-        "unitPrice": "$1.53"
-      },
-      {
-        "qty": "600 pcs",
-        "unitPrice": "$1.10",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1500 pcs",
-        "unitPrice": "$0.94",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "3000+ pcs",
-        "unitPrice": "$0.85",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-presentation-boxes",
-    "name": "Custom Presentation Boxes",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured presentation boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Presentation-Boxes-Wholesale.webp",
-    "hoverImage": "/products/Personalised-Presentation-Boxes.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-kraft-boxes",
-    "name": "Custom Kraft Boxes",
-    "category": "shipping-mailers",
-    "categoryLabel": "Eco Kraft Boxes",
-    "tagline": "Wholesale custom manufactured kraft boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/kraft-boxes-wholesale.webp",
-    "hoverImage": "/products/printed-kraft-boxes.webp",
-    "badge": "100% Recycled Kraft",
-    "badgeColor": "bg-stone-200 text-stone-900 border-stone-400",
-    "moq": 200,
-    "startingPrice": "$0.42 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "100% Recycled Brown Kraft",
-      "Organic Water-Based Inks"
-    ],
-    "features": [
-      "Biodegradable & compostable",
-      "Rustic organic aesthetic",
-      "High tensile tear resistance"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.76"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.55",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.46",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.42",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-corrugated-boxes",
-    "name": "Custom Corrugated Boxes",
-    "category": "shipping-mailers",
-    "categoryLabel": "E-Commerce Mailers",
-    "tagline": "Wholesale custom manufactured corrugated boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Corrugated-Boxes-01.webp",
-    "hoverImage": "/products/Corrugated-Boxes-02.webp",
-    "badge": "Drop-Tested Corrugated (32 ECT)",
-    "badgeColor": "bg-blue-100 text-blue-800 border-blue-300",
-    "moq": 100,
-    "startingPrice": "$0.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "E-Flute / B-Flute Corrugated Board",
-      "Kraft / Bleached White Top Liner",
-      "Crush-Resistant Fluting"
-    ],
-    "features": [
-      "Roll-end tuck-front design",
-      "Double-wall crush protection",
-      "Inside & outside CMYK printing"
-    ],
-    "dimensions": {
-      "standard": "300mm × 220mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$1.17"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$0.85",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.72",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$0.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-display-boxes",
-    "name": "Custom Display Boxes",
-    "category": "custom-boxes",
-    "categoryLabel": "Retail & Custom Boxes",
-    "tagline": "Wholesale custom manufactured display boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Display-Boxes-wholesale.webp",
-    "hoverImage": "/products/Custom-Display-Boxes-2.webp",
-    "badge": "Custom Printed",
-    "badgeColor": "bg-stone-100 text-stone-800 border-stone-300",
-    "moq": 250,
-    "startingPrice": "$0.45 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "350 GSM Bleached SBS Cardstock",
-      "Eco-Friendly Soy Inks",
-      "Matte / Gloss Coating"
-    ],
-    "features": [
-      "Custom die-cut sizing",
-      "CMYK full color printing",
-      "Flat shipping for low freight cost"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.81"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.59",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.50",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.45",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-pyramid-boxes",
-    "name": "Custom Pyramid Boxes",
-    "category": "custom-boxes",
-    "categoryLabel": "Retail & Custom Boxes",
-    "tagline": "Wholesale custom manufactured pyramid boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/custom-pyramid-boxes-1.webp",
-    "hoverImage": "/products/Custom-Pyramid-Boxes-04.webp",
-    "badge": "Custom Printed",
-    "badgeColor": "bg-stone-100 text-stone-800 border-stone-300",
-    "moq": 250,
-    "startingPrice": "$0.45 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "350 GSM Bleached SBS Cardstock",
-      "Eco-Friendly Soy Inks",
-      "Matte / Gloss Coating"
-    ],
-    "features": [
-      "Custom die-cut sizing",
-      "CMYK full color printing",
-      "Flat shipping for low freight cost"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.81"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.59",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.50",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.45",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-halloween-boxes",
-    "name": "Custom Halloween Boxes",
-    "category": "custom-boxes",
-    "categoryLabel": "Retail & Custom Boxes",
-    "tagline": "Wholesale custom manufactured halloween boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Printed-halloween.webp",
-    "hoverImage": "/products/Custom-halloween-Packaging.webp",
-    "badge": "Custom Printed",
-    "badgeColor": "bg-stone-100 text-stone-800 border-stone-300",
-    "moq": 250,
-    "startingPrice": "$0.45 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "350 GSM Bleached SBS Cardstock",
-      "Eco-Friendly Soy Inks",
-      "Matte / Gloss Coating"
-    ],
-    "features": [
-      "Custom die-cut sizing",
-      "CMYK full color printing",
-      "Flat shipping for low freight cost"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.81"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.59",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.50",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.45",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-cube-boxes",
-    "name": "Custom Cube Boxes",
-    "category": "custom-boxes",
-    "categoryLabel": "Retail & Custom Boxes",
-    "tagline": "Wholesale custom manufactured cube boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Cube-Boxes-1.webp",
-    "hoverImage": "/products/Cube-Boxes-3.webp",
-    "badge": "Custom Printed",
-    "badgeColor": "bg-stone-100 text-stone-800 border-stone-300",
-    "moq": 250,
-    "startingPrice": "$0.45 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "350 GSM Bleached SBS Cardstock",
-      "Eco-Friendly Soy Inks",
-      "Matte / Gloss Coating"
-    ],
-    "features": [
-      "Custom die-cut sizing",
-      "CMYK full color printing",
-      "Flat shipping for low freight cost"
-    ],
-    "dimensions": {
-      "standard": "200mm × 150mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.81"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.59",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.50",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.45",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-mailer-boxes",
-    "name": "Custom Mailer Boxes",
-    "category": "shipping-mailers",
-    "categoryLabel": "E-Commerce Mailers",
-    "tagline": "Wholesale custom manufactured mailer boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/mailer-boxes-wholesale.webp",
-    "hoverImage": "/products/earlock-mailer-boxes.webp",
-    "badge": "Drop-Tested Corrugated (32 ECT)",
-    "badgeColor": "bg-blue-100 text-blue-800 border-blue-300",
-    "moq": 100,
-    "startingPrice": "$0.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "E-Flute / B-Flute Corrugated Board",
-      "Kraft / Bleached White Top Liner",
-      "Crush-Resistant Fluting"
-    ],
-    "features": [
-      "Roll-end tuck-front design",
-      "Double-wall crush protection",
-      "Inside & outside CMYK printing"
-    ],
-    "dimensions": {
-      "standard": "300mm × 220mm × 80mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$1.17"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$0.85",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.72",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$0.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-shaped-mylar-bags",
-    "name": "Custom Shaped Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured shaped mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Shaped-Mylar-Bags-wholesale-UK.webp",
-    "hoverImage": "/products/Custom-Shaped-Mylar-Bags-02.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-vacuum-seal-mylar-bags",
-    "name": "Custom Vacuum Seal Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured vacuum seal mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Mylar-Vacuum-Seal-Bags-01.webp",
-    "hoverImage": "/products/Custom-Mylar-Vacuum-Seal-Bags-02.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-mylar-ziplock-bags",
-    "name": "Custom Mylar Ziplock Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured mylar ziplock bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Mylar-Ziplock-Bags-03.jpg",
-    "hoverImage": "/products/Mylar-Ziplock-Bags-02-1-1.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-mylar-food-bags",
-    "name": "Custom Mylar Food Bags",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured mylar food bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/custom-mylar-food-bags-01.webp",
-    "hoverImage": "/products/custom-mylar-food-bags-02.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
-    ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-holographic-mylar-bags",
-    "name": "Custom Holographic Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured holographic mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Holographic-Mylar-Bags-01.webp",
-    "hoverImage": "/products/Holographic-Mylar-Bags-04.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-die-cut-mylar-bags",
-    "name": "Custom Die Cut Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured die cut mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Die-cut-mylar-bags-01.webp",
-    "hoverImage": "/products/Die-cut-mylar-bags-02.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-cookies-mylar-bags",
-    "name": "Custom Cookies Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured cookies mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/cookies-mylar-bags-01-1.webp",
-    "hoverImage": "/products/cookies-mylar-bags-02-1.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-smell-proof-mylar-bags",
-    "name": "Custom Smell Proof Mylar Bags",
-    "category": "mylar-bags",
-    "categoryLabel": "Mylar Barrier Pouches",
-    "tagline": "Wholesale custom manufactured smell proof mylar bags with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Smell-Proof-Mylar-Bags-01-1.jpg",
-    "hoverImage": "/products/Smell-Proof-Mylar-Bags-UK-04-1.webp",
-    "badge": "Airtight Smell-Proof Barrier",
-    "badgeColor": "bg-purple-100 text-purple-800 border-purple-300",
-    "moq": 500,
-    "startingPrice": "$0.22 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Multi-Layer Aluminum Foil / PET / PE",
-      "Matte Holographic Finish",
-      "Heavy-Duty Resealable Zipper"
-    ],
-    "features": [
-      "100% smell-proof & moisture barrier",
-      "Heat-sealable tear notch",
-      "Holographic / Spot UV metallic options"
-    ],
-    "dimensions": {
-      "standard": "100mm (W) × 150mm (H) + 30mm Bottom Gusset",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "500 pcs",
-        "unitPrice": "$0.40"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.29",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "5000 pcs",
-        "unitPrice": "$0.24",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "10000+ pcs",
-        "unitPrice": "$0.22",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-rigid-gift-boxes",
-    "name": "Custom Rigid Gift Boxes",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured rigid gift boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-rigid-gift-boxes-01.webp",
-    "hoverImage": "/products/Custom-rigid-gift-boxes-02.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-rigid-slide-boxes",
-    "name": "Custom Rigid Slide Boxes",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured rigid slide boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Rigid-Slide-boxes-01-1-1.webp",
-    "hoverImage": "/products/Custom-Rigid-Slide-boxes-02.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-foldable-rigid-boxes",
-    "name": "Custom Foldable Rigid Boxes",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured foldable rigid boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-foldable-rigid-boxes-01.webp",
-    "hoverImage": "/products/Custom-foldable-rigid-boxes-02.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-two-piece-rigid-boxes",
-    "name": "Custom Two Piece Rigid Boxes",
-    "category": "food-bakery",
-    "categoryLabel": "Food & Bakery",
-    "tagline": "Wholesale custom manufactured two piece rigid boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/two-piece-Rigid-Boxes-02-1-1.webp",
-    "hoverImage": "/products/two-piece-Rigid-Boxes-UK-1.webp",
-    "badge": "100% Food-Grade Certified",
-    "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-300",
-    "moq": 250,
-    "startingPrice": "$0.38 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "Food-Grade Virgin Kraft",
-      "Grease-Resistant Inner Barrier",
-      "Non-Toxic Soy Inks"
-    ],
-    "features": [
-      "FDA approved food-safe barrier",
-      "Oil & moisture resistant",
-      "Easy-assembly crash lock base"
-    ],
-    "dimensions": {
-      "standard": "220mm × 140mm × 90mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "250 pcs",
-        "unitPrice": "$0.68"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$0.49",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2500 pcs",
-        "unitPrice": "$0.42",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "5000+ pcs",
-        "unitPrice": "$0.38",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-rigid-setup-boxes",
-    "name": "Custom Rigid Setup Boxes",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured rigid setup boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Rigid-set-up-boxes-01.webp",
-    "hoverImage": "/products/Rigid-set-up-boxes-02.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-rigid-boxes-with-inserts",
-    "name": "Custom Rigid Boxes With Inserts",
-    "category": "rigid-luxury",
-    "categoryLabel": "Rigid Luxury & Gift",
-    "tagline": "Wholesale custom manufactured rigid boxes with inserts with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Rigid-Boxes-with-Inserts-UK-1.webp",
-    "hoverImage": "/products/Custom-Rigid-Boxes-with-Inserts-04.webp",
-    "badge": "1400 GSM Handcrafted Rigid",
-    "badgeColor": "bg-amber-100 text-amber-900 border-amber-300",
-    "moq": 100,
-    "startingPrice": "$1.65 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "1400 GSM Heavy Greyboard Core",
-      "Art Paper / Specialty Linen Wrap",
-      "Precision Cut EVA Foam Insert"
-    ],
-    "features": [
-      "Rigid non-collapsible build",
-      "Magnetic snap / Ribbon pull tab",
-      "Bespoke custom die-cut cavity"
-    ],
-    "dimensions": {
-      "standard": "260mm × 180mm × 70mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "100 pcs",
-        "unitPrice": "$2.97"
-      },
-      {
-        "qty": "400 pcs",
-        "unitPrice": "$2.15",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "1000 pcs",
-        "unitPrice": "$1.81",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "2000+ pcs",
-        "unitPrice": "$1.65",
-        "savings": "52% OFF"
-      }
-    ]
-  },
-  {
-    "id": "custom-flip-top-boxes",
-    "name": "Custom Flip Top Boxes",
-    "category": "cosmetics",
-    "categoryLabel": "Cosmetics & Beauty",
-    "tagline": "Wholesale custom manufactured flip top boxes with bespoke finishes and tailored branding.",
-    "description": "Engineered for brand impact and transit durability. Custom manufactured to your exact product dimensions with premium offset printing, protective coating, and factory-direct pricing.",
-    "image": "/products/Custom-Flip-Top-Boxes-1-1.webp",
-    "hoverImage": "/products/Custom-Flip-Top-Boxes-3.webp",
-    "badge": "Luxury Retail Grade",
-    "badgeColor": "bg-rose-100 text-rose-800 border-rose-300",
-    "moq": 200,
-    "startingPrice": "$0.48 / unit",
-    "leadTime": "5-7 Business Days",
-    "materials": [
-      "380 GSM Ivory Board / SBS",
-      "Metallic Foil Accent",
-      "Soft-Touch Velvet Lamination"
-    ],
-    "features": [
-      "Scratch-resistant velvet matte",
-      "Gold / Silver hot foil stamping",
-      "Embossed / Debossed logo ready"
-    ],
-    "dimensions": {
-      "standard": "100mm × 70mm × 40mm",
-      "customizable": true
-    },
-    "pricingTiers": [
-      {
-        "qty": "200 pcs",
-        "unitPrice": "$0.86"
-      },
-      {
-        "qty": "800 pcs",
-        "unitPrice": "$0.62",
-        "savings": "28% OFF"
-      },
-      {
-        "qty": "2000 pcs",
-        "unitPrice": "$0.53",
-        "savings": "39% OFF"
-      },
-      {
-        "qty": "4000+ pcs",
-        "unitPrice": "$0.48",
-        "savings": "52% OFF"
-      }
-    ]
-  }
 ];

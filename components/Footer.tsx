@@ -1,34 +1,32 @@
 'use client';
 
 import React from 'react';
-import { Mail, Phone, MapPin, ShieldCheck, Heart, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-stone-950 text-stone-300 pt-12 pb-28 sm:pt-20 sm:pb-12 border-t border-stone-800 m-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="w-full bg-gradient-to-b from-[#011654] via-[#010F3D] to-[#000A45] text-slate-300 pt-12 pb-28 sm:pt-20 sm:pb-12 border-t border-[#1E3A8A]/60 m-0 relative overflow-hidden">
+      {/* Subtle Logo-Inspired Radial Glow */}
+      <div className="absolute -top-32 left-1/4 w-[520px] h-[300px] bg-[#0058D4]/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Main 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-stone-800/80">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-16 border-b border-white/10">
           
           {/* Brand Info & 42 Years Heritage */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center gap-2 mb-2 hover:opacity-90 transition" title="Go to Home">
-              <span className="font-extrabold text-xl tracking-tight text-white uppercase">
-                EXECUTIVE <span className="text-amber-500">PACKS</span>
-              </span>
-              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30 uppercase">
-                Est. 1984
-              </span>
+            <Link href="/" className="inline-flex items-center mb-3 hover:opacity-95 transition" title="Go to Home">
+              <BrandLogo variant="dark" size="lg" badgeText="Est. 1984" showTaglineLines />
             </Link>
 
             {/* Official Slogan */}
-            <p className="text-xs font-mono font-bold tracking-wider text-amber-400 uppercase mb-3">
+            <p className="text-xs font-mono font-bold tracking-wider text-[#3CD4FB] uppercase mb-3">
               &ldquo;From Impact to Intact&rdquo;
             </p>
 
-            <p className="text-sm text-stone-400 max-w-sm leading-relaxed mb-5">
+            <p className="text-sm text-slate-300/85 max-w-sm leading-relaxed mb-5">
               Founded in 1984 under R.A Publishers, continuing over 42 years of packaging engineering excellence as Executive Packs. Specializing in high-performance food-grade fast food ranges, custom corrugated mailers, and industrial packaging across Pakistan.
             </p>
 
@@ -39,7 +37,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/in/executive-packs-abb04a27b/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500/50 hover:bg-stone-800 flex items-center justify-center text-stone-400 hover:text-white transition"
+                className="w-8 h-8 rounded-xl bg-[#061852]/80 border border-[#1E3A8A]/70 hover:border-[#3CD4FB]/60 hover:bg-[#0039A2] flex items-center justify-center text-slate-300 hover:text-white transition"
                 title="Follow Executive Packs on LinkedIn"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -52,7 +50,7 @@ export default function Footer() {
                 href="https://www.youtube.com/@executivepacks123"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500/50 hover:bg-stone-800 flex items-center justify-center text-stone-400 hover:text-rose-400 transition"
+                className="w-8 h-8 rounded-xl bg-[#061852]/80 border border-[#1E3A8A]/70 hover:border-[#3CD4FB]/60 hover:bg-[#0039A2] flex items-center justify-center text-slate-300 hover:text-rose-400 transition"
                 title="Watch Executive Packs on YouTube"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -65,7 +63,7 @@ export default function Footer() {
                 href="https://www.facebook.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500/50 hover:bg-stone-800 flex items-center justify-center text-stone-400 hover:text-blue-400 transition"
+                className="w-8 h-8 rounded-xl bg-[#061852]/80 border border-[#1E3A8A]/70 hover:border-[#3CD4FB]/60 hover:bg-[#0039A2] flex items-center justify-center text-slate-300 hover:text-[#3CD4FB] transition"
                 title="Follow Executive Packs on Facebook"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -78,7 +76,7 @@ export default function Footer() {
                 href="https://www.instagram.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-xl bg-stone-900 border border-stone-800 hover:border-amber-500/50 hover:bg-stone-800 flex items-center justify-center text-stone-400 hover:text-pink-400 transition"
+                className="w-8 h-8 rounded-xl bg-[#061852]/80 border border-[#1E3A8A]/70 hover:border-[#3CD4FB]/60 hover:bg-[#0039A2] flex items-center justify-center text-slate-300 hover:text-pink-400 transition"
                 title="Follow Executive Packs on Instagram"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -96,79 +94,84 @@ export default function Footer() {
           {/* Categories Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Product Lines</h4>
-            <ul className="space-y-2.5 text-xs text-stone-400 font-medium">
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">Fast Food & Bakery Boxes</a></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">E-Commerce Mailers</a></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">Heavy Carton Boxes</a></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">Jars & Bottles Packaging</a></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">Wooden Baskets & Crates</a></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">ThermoCool Insulation</a></li>
+            <ul className="space-y-2.5 text-xs text-slate-300/80 font-medium">
+              <li><Link href="/bakery-boxes" className="hover:text-[#3CD4FB] transition">Bakery &amp; Pastry Boxes</Link></li>
+              <li><Link href="/carry-bags" className="hover:text-[#3CD4FB] transition">Paper Carry Bags</Link></li>
+              <li><Link href="/electronics-packaging" className="hover:text-[#3CD4FB] transition">Electronics Boxes</Link></li>
+              <li><Link href="/hanger-boxes" className="hover:text-[#3CD4FB] transition">Retail Hanger Boxes</Link></li>
+              <li><Link href="/pharma-packaging" className="hover:text-[#3CD4FB] transition">Medicine &amp; Pharma Boxes</Link></li>
+              <li><Link href="/rigid-boxes" className="hover:text-[#3CD4FB] transition">Rigid Setup Boxes</Link></li>
             </ul>
           </div>
 
           {/* Engineering & Tools Column */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Company & Tools</h4>
-            <ul className="space-y-2.5 text-xs text-stone-400 font-medium">
+            <ul className="space-y-2.5 text-xs text-slate-300/80 font-medium">
               <li>
-                <Link href="/about" className="text-amber-400 hover:text-amber-300 font-bold transition flex items-center gap-1">
-                  About Us (42 Years Legacy) <ArrowUpRight className="w-3 h-3" />
+                <Link href="/about" className="text-[#3CD4FB] hover:text-sky-200 font-bold transition inline-flex items-center gap-1 whitespace-nowrap">
+                  About Us (42 Years Legacy) <ArrowUpRight className="w-3 h-3 shrink-0" />
                 </Link>
               </li>
-              <li><Link href="/get-a-quote" className="hover:text-amber-400 transition">B2B Custom Quote Studio</Link></li>
-              <li><a href="#categories-section" className="hover:text-amber-400 transition">Packaging Showcase</a></li>
-              <li><a href="#customizer-section" className="hover:text-amber-400 transition">Interactive Mockup Studio</a></li>
-              <li><a href="#quote-section" className="hover:text-amber-400 transition">Wholesale Tier Calculator</a></li>
-              <li><a href="/contact" className="hover:text-amber-400 transition">Factory Map & Directions</a></li>
-              <li><a href="/admin" className="text-stone-500 hover:text-stone-300 transition text-[11px]">B2B Admin Console</a></li>
+              <li><Link href="/get-a-quote" className="hover:text-[#3CD4FB] transition">B2B Custom Quote Studio</Link></li>
+              <li><a href="#categories-section" className="hover:text-[#3CD4FB] transition">Packaging Showcase</a></li>
+              <li><a href="#customizer-section" className="hover:text-[#3CD4FB] transition">Interactive Mockup Studio</a></li>
+              <li><a href="#quote-section" className="hover:text-[#3CD4FB] transition">Quick Box Configurator</a></li>
+              <li><a href="/contact" className="hover:text-[#3CD4FB] transition">Factory Map & Directions</a></li>
+              <li><a href="/admin" className="text-slate-400 hover:text-white transition text-[11px]">B2B Admin Console</a></li>
             </ul>
           </div>
 
           {/* Factory Contact */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white mb-4">Factory & Inquiries</h4>
-            <ul className="space-y-3 text-xs text-stone-400 font-medium">
+            <ul className="space-y-3 text-xs text-slate-300/85 font-medium">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#3CD4FB] shrink-0 mt-0.5" />
                 <div>
                   <a 
                     href="https://maps.google.com/maps?q=31.4031178%2C74.3581428&z=17&hl=en"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-amber-400 transition underline underline-offset-2 block text-stone-300"
+                    className="hover:text-[#3CD4FB] transition underline underline-offset-2 block text-slate-200"
                     title="View factory on Google Maps"
                   >
                     21 km Plot No.54, Kasur Rd, Asif Town, Lahore, Punjab 54440, Pakistan
                   </a>
                   <a 
                     href="/contact" 
-                    className="text-[10px] text-amber-500/90 hover:underline font-mono inline-block mt-0.5"
+                    className="text-[10px] text-[#3CD4FB] hover:underline font-mono inline-block mt-0.5"
                   >
                     View Interactive Map & Directions →
                   </a>
                 </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-amber-500 shrink-0" />
+                <Mail className="w-4 h-4 text-[#3CD4FB] shrink-0" />
                 <a href="mailto:executivepacks@gmail.com" className="hover:text-white transition">
                   executivepacks@gmail.com
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-500 shrink-0" />
-                <a href="tel:+18005723872" className="hover:text-white transition font-mono">
-                  +1 (800) 572-3872
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Phone className="w-4 h-4 text-[#3CD4FB] shrink-0 mt-0.5" />
+                <div className="flex flex-col gap-0.5 font-mono">
+                  <a href="tel:+923314444855" className="hover:text-white transition whitespace-nowrap">
+                    +92 331 4444855 <span className="text-[10px] text-[#3CD4FB] font-sans font-semibold">(Master Call)</span>
+                  </a>
+                  <a href="tel:+923373714845" className="hover:text-white transition whitespace-nowrap text-slate-300">
+                    +92 337 3714845 <span className="text-[10px] text-slate-400 font-sans">(Direct Call)</span>
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
                 <a 
-                  href="https://wa.me/923001234567?text=Hello%20Executive%20Packs!%20I%20would%20like%20to%20inquire%20about%20custom%20packaging."
+                  href="https://wa.me/923373714845?text=Hello%20Executive%20Packs!%20I%20would%20like%20to%20inquire%20about%20custom%20packaging."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-emerald-400 hover:underline font-bold"
+                  className="text-emerald-400 hover:underline font-bold whitespace-nowrap"
                 >
-                  WhatsApp: +92 (300) 123-4567
+                  WhatsApp: +92 337 3714845
                 </a>
               </li>
             </ul>
@@ -177,23 +180,23 @@ export default function Footer() {
         </div>
 
         {/* Bottom Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-500 font-medium">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-medium">
           <p>© 1984 – 2026 Executive Packs Industries Ltd. All rights reserved. Slogan: &ldquo;From Impact to Intact&rdquo;.</p>
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/about" className="hover:text-amber-400 transition">
+            <Link href="/about" className="hover:text-[#3CD4FB] transition whitespace-nowrap">
               About Us
             </Link>
             <span>•</span>
-            <Link href="/contact" className="hover:text-amber-400 transition font-semibold text-stone-400">
+            <Link href="/contact" className="hover:text-[#3CD4FB] transition font-semibold text-slate-300 whitespace-nowrap">
               Contact & Google Map
             </Link>
             <span>•</span>
-            <Link href="/privacy-policy" className="hover:text-amber-400 transition underline underline-offset-2">
+            <Link href="/privacy-policy" className="hover:text-[#3CD4FB] transition underline underline-offset-2 whitespace-nowrap">
               Privacy Policy
             </Link>
             <span>•</span>
-            <Link href="/order" className="hover:text-amber-400 transition">
-              Order Sample Kit ($15)
+            <Link href="/order" className="hover:text-[#3CD4FB] transition whitespace-nowrap">
+              Order Sample Kit
             </Link>
           </div>
         </div>

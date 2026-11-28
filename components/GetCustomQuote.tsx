@@ -66,6 +66,27 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
 
     setIsSubmitting(true);
 
+    // Direct to WhatsApp immediately on submission (zero prices added)
+    const waText = encodeURIComponent(
+      `Assalam-o-Alaikum Executive Packs! New Packaging Order Inquiry:\n` +
+      `- Name: ${name.trim()}\n` +
+      `- Phone: ${phone.trim()}\n` +
+      `- Email: ${email.trim()}\n` +
+      `- Product: ${productName || defaultProductName}\n` +
+      `- Quantity: ${Number(quantity) || 500} pcs\n` +
+      `- Dimensions: ${length || 'Custom'} × ${width || 'Custom'} × ${depth || 'Custom'} ${unit}\n` +
+      `- Material: ${material} (${thickness})\n` +
+      `- Print Finish: ${colors}\n` +
+      `- Turnaround: ${turnaround}\n` +
+      `${artworkFile ? `- Artwork File: ${artworkFile.name}\n` : ''}` +
+      `${message.trim() ? `- Notes: ${message.trim()}` : ''}`
+    );
+    const waUrl = `https://wa.me/923373714845?text=${waText}`;
+    if (typeof window !== 'undefined') {
+      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) window.location.href = waUrl;
+    }
+
     setTimeout(() => {
       // Save quote in localStorage
       if (typeof window !== 'undefined') {
@@ -96,23 +117,23 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
 
       setIsSubmitting(false);
       setIsSuccess(true);
-    }, 1000);
+    }, 350);
   };
 
   return (
-    <div className={`bg-[#12233f] text-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-blue-950/60 overflow-hidden ${className}`}>
+    <div className={`bg-gradient-to-b from-[#011C6B] to-[#000A45] text-white rounded-3xl p-5 sm:p-6 shadow-2xl border border-[#1E3A8A]/70 overflow-hidden ${className}`}>
       
       {/* Header */}
-      <div className="pb-3.5 mb-4 border-b border-blue-900/60 flex items-center justify-between">
+      <div className="pb-3.5 mb-4 border-b border-white/15 flex items-center justify-between">
         <div>
           <h3 className="text-base sm:text-lg font-black uppercase tracking-wider text-white">
             Get Custom Quote
           </h3>
-          <p className="text-[11px] text-blue-200/70 mt-0.5">
-            Instant factory pricing & free 1:1 CAD dieline proof
+          <p className="text-[11px] text-sky-200/80 mt-0.5">
+            Direct WhatsApp order &amp; free 1:1 CAD dieline proof
           </p>
         </div>
-        <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span className="w-2.5 h-2.5 rounded-full bg-[#3CD4FB] animate-pulse"></span>
       </div>
 
       {isSuccess ? (
@@ -121,8 +142,8 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
             <CheckCircle2 className="w-8 h-8" />
           </div>
           <h4 className="text-base font-bold text-white">Quote Request Received!</h4>
-          <p className="text-xs text-blue-200/80 max-w-xs mx-auto leading-relaxed">
-            Thank you, <strong className="text-white">{name}</strong>. Our packaging estimation team has received your specs for <strong className="text-amber-300">{productName}</strong> and will email you an official quote within 2 hours.
+          <p className="text-xs text-sky-100/85 max-w-xs mx-auto leading-relaxed">
+            Thank you, <strong className="text-white">{name}</strong>. Our packaging estimation team has received your specs for <strong className="text-[#3CD4FB]">{productName}</strong> and will email you an official quote within 2 hours.
           </p>
           <button
             type="button"
@@ -133,7 +154,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
               setMessage('');
               setArtworkFile(null);
             }}
-            className="mt-3 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition"
+            className="mt-3 px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition whitespace-nowrap"
           >
             Submit Another Quote
           </button>
@@ -150,7 +171,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           {/* Row 1: Name & Email */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Name <span className="text-rose-400">*</span>
               </label>
               <input
@@ -159,12 +180,12 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Full Name"
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Email <span className="text-rose-400">*</span>
               </label>
               <input
@@ -173,7 +194,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -181,7 +202,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           {/* Row 2: Phone & Zip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Phone Number <span className="text-rose-400">*</span>
               </label>
               <input
@@ -190,12 +211,12 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 (555) 000-0000"
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
             </div>
 
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Zip / Postal Code <span className="text-rose-400">*</span>
               </label>
               <input
@@ -204,14 +225,14 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={zipCode}
                 onChange={(e) => setZipCode(e.target.value)}
                 placeholder="Postal Code"
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
             </div>
           </div>
 
           {/* Row 3: Dimensions (Length x Depth x Width) */}
           <div>
-            <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
               Box Dimensions (L × W × D) <span className="text-rose-400">*</span>
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -220,21 +241,21 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={length}
                 onChange={(e) => setLength(e.target.value)}
                 placeholder="Length"
-                className="w-full px-2.5 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-2.5 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
               <input
                 type="text"
                 value={width}
                 onChange={(e) => setWidth(e.target.value)}
                 placeholder="Width"
-                className="w-full px-2.5 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-2.5 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
               <input
                 type="text"
                 value={depth}
                 onChange={(e) => setDepth(e.target.value)}
                 placeholder="Depth"
-                className="w-full px-2.5 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
+                className="w-full px-2.5 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -242,13 +263,13 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           {/* Row 4: Units & Product Name */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Units <span className="text-rose-400">*</span>
               </label>
               <select
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] cursor-pointer"
               >
                 <option value="Inches">Inches</option>
                 <option value="mm">Millimeters (mm)</option>
@@ -257,7 +278,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
             </div>
 
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Product Name <span className="text-rose-400">*</span>
               </label>
               <input
@@ -265,7 +286,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
                 value={productName}
                 onChange={(e) => setProductName(e.target.value)}
                 placeholder="Product Name"
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB]"
               />
             </div>
           </div>
@@ -273,13 +294,13 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           {/* Row 5: Material & Thickness */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Select Material
               </label>
               <select
                 value={material}
                 onChange={(e) => setMaterial(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] cursor-pointer"
               >
                 <option value="Virgin Eco Kraft">Virgin Eco Kraft</option>
                 <option value="SBS Bleached Paperboard">SBS Bleached Paperboard</option>
@@ -291,13 +312,13 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
             </div>
 
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Card Thickness
               </label>
               <select
                 value={thickness}
                 onChange={(e) => setThickness(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] cursor-pointer"
               >
                 <option value="12pt / 280 GSM">12pt / 280 GSM</option>
                 <option value="14pt / 300 GSM">14pt / 300 GSM</option>
@@ -313,30 +334,30 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           {/* Row 6: Color & Turnaround */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Color Options
               </label>
               <select
                 value={colors}
                 onChange={(e) => setColors(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] cursor-pointer"
               >
                 <option value="4 Color CMYK">Full Color CMYK (1-Sided)</option>
                 <option value="CMYK Inside & Outside">CMYK Inside & Outside (2-Sided)</option>
-                <option value="CMYK + Gold Foil">CMYK + Gold Foil Stamp</option>
+                <option value="CMYK + Gold Foil">CMYK + Foil Stamp</option>
                 <option value="1 Color Black Ink">1 Color Eco Black Ink</option>
                 <option value="No Printing (Plain)">Plain / Blank (No Printing)</option>
               </select>
             </div>
 
             <div>
-              <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+              <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
                 Turn Around Time
               </label>
               <select
                 value={turnaround}
                 onChange={(e) => setTurnaround(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+                className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] cursor-pointer"
               >
                 <option value="Standard (6-8 Business Days)">Standard (6-8 Business Days)</option>
                 <option value="Rush Production (3-5 Business Days)">Rush Production (3-5 Business Days)</option>
@@ -346,15 +367,15 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
 
           {/* Row 7: Artwork Upload */}
           <div>
-            <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
               Upload Your Artwork (PNG, PDF, JPG, Max 5MB)
             </label>
             <div className="relative">
-              <label className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 border border-white/20 hover:border-amber-400 cursor-pointer transition text-xs">
-                <span className="text-blue-100 truncate text-[11px]">
+              <label className="flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 border border-white/20 hover:border-[#3CD4FB] cursor-pointer transition text-xs">
+                <span className="text-sky-100 truncate text-[11px]">
                   {artworkFile ? `✓ ${artworkFile.name} (${artworkFile.size})` : 'Choose File / Drop artwork here'}
                 </span>
-                <Upload className="w-3.5 h-3.5 text-amber-400 shrink-0 ml-2" />
+                <Upload className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0 ml-2" />
                 <input
                   type="file"
                   accept="image/*,.pdf,.ai,.psd"
@@ -367,7 +388,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
 
           {/* Row 8: Quantity */}
           <div>
-            <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
               Quantity (Minimum 250 pcs) <span className="text-rose-400">*</span>
             </label>
             <input
@@ -378,13 +399,13 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               placeholder="e.g. 500"
-              className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs font-bold font-mono focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs font-bold font-mono focus:outline-none focus:ring-2 focus:ring-[#3CD4FB]"
             />
           </div>
 
           {/* Row 9: Message */}
           <div>
-            <label className="text-[10px] font-extrabold uppercase tracking-wider text-blue-200 block mb-1">
+            <label className="text-[10px] font-extrabold uppercase tracking-wider text-sky-200 block mb-1">
               Message / Specific Requirements
             </label>
             <textarea
@@ -392,7 +413,7 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Enter special die-cut shapes, inserts, or packaging notes..."
-              className="w-full px-3 py-2 rounded-lg bg-white text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400 resize-none"
+              className="w-full px-3 py-2 rounded-lg bg-white text-[#041238] text-xs focus:outline-none focus:ring-2 focus:ring-[#3CD4FB] placeholder:text-slate-400 resize-none"
             ></textarea>
           </div>
 
@@ -400,17 +421,17 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs uppercase tracking-wider transition shadow-lg shadow-amber-500/25 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-60 cursor-pointer"
+            className="w-full py-3.5 px-4 rounded-xl bg-[#3CD4FB] hover:bg-[#6BE0FC] text-[#020B2D] font-black text-xs uppercase tracking-wider transition shadow-lg shadow-[#3CD4FB]/25 flex items-center justify-center gap-2 active:scale-95 disabled:opacity-60 cursor-pointer whitespace-nowrap"
           >
             {isSubmitting ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
+                <Loader2 className="w-4 h-4 animate-spin shrink-0" />
                 <span>Calculating Factory Estimate...</span>
               </>
             ) : (
               <>
                 <span>Submit Quote Request</span>
-                <Send className="w-3.5 h-3.5" />
+                <Send className="w-3.5 h-3.5 shrink-0" />
               </>
             )}
           </button>
@@ -419,9 +440,9 @@ export default function GetCustomQuote({ defaultProductName = 'Custom Packaging 
       )}
 
       {/* Trust reassurance badge */}
-      <div className="mt-3.5 pt-3 border-t border-blue-900/60 flex items-center justify-center gap-1.5 text-[10px] text-blue-200/70">
-        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-        <span>100% Price Match Guarantee • Free Digital Proof</span>
+      <div className="mt-3.5 pt-3 border-t border-white/15 flex items-center justify-center gap-1.5 text-[10px] text-sky-200/80">
+        <ShieldCheck className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
+        <span>Factory-Direct Quality • Free Digital CAD Proof</span>
       </div>
 
     </div>

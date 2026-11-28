@@ -15,10 +15,10 @@ export interface B2BOrder {
   quantity: number;
   dimensions: string;
   finish: 'kraft' | 'black' | 'white' | 'goldfoil';
-  unitPrice: number;
-  totalAmount: number;
+  unitPrice?: number;
+  totalAmount?: number;
   status: 'Pending CAD Proof' | 'In Production' | 'Dispatched' | 'Delivered' | 'Cancelled';
-  paymentStatus: '50% Advance Confirmed' | 'Paid in Full' | 'Sample Kit ($15)';
+  paymentStatus: 'Confirmed on WhatsApp' | 'CAD Approved' | 'Sample Kit Order' | '50% Advance Confirmed' | 'Paid in Full';
   artworkName?: string;
   artworkPreview?: string;
   notes?: string;
