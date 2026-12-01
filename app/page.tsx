@@ -3,11 +3,13 @@ import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import QuickOrderSteps from '@/components/QuickOrderSteps';
+import CustomFeaturedShowcase from '@/components/CustomFeaturedShowcase';
 import CategoryShowcase from '@/components/CategoryShowcase';
 import IndustryStylesShowcase from '@/components/IndustryStylesShowcase';
 import Footer from '@/components/Footer';
 
 // Code-split below-the-fold interactive modules
+/*
 const LivePriceCalculator = dynamic(() => import('@/components/LivePriceCalculator'), {
   loading: () => (
     <div className="py-24 bg-[#EEF4FF] flex items-center justify-center">
@@ -15,7 +17,9 @@ const LivePriceCalculator = dynamic(() => import('@/components/LivePriceCalculat
     </div>
   ),
 });
+*/
 
+/*
 const LogoCustomizer = dynamic(() => import('@/components/LogoCustomizer'), {
   loading: () => (
     <div className="py-24 bg-[#011C6B] flex items-center justify-center">
@@ -23,6 +27,7 @@ const LogoCustomizer = dynamic(() => import('@/components/LogoCustomizer'), {
     </div>
   ),
 });
+*/
 
 const WhyExecutivePacks = dynamic(() => import('@/components/WhyExecutivePacks'), {
   loading: () => (
@@ -67,17 +72,20 @@ export default function Home() {
       {/* 2B. Easy 3-Step Ordering Guide for Every Visitor */}
       <QuickOrderSteps />
 
+      {/* 2C. Admin Custom Featured Cards & Spotlight Banner */}
+      <CustomFeaturedShowcase />
+
       {/* 3. Executive Packs Originals Showcase */}
       <CategoryShowcase />
 
-      {/* 3B. Separate Reference Showcase Across 25 Industries (Option 1) */}
+      {/* 3B. Live CAD DieLine Builder & Quick WhatsApp Configurator (Hidden per request — preserve LivePriceCalculator component) */}
+      {/* <LivePriceCalculator /> */}
+
+      {/* 4. Separate Reference Showcase Across 25 Industries (Option 1) */}
       <IndustryStylesShowcase />
 
-      {/* 4. Interactive Mockup Studio (Live Brand Logo Upload & 3D Stamper Studio) */}
-      <LogoCustomizer />
-
-      {/* 5. Live Dimensional & Wholesale Pricing Calculator */}
-      <LivePriceCalculator />
+      {/* 5. Interactive Mockup Studio (Hidden per request — preserve LogoCustomizer component) */}
+      {/* <LogoCustomizer /> */}
 
       {/* 6. Why Executive Packs — The 4 Pillars We Stand On */}
       <Suspense fallback={<div className="py-24 bg-[#EEF4FF]" />}>

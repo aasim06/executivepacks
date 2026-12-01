@@ -4,6 +4,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { CATEGORIES_LIST, PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
 import { getStoredProducts } from '@/lib/adminStore';
+import {
+  CustomShowcaseCard,
+  SITE_CMS_EVENT,
+  fetchAndSyncSiteCms,
+  getCachedSiteCms,
+} from '@/lib/homepageCms';
 
 const CategoryModal = dynamic(() => import('./CategoryModal'), { ssr: false });
 import { 
@@ -114,19 +120,43 @@ export default function CategoryShowcase() {
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
 
   const tagsScrollRef = useRef<HTMLDivElement>(null);
+  const productsRef = useRef<PackagingProduct[]>(PACKAGING_PRODUCTS);
+  productsRef.current = products;
 
-  // Sync products with Admin Panel local storage & cross-tab events
+  // Sync products with Admin Panel local storage, CMS showcase cards & cross-tab events
   useEffect(() => {
+    const mapCmsCardToProduct = (c: CustomShowcaseCard): PackagingProduct => ({
+      id: c.id,
+      name: c.title,
+      category: resolveCategoryTag(c.category || 'bakery-boxes'),
+      categoryLabel: c.category || 'Featured',
+      tagline: c.subtitle || 'Custom manufactured packaging box',
+      description: c.subtitle || 'Custom manufactured packaging box built to specification.',
+      image: c.image || '/products/ep/bakery-1.jpg',
+      badge: c.badge || 'Featured',
+      badgeColor: 'bg-sky-100 text-[#0039A2] border-sky-300',
+      moq: c.moq || 250,
+      leadTime: c.leadTime || '5-7 Business Days',
+      materials: ['350 GSM Virgin SBS', 'Offset CMYK Print'],
+      features: ['Custom dimensions supported', 'Direct factory WhatsApp order'],
+      dimensions: { standard: c.dimensions || '220mm × 160mm × 85mm', customizable: true },
+    });
+
     const syncProducts = () => {
       const stored = getStoredProducts();
-      if (stored && stored.length > 0) {
-        setProducts(stored);
-      }
+      const baseList = stored && stored.length > 0 ? stored : PACKAGING_PRODUCTS;
+      const cmsCards = (getCachedSiteCms().customCards || [])
+        .filter((c) => c.active && c.placement === 'originals-showcase')
+        .map(mapCmsCardToProduct);
+      const dedupedBase = baseList.filter((b) => !cmsCards.some((c) => c.id === b.id));
+      setProducts([...cmsCards, ...dedupedBase]);
     };
 
     syncProducts();
+    void fetchAndSyncSiteCms().then(() => syncProducts());
     window.addEventListener('storage', syncProducts);
     window.addEventListener('executive_catalog_updated', syncProducts);
+    window.addEventListener(SITE_CMS_EVENT, syncProducts);
 
     // Navbar & Hero Dropdown Event Listeners
     const handleCategoryEvent = (e: any) => {
@@ -140,7 +170,10 @@ export default function CategoryShowcase() {
 
     const handleOpenProduct = (e: any) => {
       if (e.detail) {
-        const prod = products.find(p => p.id === e.detail || p.name.toLowerCase().includes(e.detail.toLowerCase()));
+        const q = String(e.detail).toLowerCase();
+        const prod = productsRef.current.find(
+          (p) => p.id === e.detail || p.name.toLowerCase().includes(q)
+        );
         if (prod) {
           setActiveProduct(prod);
         }
@@ -170,11 +203,12 @@ export default function CategoryShowcase() {
     return () => {
       window.removeEventListener('storage', syncProducts);
       window.removeEventListener('executive_catalog_updated', syncProducts);
+      window.removeEventListener(SITE_CMS_EVENT, syncProducts);
       window.removeEventListener('select_packaging_category', handleCategoryEvent);
       window.removeEventListener('open_category', handleCategoryEvent);
       window.removeEventListener('open_product_modal', handleOpenProduct);
     };
-  }, [products]);
+  }, []);
 
   // Reset pagination count on category/tag change
   useEffect(() => {

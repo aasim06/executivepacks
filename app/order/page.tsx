@@ -14,6 +14,8 @@ import {
 } from '@/lib/whatsappMediaHelper';
 import { getPushCapabilityStatus, subscribeToOrderUpdates } from '@/lib/pwaNotifications';
 import BrandLogo from '@/components/BrandLogo';
+import DielineStudio from '@/components/DielineStudio';
+import { mapCategoryToDielineId, parseDimensionsToMm } from '@/lib/dielineEngine';
 import { 
   ArrowLeft, 
   ArrowRight,
@@ -96,6 +98,8 @@ function OrderContent() {
   const [errorMessage, setErrorMessage] = useState('');
   const [photoCopied, setPhotoCopied] = useState(false);
   const [canShareFiles, setCanShareFiles] = useState(false);
+  const [showDielinePreview, setShowDielinePreview] = useState(false);
+  const parsedOrderDims = useMemo(() => parseDimensionsToMm(dimensions), [dimensions]);
   const [pushSupported, setPushSupported] = useState(false);
   const [pushFeedback, setPushFeedback] = useState<string | null>(null);
   const [isSubscribingPush, setIsSubscribingPush] = useState(false);
@@ -466,13 +470,27 @@ function OrderContent() {
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     Box Size (Standard or Write Your Own):
                   </label>
-                  <button
-                    type="button"
-                    onClick={() => setDimensions(selectedProduct.dimensions.standard)}
-                    className="text-[11px] font-bold text-[#0058D4] hover:underline whitespace-nowrap shrink-0"
-                  >
-                    Use Recommended Size
-                  </button>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setShowDielinePreview((v) => !v)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition whitespace-nowrap shrink-0 cursor-pointer ${
+                        showDielinePreview
+                          ? 'bg-[#011C6B] text-white border-[#011C6B]'
+                          : 'bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#0058D4] border-[#BFDBFE]'
+                      }`}
+                    >
+                      <Ruler className="w-3 h-3" />
+                      <span>{showDielinePreview ? 'Hide CAD Drawing (mm)' : 'Live CAD Drawing (mm)'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDimensions(selectedProduct.dimensions.standard)}
+                      className="text-[11px] font-bold text-[#0058D4] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Use Recommended Size
+                    </button>
+                  </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="relative flex-1">
@@ -487,8 +505,24 @@ function OrderContent() {
                   </div>
                 </div>
                 <span className="text-[11px] text-slate-500 mt-1 block">
-                  Not sure about exact dimensions? Write what goes inside (e.g., &ldquo;2 Burgers + Fries&rdquo; or &ldquo;100ml Bottle&rdquo;).
+                  Not sure about exact dimensions? Write what goes inside or open <strong>Live CAD Drawing (mm)</strong> to see the exact blueprint &amp; scale.
                 </span>
+
+                {showDielinePreview && (
+                  <div className="mt-4 rounded-2xl border border-[#BFDBFE] bg-[#F8FAFF] p-3 sm:p-4 animate-fade-in">
+                    <DielineStudio
+                      compact
+                      initialCategory={mapCategoryToDielineId(selectedProduct.category, selectedProduct.id)}
+                      initialL={parsedOrderDims?.l}
+                      initialW={parsedOrderDims?.w}
+                      initialH={parsedOrderDims?.h}
+                      onApplyDimensions={(dimsStr) => {
+                        setDimensions(dimsStr);
+                        setShowDielinePreview(false);
+                      }}
+                    />
+                  </div>
+                )}
               </div>
 
               {/* Surface Finish Selector */}

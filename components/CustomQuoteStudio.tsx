@@ -8,6 +8,12 @@ import {
   triggerOrderWhatsAppMediaDispatch,
   buildBoxPreviewUrl,
 } from '@/lib/whatsappMediaHelper';
+import DielineStudio from '@/components/DielineStudio';
+import {
+  mapCategoryToDielineId,
+  convertToMm,
+  convertFromMm,
+} from '@/lib/dielineEngine';
 import { 
   Sparkles, 
   Upload, 
@@ -137,6 +143,7 @@ export default function CustomQuoteStudio({
   const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [quoteId, setQuoteId] = useState<string>('');
   const [errorText, setErrorText] = useState<string>('');
+  const [showCadBlueprint, setShowCadBlueprint] = useState<boolean>(false);
   const cachedPngBlobRef = useRef<Blob | null>(null);
 
   const selectedStyleMeta = BOX_STYLES.find(s => s.id === selectedStyle) || BOX_STYLES[2];
@@ -500,9 +507,40 @@ export default function CustomQuoteStudio({
                 </div>
               </div>
 
-              <span className="text-[11px] text-slate-300 mt-2 block">
-                Total Interior Volume: <strong className="text-white font-mono">{(parseFloat(length) * parseFloat(width) * parseFloat(depth) || 0).toFixed(1)} cu. {unit}</strong>
-              </span>
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
+                <span className="text-[11px] text-slate-300">
+                  Total Interior Volume: <strong className="text-white font-mono">{(parseFloat(length) * parseFloat(width) * parseFloat(depth) || 0).toFixed(1)} cu. {unit}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowCadBlueprint((v) => !v)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#3CD4FB]/15 hover:bg-[#3CD4FB]/25 text-[#3CD4FB] border border-[#3CD4FB]/40 text-[11px] font-bold transition cursor-pointer whitespace-nowrap"
+                >
+                  <Ruler className="w-3.5 h-3.5 shrink-0" />
+                  <span>{showCadBlueprint ? 'Hide CAD Drawing (mm)' : 'Preview CAD Drawing (mm)'}</span>
+                </button>
+              </div>
+
+              {showCadBlueprint && (
+                <div className="mt-4 rounded-2xl bg-[#F4F7FB] text-[#041238] p-3 sm:p-4 border border-[#3CD4FB]/40">
+                  <DielineStudio
+                    compact
+                    initialCategory={mapCategoryToDielineId(initialCategory, selectedStyleMeta.productId)}
+                    initialL={convertToMm(parseFloat(length) || 200, unit)}
+                    initialW={convertToMm(parseFloat(width) || 140, unit)}
+                    initialH={convertToMm(parseFloat(depth) || 85, unit)}
+                    onApplyDimensions={(dimsStr) => {
+                      const matches = dimsStr.match(/\d+/g);
+                      if (matches && matches.length >= 3) {
+                        setLength(convertFromMm(Number(matches[0]), unit));
+                        setWidth(convertFromMm(Number(matches[1]), unit));
+                        setDepth(convertFromMm(Number(matches[2]), unit));
+                      }
+                      setShowCadBlueprint(false);
+                    }}
+                  />
+                </div>
+              )}
             </div>
 
             {/* STAGE 3: Material & Board Grade */}

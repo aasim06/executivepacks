@@ -340,9 +340,9 @@ export default function Navbar() {
             <span>•</span>
             <span>ISO 9001:2015</span>
             <span>•</span>
-            <span className="text-[#3CD4FB] font-semibold flex items-center gap-1">
-              <Sparkles className="w-3 h-3" /> Free DieLine Mockup
-            </span>
+            <Link href="/dieline-studio" className="text-[#3CD4FB] hover:underline font-semibold flex items-center gap-1">
+              <Sparkles className="w-3 h-3" /> Free CAD DieLine Studio
+            </Link>
           </div>
         </div>
       </div>
@@ -534,7 +534,13 @@ export default function Navbar() {
                           Tailor folding mechanisms, closures, and structural rigidity for your products.
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono text-[#0058D4] bg-[#E6F4FF] px-2 py-0.5 rounded font-bold">8 STYLES</span>
+                      <Link
+                        href="/dieline-studio"
+                        onClick={handleClose}
+                        className="text-[10px] font-mono text-[#0058D4] hover:text-[#011C6B] bg-[#E6F4FF] hover:bg-[#DBEAFE] px-2.5 py-1 rounded font-bold transition whitespace-nowrap shrink-0"
+                      >
+                        LIVE CAD DIELINE (MM) &rarr;
+                      </Link>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
@@ -945,6 +951,14 @@ export default function Navbar() {
             </div>
 
             {/* Direct Links */}
+            <Link
+              href="/dieline-studio"
+              onClick={handleClose}
+              className="block px-3 py-2 rounded-xl text-[#0039A2] bg-[#EFF6FF] border border-[#BFDBFE] font-bold transition"
+            >
+              Live CAD DieLine Studio (mm Drawing)
+            </Link>
+
             <Link
               href="/blogs"
               onClick={handleClose}

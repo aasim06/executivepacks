@@ -1,7 +1,15 @@
-'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+'use client';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import BrandLogo from '@/components/BrandLogo';
+import {
+  DEFAULT_HERO_CARDS,
+  HeroCardOverride,
+  SITE_CMS_EVENT,
+  fetchAndSyncSiteCms,
+  getCachedSiteCms,
+} from '@/lib/homepageCms';
 import {
   ArrowDown,
   ArrowRight,
@@ -97,20 +105,20 @@ const SHOWCASE_BOXES: ShowcaseBoxItem[] = [
   },
   {
     id: 'sleeve-box',
-    name: 'Sleeve Drawer Box',
-    desc: 'Slide-to-reveal drawer box with ribbon pull & fitted inner tray.',
-    specPill: 'Slider Tray • Ribbon Pull',
-    ctaText: 'Order Sleeve Boxes',
-    img: '/images/unboxing/box-sleeve.png',
+    name: 'Sweet Gift Box',
+    desc: 'Luxury rigid sweet & mithai gift box with satin bow and divided tray.',
+    specPill: 'Divided Tray • Gold Foil',
+    ctaText: 'Order Sweet Boxes',
+    img: '/images/unboxing/box-sleeve.png?v=2',
     orderProductId: 'rigid-two-piece-box',
-    categoryHref: '/rigid-boxes',
+    categoryHref: '/gift-boxes',
     podiumW: 228,
     podiumH: 52,
-    boxSize: 228,
-    offsetX: 526,
-    offsetY: 8,
-    podiumDy: 98,
-    tiltDeg: -6,
+    boxSize: 226,
+    offsetX: 534,
+    offsetY: -10,
+    podiumDy: 116,
+    tiltDeg: 0,
     zIndex: 42,
   },
 ];
@@ -130,10 +138,34 @@ export default function Hero() {
   const [hoveredCardIdx, setHoveredCardIdx] = useState<number | null>(null);
   const hoveredCardIdxRef = useRef<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [heroOverrides, setHeroOverrides] = useState<HeroCardOverride[]>(DEFAULT_HERO_CARDS);
+
+  useEffect(() => {
+    setHeroOverrides(getCachedSiteCms().heroCards);
+    void fetchAndSyncSiteCms().then((cms) => setHeroOverrides(cms.heroCards));
+    const onSync = () => setHeroOverrides(getCachedSiteCms().heroCards);
+    window.addEventListener(SITE_CMS_EVENT, onSync);
+    window.addEventListener('storage', onSync);
+    return () => {
+      window.removeEventListener(SITE_CMS_EVENT, onSync);
+      window.removeEventListener('storage', onSync);
+    };
+  }, []);
+
+  const boxes = useMemo(
+    () =>
+      SHOWCASE_BOXES.map((base) => {
+        const ov = heroOverrides.find((h) => h.id === base.id);
+        return ov ? { ...base, ...ov } : base;
+      }),
+    [heroOverrides]
+  );
 
   // DOM Refs for zero-jank 120fps choreography
   const heroCopyRef = useRef<HTMLDivElement>(null);
   const landedHeaderRef = useRef<HTMLDivElement>(null);
+  const floatingLogoRef = useRef<HTMLDivElement>(null);
+  const logoMetricsRef = useRef<{ w: number; h: number }>({ w: 226, h: 44 });
   const compareCtaRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
   const showcaseStageBackdropRef = useRef<HTMLDivElement>(null);
@@ -180,6 +212,14 @@ export default function Hero() {
       cachedTopOffset = window.innerWidth >= 640 ? 64 : 56;
       cachedOffsetTop = el.offsetTop;
       cachedTotalScrollable = Math.max(1, el.offsetHeight - (window.innerHeight - cachedTopOffset));
+
+      const logoEl = floatingLogoRef.current;
+      if (logoEl && logoEl.offsetWidth > 0) {
+        logoMetricsRef.current = {
+          w: logoEl.offsetWidth,
+          h: logoEl.offsetHeight,
+        };
+      }
     };
 
     measureLayout();
@@ -264,14 +304,50 @@ export default function Hero() {
         compareCtaRef.current.style.pointerEvents = eHeader > 0.7 ? 'auto' : 'none';
       }
 
+      // Floating dark-mode BrandLogo: upper-left above "EST. 1984" at p=0 ->
+      // glides smoothly to centered directly below "Printed, Packed & Delivered"
+      const floatingLogoEl = floatingLogoRef.current;
+      if (floatingLogoEl) {
+        if (isMob) {
+          floatingLogoEl.style.opacity = '0';
+          floatingLogoEl.style.pointerEvents = 'none';
+        } else {
+          const tLogo = clamp(p / 0.66);
+          const eLogo = inOut(tLogo);
+          const { w: logoW, h: logoH } = logoMetricsRef.current;
+
+          const containerW = Math.min(W, 1440);
+          const containerLeft = (W - containerW) * 0.5;
+          const containerPad = W >= 1280 ? 80 : W >= 1024 ? 56 : 32;
+          const leftEdgeX = containerLeft + containerPad;
+
+          const startScale = isDesk ? 1.04 : 0.94;
+          const endScale = H < 620 ? 0.8 : isDesk ? 0.9 : 0.84;
+          const curLogoScale = lerp(startScale, endScale, eLogo);
+
+          const startCx = leftEdgeX + (logoW * startScale) * 0.5;
+          const endCx = W * 0.5;
+          const curLogoCx = lerp(startCx, endCx, eLogo);
+
+          const startCy = clamp(H * 0.092, 42, 92);
+          const endCy = H < 620 ? 116 : clamp(H * 0.18, 126, 142);
+          const logoArc = Math.sin(Math.PI * tLogo) * 14;
+          const curLogoCy = lerp(startCy, endCy, eLogo) + logoArc;
+
+          floatingLogoEl.style.opacity = '1';
+          floatingLogoEl.style.pointerEvents = 'auto';
+          floatingLogoEl.style.transform = `translate3d(${curLogoCx - logoW * 0.5}px, ${curLogoCy - logoH * 0.5}px, 0) scale(${curLogoScale})`;
+        }
+      }
+
       // Landed Card dimensions matched to CSS breakpoints
       const cardW = isMob
         ? Math.min(Math.floor((W - 28) / 2), 204)
         : W < 1024
-        ? clamp(W * 0.22, 168, 224)
-        : clamp(W * 0.195, 220, 265);
+          ? clamp(W * 0.22, 168, 224)
+          : clamp(W * 0.195, 220, 265);
       const colSpacing = cardW * (isDesk ? 1.09 : 1.06);
-      const deskCardTop = clamp(H * 0.37, 226, H - 366);
+      const deskCardTop = clamp(H * 0.405, 274, H - 346);
 
       const mobCardH = 240;
       const mobRowGap = H < 700 ? 12 : 16;
@@ -530,7 +606,7 @@ export default function Hero() {
         {/* ------------------------------------------------------------- */}
         <div
           ref={landedHeaderRef}
-          className="absolute top-6 sm:top-7 left-0 right-0 z-20 text-center pointer-events-none opacity-0 px-3 sm:px-4 will-change-transform"
+          className="absolute top-4 sm:top-5 left-0 right-0 z-20 text-center pointer-events-none opacity-0 px-3 sm:px-4 will-change-transform"
         >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#3CD4FB]/15 border border-[#3CD4FB]/40 text-[#3CD4FB] text-[10px] sm:text-xs font-bold uppercase tracking-wider mb-1 backdrop-blur-md">
             <Sparkles className="w-3 h-3 text-[#3CD4FB] shrink-0" />
@@ -539,6 +615,31 @@ export default function Hero() {
           <h2 className="text-[16px] sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-tight drop-shadow-md">
             Printed, Packed &amp; Delivered to Your Door
           </h2>
+        </div>
+
+        {/* ------------------------------------------------------------- */}
+        {/* FLOATING BRAND LOGO (Upper-left at p=0 -> Centered below H2)  */}
+        {/* ------------------------------------------------------------- */}
+        <div
+          ref={floatingLogoRef}
+          className="hidden md:flex items-center absolute left-0 top-0 z-30 will-change-transform opacity-0 pointer-events-auto"
+          style={{ transformOrigin: 'center center' }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-5 -inset-y-3 rounded-full blur-xl opacity-75"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, rgba(60, 212, 251, 0.18) 0%, rgba(0, 88, 212, 0.1) 50%, transparent 78%)',
+            }}
+          />
+          <Link
+            href="/"
+            aria-label="Executive Packs Home"
+            className="relative z-10 inline-flex items-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3CD4FB]"
+          >
+            <BrandLogo variant="dark" size="md" showTaglineLines />
+          </Link>
         </div>
 
         {/* ------------------------------------------------------------- */}
@@ -651,7 +752,7 @@ export default function Hero() {
         {/* 4 LANDING CARDS (Slide upward cleanly beneath the 4 boxes)    */}
         {/* ------------------------------------------------------------- */}
         <div className="absolute inset-0 z-20 pointer-events-none">
-          {SHOWCASE_BOXES.map((prod, idx) => {
+          {boxes.map((prod, idx) => {
             const isHovered = hoveredCardIdx === idx;
             return (
               <div
@@ -667,11 +768,10 @@ export default function Hero() {
                   setHoveredCardIdx(null);
                   hoveredCardIdxRef.current = null;
                 }}
-                className={`absolute left-1/2 top-0 w-[176px] sm:w-[172px] md:w-[220px] lg:w-[265px] -ml-[88px] sm:-ml-[86px] md:-ml-[110px] lg:-ml-[132px] bg-white text-[#041238] rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_12px_30px_-8px_rgba(0,10,69,0.45)] flex flex-col justify-between will-change-transform opacity-0 pointer-events-none transition-[border-color,box-shadow] duration-200 border ${
-                  isHovered
+                className={`absolute left-1/2 top-0 w-[176px] sm:w-[172px] md:w-[220px] lg:w-[265px] -ml-[88px] sm:-ml-[86px] md:-ml-[110px] lg:-ml-[132px] bg-white text-[#041238] rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_12px_30px_-8px_rgba(0,10,69,0.45)] flex flex-col justify-between will-change-transform opacity-0 pointer-events-none transition-[border-color,box-shadow] duration-200 border ${isHovered
                     ? 'border-[#3CD4FB] shadow-[0_22px_44px_-8px_rgba(60,212,251,0.45)] ring-2 ring-[#3CD4FB]/45'
                     : 'border-slate-200/90'
-                }`}
+                  }`}
                 style={{
                   height: isMobile ? '240px' : '308px',
                   paddingTop: isMobile ? '94px' : '116px',
@@ -723,7 +823,7 @@ export default function Hero() {
         {/* 4 TRANSPARENT HD BOXES (On Pedestals -> Land on 4 Cards)      */}
         {/* ------------------------------------------------------------- */}
         <div className="absolute inset-0 z-30 pointer-events-none">
-          {SHOWCASE_BOXES.map((box, idx) => (
+          {boxes.map((box, idx) => (
             <div
               key={box.id}
               ref={(el) => {
