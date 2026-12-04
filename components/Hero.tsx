@@ -1,8 +1,14 @@
-
 'use client';
+
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import BrandLogo from '@/components/BrandLogo';
+import ShowcaseAtmosphere from '@/components/hero/ShowcaseAtmosphere';
+import DisplayPlatform from '@/components/hero/DisplayPlatform';
+import HeroContent from '@/components/hero/HeroContent';
+import ProductItem from '@/components/hero/ProductItem';
+import LandedBoxCard from '@/components/hero/LandedBoxCard';
+import type { ShowcaseBoxItem } from '@/components/hero/types';
 import {
   DEFAULT_HERO_CARDS,
   HeroCardOverride,
@@ -10,43 +16,14 @@ import {
   fetchAndSyncSiteCms,
   getCachedSiteCms,
 } from '@/lib/homepageCms';
-import {
-  ArrowDown,
-  ArrowRight,
-  Package,
-  Zap,
-  Gift,
-  Play,
-  Sparkles,
-  Layers,
-} from 'lucide-react';
-
-export interface ShowcaseBoxItem {
-  id: string;
-  name: string;
-  desc: string;
-  specPill: string;
-  ctaText: string;
-  img: string;
-  orderProductId: string;
-  categoryHref: string;
-  // Pedestal + initial Hero showcase geometry (offset from right showcase stage)
-  podiumW: number;
-  podiumH: number;
-  boxSize: number;
-  offsetX: number; // px at 1440 baseline relative to stage center
-  offsetY: number; // px at 1440 baseline relative to stage center
-  podiumDy: number; // vertical distance from box center down to podium top surface
-  tiltDeg: number;
-  zIndex: number;
-}
+import { ArrowDown, Layers, Sparkles } from 'lucide-react';
 
 /**
- * Exact 4-product composition matching reference screenshot:
- * 1. Brown Gift Box with ribbon -> front lower-left
- * 2. Large Dark Navy Rigid Luxury Box with gold band -> focal centerpiece upper-center/right
- * 3. Gray Hexagonal Packaging Box -> front lower-right
- * 4. Teal Drawer Box with black ribbon handle -> far right, slightly elevated
+ * 4-product luxury showcase composition matching the reference design:
+ * 1. Brown Gift Gable Box -> left foreground on its illuminated circular sub-platform
+ * 2. Large Teal Rigid Box with black ribbon handle -> focal centerpiece on upper deck
+ * 3. Gray Hexagon Rigid Box -> lower center-right foreground
+ * 4. Gold & Cream Sweet Box -> elevated upper-right on glowing platform accent
  */
 const SHOWCASE_BOXES: ShowcaseBoxItem[] = [
   {
@@ -58,32 +35,30 @@ const SHOWCASE_BOXES: ShowcaseBoxItem[] = [
     img: '/images/unboxing/box-gable.png',
     orderProductId: 'bakery-gable-carry-box',
     categoryHref: '/bakery-boxes',
-    podiumW: 215,
-    podiumH: 34,
-    boxSize: 224,
-    offsetX: 98,
-    offsetY: 56,
-    podiumDy: 108,
+    boxSize: 278,
+    offsetX: 44,
+    offsetY: 64,
     tiltDeg: 0,
     zIndex: 43,
+    shadowWidthPct: 70,
+    shadowOffsetY: 10,
   },
   {
     id: 'rigid-box',
-    name: 'Rigid Cube Box',
-    desc: 'Heavy 1200 GSM greyboard cube with metallic gold foil finishing.',
+    name: 'Rigid Box',
+    desc: 'Heavy 1200 GSM greyboard rigid box with metallic gold foil finishing.',
     specPill: '1200 GSM • Gold Foil',
     ctaText: 'Order Rigid Boxes',
-    img: '/images/unboxing/box-rigid.png',
+    img: '/images/unboxing/box-rigid-teal.png',
     orderProductId: 'rigid-magnetic-flip-box',
     categoryHref: '/rigid-boxes',
-    podiumW: 325,
-    podiumH: 76,
-    boxSize: 318,
-    offsetX: 298,
-    offsetY: -66,
-    podiumDy: 160,
+    boxSize: 344,
+    offsetX: 256,
+    offsetY: 2,
     tiltDeg: 0,
-    zIndex: 41,
+    zIndex: 42,
+    shadowWidthPct: 76,
+    shadowOffsetY: 16,
   },
   {
     id: 'hexagon-box',
@@ -94,36 +69,34 @@ const SHOWCASE_BOXES: ShowcaseBoxItem[] = [
     img: '/images/unboxing/box-hexagonal.png',
     orderProductId: 'rigid-magnetic-flip-box',
     categoryHref: '/rigid-boxes',
-    podiumW: 196,
-    podiumH: 30,
-    boxSize: 184,
+    boxSize: 214,
     offsetX: 394,
-    offsetY: 96,
-    podiumDy: 69,
+    offsetY: 126,
     tiltDeg: 0,
     zIndex: 44,
+    shadowWidthPct: 68,
+    shadowOffsetY: 14,
   },
   {
     id: 'sleeve-box',
-    name: 'Sweet Gift Box',
+    name: 'Sweet Box',
     desc: 'Luxury rigid sweet & mithai gift box with satin bow and divided tray.',
     specPill: 'Divided Tray • Gold Foil',
     ctaText: 'Order Sweet Boxes',
-    img: '/images/unboxing/box-sleeve.png?v=2',
+    img: '/images/unboxing/box-sweet.png',
     orderProductId: 'rigid-two-piece-box',
     categoryHref: '/gift-boxes',
-    podiumW: 228,
-    podiumH: 52,
-    boxSize: 226,
-    offsetX: 534,
-    offsetY: -10,
-    podiumDy: 116,
-    tiltDeg: 0,
-    zIndex: 42,
+    boxSize: 232,
+    offsetX: 554,
+    offsetY: 16,
+    tiltDeg: 5,
+    zIndex: 43,
+    shadowWidthPct: 68,
+    shadowOffsetY: 10,
   },
 ];
 
-// Landed card order (left-to-right monotonic lanes so boxes never cross paths mid-scroll)
+// Landed card order (strictly left-to-right so boxes never cross paths mid-scroll)
 const LANDED_CARD_ORDER = [0, 1, 2, 3];
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -161,16 +134,19 @@ export default function Hero() {
     [heroOverrides]
   );
 
-  // DOM Refs for zero-jank 120fps choreography
+  // DOM Refs for GPU-accelerated 120fps choreography
   const heroCopyRef = useRef<HTMLDivElement>(null);
+  const logoSlotRef = useRef<HTMLDivElement>(null);
   const landedHeaderRef = useRef<HTMLDivElement>(null);
   const floatingLogoRef = useRef<HTMLDivElement>(null);
-  const logoMetricsRef = useRef<{ w: number; h: number }>({ w: 226, h: 44 });
+  const logoMetricsRef = useRef<{ w: number; h: number }>({ w: 236, h: 46 });
+  const logoAnchorRef = useRef<{ left: number; top: number; h: number } | null>(null);
+  const mobCopyBottomRef = useRef<number>(360);
   const compareCtaRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
-  const showcaseStageBackdropRef = useRef<HTMLDivElement>(null);
+  const haloRef = useRef<HTMLDivElement>(null);
+  const platformRef = useRef<HTMLDivElement>(null);
 
-  const podiumElsRef = useRef<(HTMLDivElement | null)[]>([]);
   const boxElsRef = useRef<(HTMLDivElement | null)[]>([]);
   const cardElsRef = useRef<(HTMLDivElement | null)[]>([]);
   const hoverValuesRef = useRef<number[]>([0, 0, 0, 0]);
@@ -180,25 +156,35 @@ export default function Hero() {
   const animFrameIdRef = useRef<number | null>(null);
   const isHeroVisibleRef = useRef(true);
   const mouseScreenRef = useRef({ x: 0, y: 0 });
+  const prefersReducedMotionRef = useRef(false);
 
   useEffect(() => {
-    const checkViewport = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+    const checkViewport = () => setIsMobile(window.innerWidth < 768);
     checkViewport();
     window.addEventListener('resize', checkViewport, { passive: true });
     return () => window.removeEventListener('resize', checkViewport);
   }, []);
 
   useEffect(() => {
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    prefersReducedMotionRef.current = mql.matches;
+    const onChange = (e: MediaQueryListEvent) => {
+      prefersReducedMotionRef.current = e.matches;
+    };
+    mql.addEventListener('change', onChange);
+
     const handleMouseMove = (e: MouseEvent) => {
+      if (prefersReducedMotionRef.current) return;
       mouseScreenRef.current = {
         x: (e.clientX / window.innerWidth - 0.5) * 2,
         y: (e.clientY / window.innerHeight - 0.5) * 2,
       };
     };
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
+    return () => {
+      mql.removeEventListener('change', onChange);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   useEffect(() => {
@@ -208,7 +194,9 @@ export default function Hero() {
 
     const measureLayout = () => {
       const el = containerRef.current;
+      const stageEl = stageRef.current;
       if (!el) return;
+
       cachedTopOffset = window.innerWidth >= 640 ? 64 : 56;
       cachedOffsetTop = el.offsetTop;
       cachedTotalScrollable = Math.max(1, el.offsetHeight - (window.innerHeight - cachedTopOffset));
@@ -219,6 +207,29 @@ export default function Hero() {
           w: logoEl.offsetWidth,
           h: logoEl.offsetHeight,
         };
+      }
+
+      if (stageEl) {
+        const stageRect = stageEl.getBoundingClientRect();
+        const curT = clamp(currentProgressRef.current / 0.3);
+        const curCopyShiftY = outCubic(curT) * 90;
+
+        if (logoSlotRef.current && window.innerWidth >= 768) {
+          const slotRect = logoSlotRef.current.getBoundingClientRect();
+          if (slotRect.width > 0) {
+            logoAnchorRef.current = {
+              left: slotRect.left - stageRect.left,
+              top: slotRect.top - stageRect.top + curCopyShiftY,
+              h: slotRect.height || 46,
+            };
+          }
+        }
+
+        const copyInner = heroCopyRef.current?.firstElementChild;
+        if (copyInner && window.innerWidth < 768) {
+          const innerRect = copyInner.getBoundingClientRect();
+          mobCopyBottomRef.current = innerRect.bottom - stageRect.top + curCopyShiftY;
+        }
       }
     };
 
@@ -240,7 +251,7 @@ export default function Hero() {
     };
   }, []);
 
-  // Continuous 60/120fps layout & scroll animation loop
+  // Continuous 60/120fps layout, parallax & scroll choreography loop
   useEffect(() => {
     let isRunning = true;
 
@@ -251,7 +262,7 @@ export default function Hero() {
       }
 
       const diff = targetProgressRef.current - currentProgressRef.current;
-      currentProgressRef.current += diff * 0.14;
+      currentProgressRef.current += prefersReducedMotionRef.current ? diff : diff * 0.14;
       const p = currentProgressRef.current;
 
       const stageEl = stageRef.current;
@@ -261,7 +272,7 @@ export default function Hero() {
       const isMob = W < 768;
 
       // Hero left-content fades out smoothly during first 30% scroll
-      const tCopy = clamp(p / 0.30);
+      const tCopy = clamp(p / 0.3);
       const eCopy = outCubic(tCopy);
       if (heroCopyRef.current) {
         heroCopyRef.current.style.opacity = `${1 - eCopy}`;
@@ -276,15 +287,39 @@ export default function Hero() {
 
       // Proportional unit for desktop (1440x760 reference) & tablet (768..1023)
       const u = W >= 768 ? clamp(Math.min(W / 1440, H / 760), 0.52, 1.08) : 0.44;
+      const mobAvailableH = Math.max(180, H - 64 - mobCopyBottomRef.current);
+      const mobFit = clamp(Math.min(W / 390, mobAvailableH / 250), 0.72, 1.06);
+      const mobStageCy =
+        mobCopyBottomRef.current + mobAvailableH * 0.52 - H * 0.5;
 
-      // Studio glowing arc + pedestals smoothly fade out as boxes lift off to cards
+      // Studio glowing halo & luxury circular display platform fade out smoothly on scroll
       const tPodiumFade = clamp(p / 0.24);
       const ePodiumFade = outCubic(tPodiumFade);
-      if (showcaseStageBackdropRef.current) {
-        const haloX = W >= 768 ? 296 * u : 0;
-        const haloY = W >= 768 ? -16 * u : H * 0.18;
-        showcaseStageBackdropRef.current.style.opacity = `${1 - ePodiumFade}`;
-        showcaseStageBackdropRef.current.style.transform = `translate3d(${haloX}px, ${haloY + ePodiumFade * 24}px, 0) scale(${u})`;
+      const parallaxStageX = isMob || prefersReducedMotionRef.current
+        ? 0
+        : mouseScreenRef.current.x * 4 * (1 - ePodiumFade);
+      const parallaxStageY = isMob || prefersReducedMotionRef.current
+        ? 0
+        : mouseScreenRef.current.y * 3 * (1 - ePodiumFade);
+
+      if (haloRef.current) {
+        const haloX = W >= 768 ? 276 * u + parallaxStageX * 0.6 : 0;
+        const haloY = W >= 768
+          ? -14 * u + ePodiumFade * 24 + parallaxStageY * 0.6
+          : mobStageCy - 18 * mobFit + ePodiumFade * 14;
+        const haloScale = W >= 768 ? u : 0.42 * mobFit;
+        haloRef.current.style.opacity = `${1 - ePodiumFade}`;
+        haloRef.current.style.transform = `translate3d(${haloX}px, ${haloY}px, 0) scale(${haloScale})`;
+      }
+
+      if (platformRef.current) {
+        const platX = W >= 768 ? 290 * u + parallaxStageX : 0;
+        const platY = W >= 768
+          ? 74 * u + ePodiumFade * 24 + parallaxStageY
+          : mobStageCy + 34 * mobFit + ePodiumFade * 14;
+        const platScale = W >= 768 ? u : 0.39 * mobFit;
+        platformRef.current.style.opacity = `${1 - ePodiumFade}`;
+        platformRef.current.style.transform = `translate3d(${platX}px, ${platY}px, 0) scale(${platScale})`;
       }
 
       // Cards rise cleanly underneath aligned boxes
@@ -304,7 +339,7 @@ export default function Hero() {
         compareCtaRef.current.style.pointerEvents = eHeader > 0.7 ? 'auto' : 'none';
       }
 
-      // Floating dark-mode BrandLogo: upper-left above "EST. 1984" at p=0 ->
+      // Floating dark-mode BrandLogo: anchored cleanly above "EST. 1984" at p=0 ->
       // glides smoothly to centered directly below "Printed, Packed & Delivered"
       const floatingLogoEl = floatingLogoRef.current;
       if (floatingLogoEl) {
@@ -319,17 +354,20 @@ export default function Hero() {
           const containerW = Math.min(W, 1440);
           const containerLeft = (W - containerW) * 0.5;
           const containerPad = W >= 1280 ? 80 : W >= 1024 ? 56 : 32;
-          const leftEdgeX = containerLeft + containerPad;
+          const anchor = logoAnchorRef.current;
 
           const startScale = isDesk ? 1.04 : 0.94;
           const endScale = H < 620 ? 0.8 : isDesk ? 0.9 : 0.84;
           const curLogoScale = lerp(startScale, endScale, eLogo);
 
-          const startCx = leftEdgeX + (logoW * startScale) * 0.5;
+          const startLeft = anchor ? anchor.left : containerLeft + containerPad;
+          const startCx = startLeft + (logoW * startScale) * 0.5;
           const endCx = W * 0.5;
           const curLogoCx = lerp(startCx, endCx, eLogo);
 
-          const startCy = clamp(H * 0.092, 42, 92);
+          const startCy = anchor
+            ? anchor.top + anchor.h * 0.5
+            : clamp(H * 0.14, 72, 118);
           const endCy = H < 620 ? 116 : clamp(H * 0.18, 126, 142);
           const logoArc = Math.sin(Math.PI * tLogo) * 14;
           const curLogoCy = lerp(startCy, endCy, eLogo) + logoArc;
@@ -355,56 +393,32 @@ export default function Hero() {
       const mobRow1Top = mobRow0Top + mobCardH + mobRowGap;
       const mobColOffset = (cardW + 10) / 2;
 
-      // Mobile showcase box grid parameters below hero text at p=0
-      const mobShowcaseOffsetY = H * 0.255;
-
       SHOWCASE_BOXES.forEach((box, i) => {
         const boxEl = boxElsRef.current[i];
-        const podiumEl = podiumElsRef.current[i];
         const cardEl = cardElsRef.current[i];
         if (!boxEl) return;
 
-        // Visual left-to-right landed slot order
         const slotIdx = LANDED_CARD_ORDER[i];
-
         const boxDelay = slotIdx * 0.025;
         const tBox = clamp((p - boxDelay) / (0.64 - boxDelay * 0.4));
         const eBox = inOut(tBox);
 
-        // 1. Exact starting (x, y, scale) on pedestals
+        // 1. Exact starting (x, y, scale) positioned physically on the luxury display platform
         let sx: number;
         let sy: number;
         let sScale: number;
 
         if (W >= 768) {
           sx = box.offsetX * u;
-          sy = box.offsetY * u - H * 0.015;
+          sy = box.offsetY * u;
           sScale = (box.boxSize / 230) * u;
         } else {
-          // Mobile compact balanced cluster below copy
-          const mobOffsetsX = [-108, -14, 52, 114];
-          const mobOffsetsY = [26, -24, 34, -4];
-          const mobScales = [0.46, 0.64, 0.40, 0.48];
-          const mobFit = clamp(W / 390, 0.84, 1.08);
+          const mobOffsetsX = [-96, -4, 54, 118];
+          const mobOffsetsY = [24, -14, 42, 6];
+          const mobScales = [0.49, 0.64, 0.42, 0.45];
           sx = mobOffsetsX[i] * mobFit;
-          sy = mobShowcaseOffsetY + mobOffsetsY[i] * mobFit;
+          sy = mobStageCy + mobOffsetsY[i] * mobFit;
           sScale = mobScales[i] * mobFit;
-        }
-
-        // Update matching illuminated pedestal at p=0 -> fades cleanly on scroll
-        if (podiumEl) {
-          if (W >= 768) {
-            const pX = sx;
-            const pY = sy + box.podiumDy * u;
-            podiumEl.style.opacity = `${1 - ePodiumFade}`;
-            podiumEl.style.transform = `translate3d(${pX}px, ${pY + ePodiumFade * 22}px, 0) scale(${u})`;
-          } else {
-            const mobFit = clamp(W / 390, 0.84, 1.08);
-            const pX = sx;
-            const pY = sy + box.podiumDy * 0.44 * mobFit;
-            podiumEl.style.opacity = `${1 - ePodiumFade}`;
-            podiumEl.style.transform = `translate3d(${pX}px, ${pY + ePodiumFade * 14}px, 0) scale(${0.44 * mobFit})`;
-          }
         }
 
         // 2. Final Landed (x, y, scale) seated directly atop the 4 white cards
@@ -419,10 +433,11 @@ export default function Hero() {
 
         const seatedScale = isMob ? clamp(cardW / 315, 0.54, 0.64) : isDesk ? clamp(cardW / 265, 0.78, 0.96) : 0.72;
 
-        // Smooth glide trajectory
+        // Smooth glide trajectory + subtle desktop mouse parallax
         const arcOffset = -Math.sin(Math.PI * tBox) * (isMob ? 18 : 26);
-        const parallaxX = mouseScreenRef.current.x * (5 + i * 2) * (1 - eBox);
-        const parallaxY = mouseScreenRef.current.y * (4 + i * 1.5) * (1 - eBox);
+        const parallaxFactor = isMob || prefersReducedMotionRef.current ? 0 : 1 - eBox;
+        const parallaxX = mouseScreenRef.current.x * (4 + i * 1.8) * parallaxFactor;
+        const parallaxY = mouseScreenRef.current.y * (3 + i * 1.4) * parallaxFactor;
 
         const curX = lerp(sx, ex, eBox) + parallaxX;
         const curY = lerp(sy, ey, eBox) + arcOffset + parallaxY;
@@ -493,117 +508,20 @@ export default function Hero() {
     <section
       ref={containerRef}
       id="hero"
-      className="relative h-[235vh] sm:h-[250vh] bg-[#03153B] text-white select-none overflow-clip"
+      className="relative h-[235vh] sm:h-[250vh] bg-[var(--hero-bg-obsidian)] text-white select-none overflow-clip"
     >
-      {/* Sticky Viewport Matching 720–760px Hero Canvas on Desktop */}
+      {/* Sticky Viewport Matching Reference Hero Canvas */}
       <div
         ref={stageRef}
         className="sticky top-14 sm:top-16 left-0 w-full overflow-hidden flex flex-col justify-between h-[calc(100dvh_-_3.5rem)] sm:h-[calc(100vh_-_4rem)]"
       >
-        {/* Deep Cinematic Navy & Bottom-Right Radial Studio Atmosphere */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(ellipse 68% 72% at 73% 56%, rgba(16, 118, 245, 0.36) 0%, rgba(7, 45, 118, 0.28) 42%, rgba(3, 21, 59, 0.96) 80%), linear-gradient(155deg, #021132 0%, #051B47 48%, #03153B 100%)',
-          }}
-        />
+        {/* Atmospheric Lighting, Flowing Ribbons, Gold Spheres & Cyan Halo Ring */}
+        <ShowcaseAtmosphere haloRef={haloRef} />
 
-        {/* Subtle Architectural Grid Pattern */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.04]"
-          style={{
-            backgroundImage:
-              'linear-gradient(rgba(91, 224, 255, 0.55) 1px, transparent 1px), linear-gradient(90deg, rgba(91, 224, 255, 0.55) 1px, transparent 1px)',
-            backgroundSize: '46px 46px',
-          }}
-        />
+        {/* Continuous Dual-Tier Glossy Circular Display Stage & Satin Drape */}
+        <DisplayPlatform platformRef={platformRef} />
 
-        {/* Luminous Studio Halo Dome & Thin Glowing Circular Arc Behind Showcase */}
-        <div
-          ref={showcaseStageBackdropRef}
-          className="absolute left-1/2 top-1/2 pointer-events-none will-change-transform"
-          style={{ width: '610px', height: '610px', marginLeft: '-305px', marginTop: '-305px' }}
-        >
-          {/* Large soft blue/cyan ambient spotlight */}
-          <div
-            className="absolute inset-0 rounded-full blur-3xl"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.30) 0%, rgba(0, 88, 212, 0.22) 48%, transparent 74%)',
-            }}
-          />
-          {/* Crisp thin cyan-blue rim arc */}
-          <div
-            className="absolute inset-2 rounded-full border border-[#5CE1FF]/35"
-            style={{
-              background:
-                'radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.14) 0%, rgba(5, 34, 92, 0.25) 55%, transparent 80%)',
-              boxShadow: 'inset 0 1px 24px rgba(92, 225, 255, 0.18), 0 0 36px rgba(14, 165, 233, 0.16)',
-              WebkitMaskImage: 'linear-gradient(to bottom, black 38%, transparent 84%)',
-              maskImage: 'linear-gradient(to bottom, black 38%, transparent 84%)',
-            }}
-          />
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* ILLUMINATED METALLIC PEDESTALS UNDER THE 4 BOXES              */}
-        {/* ------------------------------------------------------------- */}
-        <div className="absolute inset-0 z-10 pointer-events-none">
-          {SHOWCASE_BOXES.map((box, idx) => (
-            <div
-              key={`podium-${box.id}`}
-              ref={(el) => {
-                podiumElsRef.current[idx] = el;
-              }}
-              className="absolute left-1/2 top-1/2 will-change-transform pointer-events-none"
-              style={{
-                width: `${box.podiumW}px`,
-                height: `${box.podiumH + 34}px`,
-                marginLeft: `-${box.podiumW / 2}px`,
-                marginTop: `-${(box.podiumH + 34) / 2}px`,
-                zIndex: box.zIndex - 20,
-              }}
-            >
-              {/* Subtle floor reflection aura below pedestal */}
-              <div
-                className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-[130%] h-9 rounded-full blur-lg"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at center, rgba(46, 211, 255, 0.42) 0%, rgba(0, 88, 212, 0.18) 55%, transparent 78%)',
-                }}
-              />
-              {/* Cylinder vertical body */}
-              <div
-                className="absolute left-0 right-0 rounded-b-[50%]"
-                style={{
-                  top: '16px',
-                  height: `${box.podiumH}px`,
-                  background:
-                    'linear-gradient(90deg, #020D28 0%, #072863 22%, #1354B4 48%, #072A69 76%, #020D28 100%)',
-                  boxShadow:
-                    'inset 0 -3px 10px rgba(46, 211, 255, 0.35), 0 12px 26px rgba(1, 10, 38, 0.85)',
-                  borderBottom: '1px solid rgba(56, 189, 248, 0.32)',
-                }}
-              />
-              {/* Glowing cyan-rimmed elliptical top deck */}
-              <div
-                className="absolute top-0 left-0 right-0 h-[32px] rounded-[50%]"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at 50% 42%, #0D4CA8 0%, #052360 62%, #021136 100%)',
-                  border: '1.5px solid rgba(92, 225, 255, 0.88)',
-                  boxShadow:
-                    '0 0 16px rgba(56, 189, 248, 0.72), inset 0 2px 6px rgba(165, 243, 252, 0.78)',
-                }}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* LANDED HEADER (Reveals smoothly when cards glide into view)   */}
-        {/* ------------------------------------------------------------- */}
+        {/* LANDED HEADER (Reveals smoothly when cards glide into view) */}
         <div
           ref={landedHeaderRef}
           className="absolute top-4 sm:top-5 left-0 right-0 z-20 text-center pointer-events-none opacity-0 px-3 sm:px-4 will-change-transform"
@@ -617,9 +535,7 @@ export default function Hero() {
           </h2>
         </div>
 
-        {/* ------------------------------------------------------------- */}
-        {/* FLOATING BRAND LOGO (Upper-left at p=0 -> Centered below H2)  */}
-        {/* ------------------------------------------------------------- */}
+        {/* FLOATING BRAND LOGO (Anchored above EST. 1984 at p=0 -> Centered below H2) */}
         <div
           ref={floatingLogoRef}
           className="hidden md:flex items-center absolute left-0 top-0 z-30 will-change-transform opacity-0 pointer-events-auto"
@@ -630,7 +546,7 @@ export default function Hero() {
             className="pointer-events-none absolute -inset-x-5 -inset-y-3 rounded-full blur-xl opacity-75"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(60, 212, 251, 0.18) 0%, rgba(0, 88, 212, 0.1) 50%, transparent 78%)',
+                'radial-gradient(ellipse at center, rgba(60, 212, 251, 0.22) 0%, rgba(0, 88, 212, 0.12) 50%, transparent 78%)',
             }}
           />
           <Link
@@ -642,213 +558,51 @@ export default function Hero() {
           </Link>
         </div>
 
-        {/* ------------------------------------------------------------- */}
-        {/* LEFT HERO CONTENT (Matches Reference Typography & Hierarchy)  */}
-        {/* ------------------------------------------------------------- */}
-        <div
-          ref={heroCopyRef}
-          className="relative z-20 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 flex-1 flex flex-col justify-start pt-4 sm:pt-8 md:pt-0 md:justify-center pointer-events-none will-change-transform"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center w-full">
-            {/* Left Column (~48% on md/lg desktop, centered on small mobile) */}
-            <div className="md:col-span-6 lg:col-span-6 max-w-[540px] mx-auto md:mx-0 pointer-events-auto text-center md:text-left">
-              {/* Heritage Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#062356]/75 border border-[#3CD4FB]/35 text-[#3CD4FB] text-[10px] sm:text-[11px] font-extrabold tracking-[0.14em] uppercase mb-3 sm:mb-4 backdrop-blur-md shadow-xs">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3CD4FB] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3CD4FB]" />
-                </span>
-                <span>EST. 1984 • FACTORY DIRECT</span>
-              </div>
+        {/* LEFT HERO CONTENT */}
+        <HeroContent
+          heroCopyRef={heroCopyRef}
+          logoSlotRef={logoSlotRef}
+          onBrowseClick={scrollToAllBoxes}
+        />
 
-              {/* Bold Two-Line Headline with Highlight & Underline */}
-              <h1 className="text-[30px] sm:text-[40px] md:text-[34px] lg:text-[42px] xl:text-[56px] 2xl:text-[62px] font-black text-white tracking-[-0.02em] leading-[1.06] mb-3 sm:mb-4 drop-shadow-md">
-                Design &amp; Order
-                <br />
-                Custom{' '}
-                <span className="relative inline-block">
-                  <span className="bg-gradient-to-r from-[#5CE1FF] via-[#2AC5FF] to-[#119DFF] bg-clip-text text-transparent">
-                    Printed Boxes
-                  </span>
-                  <svg
-                    className="absolute -bottom-1.5 left-0 w-full h-2.5 text-[#3CD4FB] pointer-events-none drop-shadow-[0_0_8px_rgba(60,212,251,0.7)]"
-                    viewBox="0 0 240 12"
-                    fill="none"
-                    preserveAspectRatio="none"
-                  >
-                    <path
-                      d="M2 8.5C68 2.5 168 2 238 7.5"
-                      stroke="currentColor"
-                      strokeWidth="3.2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
-              </h1>
-
-              {/* Muted Blue-White 2-Line Description */}
-              <p className="text-xs sm:text-[15px] md:text-[14px] lg:text-[15.5px] text-[#C8D8F4] font-medium leading-[1.55] mb-4 sm:mb-5 max-w-[490px] mx-auto md:mx-0">
-                Choose your box style, share quantity &amp; size, and confirm your order directly on WhatsApp. No middleman markup.
-              </p>
-
-              {/* Feature Pills */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 sm:gap-2.5 mb-5 sm:mb-6">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072052]/80 backdrop-blur-md border border-[#2C64B8]/55 text-[11px] sm:text-xs font-semibold text-[#E2EEFF] whitespace-nowrap">
-                  <Package className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
-                  <span>From 25 Boxes</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072052]/80 backdrop-blur-md border border-[#2C64B8]/55 text-[11px] sm:text-xs font-semibold text-[#E2EEFF] whitespace-nowrap">
-                  <Zap className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
-                  <span>5–7 Days Delivery</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072052]/80 backdrop-blur-md border border-[#2C64B8]/55 text-[11px] sm:text-xs font-semibold text-[#E2EEFF] whitespace-nowrap">
-                  <Gift className="w-3.5 h-3.5 text-[#3CD4FB] shrink-0" />
-                  <span>Free CAD DieLine</span>
-                </div>
-              </div>
-
-              {/* Action CTAs */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-                <Link
-                  href="/order"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#32D2FF] hover:bg-[#5BE0FF] text-[#021236] font-extrabold text-xs sm:text-sm transition-all shadow-[0_0_26px_rgba(50,210,255,0.45)] hover:shadow-[0_0_36px_rgba(50,210,255,0.65)] active:scale-98 whitespace-nowrap shrink-0"
-                >
-                  <span>Start Your Order</span>
-                  <ArrowRight className="w-4 h-4 text-[#021236] shrink-0" />
-                </Link>
-
-                <button
-                  type="button"
-                  onClick={scrollToAllBoxes}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#132954]/80 hover:bg-[#1C386E]/90 backdrop-blur-md text-white border border-white/25 font-bold text-xs sm:text-sm transition shadow-sm whitespace-nowrap shrink-0"
-                >
-                  <Play className="w-3 h-3 fill-white text-white shrink-0" />
-                  <span>Browse Designs &amp; Boxes</span>
-                </button>
-              </div>
-
-              {/* Divider + Trust Row */}
-              <div className="mt-5 sm:mt-6 pt-3.5 border-t border-white/15 max-w-[460px] mx-auto md:mx-0 flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-[11px] sm:text-xs text-slate-300">
-                <div className="flex items-center gap-1 text-[#32D2FF]">
-                  <span className="tracking-wider">★★★★★</span>
-                  <span className="font-extrabold text-white ml-1">4.9/5</span>
-                </div>
-                <span className="text-slate-500">•</span>
-                <span className="font-medium text-slate-200">5,000+ Brands</span>
-                <span className="text-slate-500 hidden sm:inline">•</span>
-                <span className="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Direct Factory Floor
-                </span>
-              </div>
-            </div>
-
-            {/* Right 50% reserved visually for the 4 pedestal boxes */}
-            <div className="hidden md:block md:col-span-6 lg:col-span-6 h-full pointer-events-none" />
-          </div>
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* 4 LANDING CARDS (Slide upward cleanly beneath the 4 boxes)    */}
-        {/* ------------------------------------------------------------- */}
+        {/* 4 LANDING CARDS (Slide upward cleanly beneath the 4 boxes) */}
         <div className="absolute inset-0 z-20 pointer-events-none">
-          {boxes.map((prod, idx) => {
-            const isHovered = hoveredCardIdx === idx;
-            return (
-              <div
-                key={prod.id}
-                ref={(el) => {
-                  cardElsRef.current[idx] = el;
-                }}
-                onMouseEnter={() => {
-                  setHoveredCardIdx(idx);
-                  hoveredCardIdxRef.current = idx;
-                }}
-                onMouseLeave={() => {
-                  setHoveredCardIdx(null);
-                  hoveredCardIdxRef.current = null;
-                }}
-                className={`absolute left-1/2 top-0 w-[176px] sm:w-[172px] md:w-[220px] lg:w-[265px] -ml-[88px] sm:-ml-[86px] md:-ml-[110px] lg:-ml-[132px] bg-white text-[#041238] rounded-[20px] sm:rounded-[24px] overflow-hidden shadow-[0_12px_30px_-8px_rgba(0,10,69,0.45)] flex flex-col justify-between will-change-transform opacity-0 pointer-events-none transition-[border-color,box-shadow] duration-200 border ${isHovered
-                    ? 'border-[#3CD4FB] shadow-[0_22px_44px_-8px_rgba(60,212,251,0.45)] ring-2 ring-[#3CD4FB]/45'
-                    : 'border-slate-200/90'
-                  }`}
-                style={{
-                  height: isMobile ? '240px' : '308px',
-                  paddingTop: isMobile ? '94px' : '116px',
-                  paddingBottom: isMobile ? '12px' : '22px',
-                  paddingLeft: isMobile ? '10px' : '18px',
-                  paddingRight: isMobile ? '10px' : '18px',
-                }}
-              >
-                <div className="flex flex-col justify-between h-full text-center">
-                  <div>
-                    <div className="inline-flex items-center justify-center px-2 sm:px-2.5 py-0.5 rounded-full bg-[#EEF4FF] text-[8px] sm:text-[9px] font-bold text-[#0039A2] tracking-wider uppercase mb-1 sm:mb-2 whitespace-nowrap max-w-full truncate">
-                      {prod.specPill}
-                    </div>
-                    <h3 className="font-extrabold text-[13px] sm:text-base lg:text-lg text-[#041238] tracking-tight leading-tight">
-                      {prod.name}
-                    </h3>
-                    <div className="mt-1 sm:mt-1.5">
-                      <p className="text-[10px] sm:text-[11px] text-slate-500 leading-[1.3] sm:leading-snug line-clamp-2 overflow-hidden font-medium">
-                        {prod.desc}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="pt-1.5 sm:pt-2 space-y-1 sm:space-y-2">
-                    <Link
-                      href={`/order?productId=${encodeURIComponent(prod.orderProductId)}`}
-                      className="w-full py-1.5 sm:py-2 px-2.5 sm:px-3 rounded-full bg-[#011C6B] hover:bg-[#0058D4] text-white font-bold text-[11px] sm:text-xs transition-all shadow-sm flex items-center justify-center gap-1.5 whitespace-nowrap"
-                    >
-                      <span className="sm:hidden">Order Now</span>
-                      <span className="hidden sm:inline truncate">{prod.ctaText}</span>
-                      <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#3CD4FB] shrink-0" />
-                    </Link>
-
-                    <Link
-                      href={prod.categoryHref}
-                      className="block text-[10px] sm:text-[11px] font-semibold text-[#0058D4] hover:text-[#0039A2] underline underline-offset-2 transition whitespace-nowrap"
-                    >
-                      <span className="sm:hidden">Explore Details</span>
-                      <span className="hidden sm:inline">Explore Style Details</span>
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* ------------------------------------------------------------- */}
-        {/* 4 TRANSPARENT HD BOXES (On Pedestals -> Land on 4 Cards)      */}
-        {/* ------------------------------------------------------------- */}
-        <div className="absolute inset-0 z-30 pointer-events-none">
-          {boxes.map((box, idx) => (
-            <div
-              key={box.id}
-              ref={(el) => {
-                boxElsRef.current[idx] = el;
+          {boxes.map((prod, idx) => (
+            <LandedBoxCard
+              key={prod.id}
+              product={prod}
+              isHovered={hoveredCardIdx === idx}
+              isMobile={isMobile}
+              setCardRef={(el) => {
+                cardElsRef.current[idx] = el;
               }}
-              className="absolute left-1/2 top-1/2 w-[230px] h-[230px] -ml-[115px] -mt-[115px] will-change-transform pointer-events-none select-none"
-            >
-              {/* Soft contact shadow directly underneath box */}
-              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 w-[68%] h-4 rounded-full bg-[#00051E]/65 blur-[7px]" />
-              {/* Subtle cyan-blue rim lighting vignette matching navy studio */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={box.img}
-                alt={box.name}
-                loading="eager"
-                draggable={false}
-                className="relative z-10 w-full h-full object-contain filter drop-shadow-[0_14px_20px_rgba(0,6,34,0.68)]"
-              />
-            </div>
+              onMouseEnter={() => {
+                setHoveredCardIdx(idx);
+                hoveredCardIdxRef.current = idx;
+              }}
+              onMouseLeave={() => {
+                setHoveredCardIdx(null);
+                hoveredCardIdxRef.current = null;
+              }}
+            />
           ))}
         </div>
 
-        {/* ------------------------------------------------------------- */}
-        {/* LANDED BOTTOM ACTION ("Compare all box styles" pill)          */}
-        {/* ------------------------------------------------------------- */}
+        {/* 4 LUXURY 3D BOXES (On Display Platform -> Glide onto 4 Cards) */}
+        <div className="absolute inset-0 z-30 pointer-events-none">
+          {boxes.map((box, idx) => (
+            <ProductItem
+              key={box.id}
+              box={box}
+              index={idx}
+              setBoxRef={(el) => {
+                boxElsRef.current[idx] = el;
+              }}
+            />
+          ))}
+        </div>
+
+        {/* LANDED BOTTOM ACTION ("Compare all box styles" pill) */}
         <div
           ref={compareCtaRef}
           className="hidden sm:flex justify-center pb-5 z-30 opacity-0 pointer-events-none will-change-transform"
@@ -864,12 +618,10 @@ export default function Hero() {
           </button>
         </div>
 
-        {/* ------------------------------------------------------------- */}
-        {/* SCROLL-TO-EXPLORE PILL CENTERED NEAR BOTTOM                   */}
-        {/* ------------------------------------------------------------- */}
+        {/* SCROLL-TO-EXPLORE PILL CENTERED NEAR BOTTOM */}
         <div
           ref={scrollHintRef}
-          className="absolute bottom-16 sm:bottom-5 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex justify-center"
+          className="absolute bottom-16 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex justify-center"
         >
           <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#DCEBFF] tracking-[0.12em] uppercase font-mono bg-[#031438]/90 px-4 py-1.5 rounded-full border border-[#3CD4FB]/35 backdrop-blur-md shadow-[0_6px_20px_rgba(0,10,40,0.6)] whitespace-nowrap">
             <span>SCROLL TO EXPLORE BOX CARDS</span>

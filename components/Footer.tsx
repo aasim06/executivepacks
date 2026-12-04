@@ -17,14 +17,9 @@ export default function Footer() {
           
           {/* Brand Info & 42 Years Heritage */}
           <div className="lg:col-span-2">
-            <Link href="/" className="inline-flex items-center mb-3 hover:opacity-95 transition" title="Go to Home">
+            <Link href="/" className="inline-flex items-center mb-5 hover:opacity-95 transition" title="Go to Home">
               <BrandLogo variant="dark" size="lg" badgeText="Est. 1984" showTaglineLines />
             </Link>
-
-            {/* Official Slogan */}
-            <p className="text-xs font-mono font-bold tracking-wider text-[#3CD4FB] uppercase mb-3">
-              &ldquo;From Impact to Intact&rdquo;
-            </p>
 
             <p className="text-sm text-slate-300/85 max-w-sm leading-relaxed mb-5">
               Founded in 1984 under R.A Publishers, continuing over 42 years of packaging engineering excellence as Executive Packs. Specializing in high-performance food-grade fast food ranges, custom corrugated mailers, and industrial packaging across Pakistan.

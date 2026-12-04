@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import BrandLogo from '@/components/BrandLogo';
 import {
   ChevronDown,
@@ -277,6 +277,8 @@ const PACKAGING_MATERIALS_ITEMS = [
 
 export default function Navbar() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isHome = pathname === '/';
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<'packaging' | 'style' | 'printing' | 'materials' | null>(null);
   const [mobileExpandedSection, setMobileExpandedSection] = useState<'packaging' | 'style' | 'printing' | 'materials' | null>(null);
@@ -348,12 +350,12 @@ export default function Navbar() {
       </div>
 
       {/* Main Sleek Navigation Header */}
-      <header className="sticky top-0 z-50 bg-[#F8FAFF]/95 backdrop-blur-xl border-b border-slate-200/90 shadow-xs transition-all">
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_4px_24px_rgba(1,16,58,0.06)] transition-all">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 relative">
 
           {/* Logo */}
           <Link href="/" className="hover:opacity-95 transition shrink-0" title="Executive Packs Home">
-            <BrandLogo variant="light" size="md" badgeText="B2B" />
+            <BrandLogo variant="light" size="md" badgeText="B2B" showTaglineLines />
           </Link>
 
           {/* Desktop Navigation Links with Working URLs */}
@@ -362,9 +364,19 @@ export default function Navbar() {
             {/* HOME */}
             <Link
               href="/"
-              className="px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-[#0058D4] hover:bg-[#EEF4FF] transition whitespace-nowrap uppercase tracking-wider"
+              className={`relative px-2.5 xl:px-3 py-1.5 rounded-lg transition whitespace-nowrap uppercase tracking-wider ${
+                isHome
+                  ? 'text-[#0039A2]'
+                  : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
+              }`}
             >
-              Home
+              <span>Home</span>
+              {isHome && (
+                <span
+                  aria-hidden="true"
+                  className="absolute left-2.5 right-2.5 -bottom-[11px] h-[2.5px] rounded-full bg-gradient-to-r from-[#0058D4] to-[#3CD4FB]"
+                />
+              )}
             </Link>
 
             {/* 1. CUSTOM PACKAGING (Mega Menu) */}

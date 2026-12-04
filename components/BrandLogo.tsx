@@ -73,16 +73,16 @@ export default function BrandLogo({
         </div>
 
         {showTaglineLines && (
-          <div className="flex items-center gap-1.5 mt-1">
-            <span className={`h-[1.5px] w-4 rounded-full ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
+          <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
+            <span className={`h-[1.5px] w-2.5 sm:w-3.5 rounded-full shrink-0 ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
             <span
-              className={`text-[9px] font-mono font-bold tracking-[0.22em] uppercase ${
+              className={`text-[8px] sm:text-[9px] font-mono font-bold tracking-[0.12em] uppercase whitespace-nowrap ${
                 isDark ? 'text-[#7DD3FC]' : 'text-[#0284C7]'
               }`}
             >
-              P A C K S
+              From Impact to Intact
             </span>
-            <span className={`h-[1.5px] w-4 rounded-full ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
+            <span className={`h-[1.5px] w-2.5 sm:w-3.5 rounded-full shrink-0 ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
           </div>
         )}
       </div>

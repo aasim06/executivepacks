@@ -43,9 +43,9 @@ const PLACEMENT_LABELS: Record<ShowcaseCardPlacement, string> = {
 
 const QUICK_SAMPLE_IMAGES = [
   { label: 'Hero Gable PNG', url: '/images/unboxing/box-gable.png' },
-  { label: 'Hero Rigid PNG', url: '/images/unboxing/box-rigid.png' },
+  { label: 'Hero Rigid PNG', url: '/images/unboxing/box-rigid-teal.png' },
   { label: 'Hero Hex PNG', url: '/images/unboxing/box-hexagonal.png' },
-  { label: 'Hero Sweet Gift PNG', url: '/images/unboxing/box-sleeve.png?v=2' },
+  { label: 'Hero Sweet Box PNG', url: '/images/unboxing/box-sweet.png' },
   { label: 'Bakery Window', url: '/products/ep/bakery-1.jpg' },
   { label: 'Luxury Rigid', url: '/products/ep/rigid-1.jpg' },
   { label: 'Carry Bag', url: '/products/ep/carry-bag-3.jpg' },

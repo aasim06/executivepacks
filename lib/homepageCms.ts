@@ -59,11 +59,11 @@ export const DEFAULT_HERO_CARDS: HeroCardOverride[] = [
   },
   {
     id: 'rigid-box',
-    name: 'Rigid Cube Box',
-    desc: 'Heavy 1200 GSM greyboard cube with metallic gold foil finishing.',
+    name: 'Rigid Box',
+    desc: 'Heavy 1200 GSM greyboard rigid box with metallic gold foil finishing.',
     specPill: '1200 GSM • Gold Foil',
     ctaText: 'Order Rigid Boxes',
-    img: '/images/unboxing/box-rigid.png',
+    img: '/images/unboxing/box-rigid-teal.png',
     orderProductId: 'rigid-magnetic-flip-box',
     categoryHref: '/rigid-boxes',
   },
@@ -79,11 +79,11 @@ export const DEFAULT_HERO_CARDS: HeroCardOverride[] = [
   },
   {
     id: 'sleeve-box',
-    name: 'Sweet Gift Box',
+    name: 'Sweet Box',
     desc: 'Luxury rigid sweet & mithai gift box with satin bow and divided tray.',
     specPill: 'Divided Tray • Gold Foil',
     ctaText: 'Order Sweet Boxes',
-    img: '/images/unboxing/box-sleeve.png?v=2',
+    img: '/images/unboxing/box-sweet.png',
     orderProductId: 'rigid-two-piece-box',
     categoryHref: '/gift-boxes',
   },
@@ -120,17 +120,61 @@ export function getCachedSiteCms(): SiteCmsData {
 }
 
 export function normalizeSiteCms(raw?: Partial<SiteCmsData> | null): SiteCmsData {
+  const legacyRigidImgs = new Set([
+    '/images/unboxing/box-rigid.png',
+    '/images/unboxing/box-rigid-cube.png',
+  ]);
+  const legacySleeveImgs = new Set([
+    '/images/unboxing/box-sleeve.png',
+    '/images/unboxing/box-sleeve.png?v=2',
+    '/images/unboxing/box-drawer-handle.png',
+  ]);
+  const legacySleeveNames = new Set(['Sleeve Drawer Box', 'Sweet Gift Box']);
+
   const heroCards = DEFAULT_HERO_CARDS.map((def) => {
     const ov = raw?.heroCards?.find((h) => h.id === def.id);
     if (!ov) return def;
-    if (
-      def.id === 'sleeve-box' &&
-      ov.name === 'Sleeve Drawer Box' &&
-      ov.desc === 'Slide-to-reveal drawer box with ribbon pull & fitted inner tray.' &&
-      ov.img === '/images/unboxing/box-sleeve.png'
-    ) {
-      return def;
+
+    if (def.id === 'rigid-box') {
+      const isLegacyImg = !ov.img?.trim() || legacyRigidImgs.has(ov.img.trim());
+      const nextName =
+        !ov.name?.trim() || ov.name === 'Rigid Cube Box' ? def.name : ov.name;
+      const nextDesc =
+        !ov.desc?.trim() ||
+        ov.desc === 'Heavy 1200 GSM greyboard cube with metallic gold foil finishing.'
+          ? def.desc
+          : ov.desc;
+      return {
+        ...def,
+        ...ov,
+        name: nextName,
+        desc: nextDesc,
+        img: isLegacyImg ? def.img : ov.img,
+        specPill: ov.specPill && ov.specPill.trim() ? ov.specPill : def.specPill,
+        ctaText: ov.ctaText && ov.ctaText.trim() ? ov.ctaText : def.ctaText,
+      };
     }
+
+    if (def.id === 'sleeve-box') {
+      const isLegacyImg = !ov.img?.trim() || legacySleeveImgs.has(ov.img.trim());
+      const isLegacyText = !ov.name?.trim() || legacySleeveNames.has(ov.name.trim());
+      if (isLegacyText) {
+        return {
+          ...def,
+          img: isLegacyImg ? def.img : ov.img,
+        };
+      }
+      return {
+        ...def,
+        ...ov,
+        img: isLegacyImg ? def.img : ov.img,
+        name: ov.name.trim(),
+        desc: ov.desc && ov.desc.trim() ? ov.desc : def.desc,
+        specPill: ov.specPill && ov.specPill.trim() ? ov.specPill : def.specPill,
+        ctaText: ov.ctaText && ov.ctaText.trim() ? ov.ctaText : def.ctaText,
+      };
+    }
+
     return {
       ...def,
       ...ov,
