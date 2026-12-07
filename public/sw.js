@@ -90,7 +90,9 @@ function isBypassedRequest(url, request) {
     p.startsWith('/admin') ||
     p.includes('webpack-hmr') ||
     p.includes('hot-update') ||
-    p === '/sw.js'
+    p === '/sw.js' ||
+    p === '/sitemap.xml' ||
+    p === '/robots.txt'
   ) {
     return true;
   }

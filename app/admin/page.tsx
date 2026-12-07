@@ -52,12 +52,14 @@ import {
   DollarSign,
   Upload,
   Ruler,
-  ImagePlus
+  ImagePlus,
+  LogOut
 } from 'lucide-react';
 import BaileysTerminal from '@/components/BaileysTerminal';
 import BrandLogo from '@/components/BrandLogo';
 import DielineStudio from '@/components/DielineStudio';
 import AdminSiteCmsPanel from '@/components/AdminSiteCmsPanel';
+import AdminLoginScreen from '@/components/AdminLoginScreen';
 import { uploadAdminMediaFile } from '@/lib/homepageCms';
 import { B2BOrder, CustomerInquiry, PlatformConfig, AIAgentConfig } from '@/types/admin';
 import { 
@@ -71,6 +73,75 @@ import {
 import { PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
 
 export default function AdminDashboardPage() {
+  const [authStatus, setAuthStatus] = useState<'checking' | 'unauthenticated' | 'authenticated'>('checking');
+  const [adminUsername, setAdminUsername] = useState('admin');
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin-auth', { cache: 'no-store' })
+      .then((res) => res.json())
+      .then((json) => {
+        if (!active) return;
+        if (json?.authenticated) {
+          setAdminUsername(String(json.username || 'admin'));
+          setAuthStatus('authenticated');
+        } else {
+          setAuthStatus('unauthenticated');
+        }
+      })
+      .catch(() => {
+        if (active) setAuthStatus('unauthenticated');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin-auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'logout' }),
+      });
+    } catch {
+      // ignore network error and clear local gate
+    }
+    setAuthStatus('unauthenticated');
+  };
+
+  if (authStatus === 'checking') {
+    return (
+      <div className="min-h-screen bg-[#010D2B] text-white flex flex-col items-center justify-center gap-3 p-4">
+        <div className="w-8 h-8 rounded-full border-2 border-[#3CD4FB] border-t-transparent animate-spin" />
+        <p className="text-xs font-mono uppercase tracking-widest text-[#7DD3FC]">
+          Verifying Admin Session...
+        </p>
+      </div>
+    );
+  }
+
+  if (authStatus !== 'authenticated') {
+    return (
+      <AdminLoginScreen
+        onSuccess={(user) => {
+          setAdminUsername(user);
+          setAuthStatus('authenticated');
+        }}
+      />
+    );
+  }
+
+  return <AdminDashboardWorkspace adminUsername={adminUsername} onLogout={handleLogout} />;
+}
+
+function AdminDashboardWorkspace({
+  adminUsername,
+  onLogout,
+}: {
+  adminUsername: string;
+  onLogout: () => void;
+}) {
   // Navigation & View States
   const [activeTab, setActiveTab] = useState<'overview' | 'orders' | 'pipeline' | 'products' | 'dielines' | 'site-cms' | 'ai-agent' | 'inquiries' | 'baileys' | 'settings'>('overview');
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -592,14 +663,22 @@ export default function AdminDashboardPage() {
           </div>
 
           <div className="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div className="w-8 h-8 rounded-lg bg-[#011C6B] flex items-center justify-center font-bold text-xs text-white shadow-xs">
-              MA
+            <div className="w-8 h-8 rounded-lg bg-[#011C6B] flex items-center justify-center font-bold text-xs text-white shadow-xs uppercase">
+              {adminUsername.slice(0, 2) || 'AD'}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-slate-900 truncate">Malik Asif</p>
-              <p className="text-[10px] text-slate-500 truncate">Plant Director • Ops Lead</p>
+              <p className="text-xs font-bold text-slate-900 truncate">{adminUsername}</p>
+              <p className="text-[10px] text-slate-500 truncate">Authenticated Admin</p>
             </div>
-            <span className="w-2 h-2 rounded-full bg-emerald-500" title="Shift Active"></span>
+            <button
+              type="button"
+              onClick={onLogout}
+              title="Sign Out"
+              aria-label="Sign Out"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </aside>
@@ -628,6 +707,17 @@ export default function AdminDashboardPage() {
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             
 
+
+            {/* Quick Sign Out */}
+            <button
+              type="button"
+              onClick={onLogout}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 hover:border-rose-200 text-xs font-semibold transition shadow-xs whitespace-nowrap cursor-pointer"
+              title="Sign out of Admin Panel"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </button>
 
             {/* Notification Bell */}
             <div className="relative">

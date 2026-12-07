@@ -6,6 +6,8 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
 import { INDUSTRY_STYLE_ITEMS, toPackagingProduct } from '@/data/industryCatalog';
+import JsonLd from '@/components/JsonLd';
+import { SITE_URL, buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/seo';
 import { ArrowLeft, ArrowRight, Check, Clock, MessageCircle, Ruler, ShieldCheck } from 'lucide-react';
 
 function findPackagingProductById(rawId: string): PackagingProduct | null {
@@ -34,18 +36,23 @@ export async function generateMetadata({
   const headersList = headers();
   const host = headersList.get('x-forwarded-host') || headersList.get('host');
   const proto = headersList.get('x-forwarded-proto') || 'https';
-  const metadataBase = host ? new URL(`${proto}://${host}`) : undefined;
+  const metadataBase = host ? new URL(`${proto}://${host}`) : new URL(SITE_URL);
 
   const title = `${product.name} | Executive Packs`;
   const description = `${product.categoryLabel} • Standard Size: ${product.dimensions.standard} • MOQ: ${product.moq} pcs • Direct Factory WhatsApp Order`;
+  const canonicalPath = `/box/${product.id}`;
 
   return {
     metadataBase,
     title,
     description,
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title,
       description,
+      url: canonicalPath,
       type: 'website',
       images: [
         {
@@ -77,6 +84,14 @@ export default function BoxPreviewPage({ params }: { params: { id: string } }) {
 
   return (
     <main className="min-h-screen bg-[#F5F8FF] text-[#071330]">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: product.categoryLabel, path: `/${product.category}` },
+          { name: product.name, path: `/box/${product.id}` },
+        ])}
+      />
+      <JsonLd data={buildProductJsonLd(product, `/box/${product.id}`)} />
       <Navbar />
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">

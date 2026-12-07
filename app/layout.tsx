@@ -6,6 +6,8 @@ import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import PWAProvider from "@/components/PWAProvider";
+import JsonLd from "@/components/JsonLd";
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL, buildOrganizationJsonLd } from "@/lib/seo";
 
 // Code-split heavy Voice & Chat AI packaging consultant for instant initial page render
 const AIAgentConsultant = dynamic(() => import("@/components/AIAgentConsultant"), {
@@ -39,11 +41,63 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  applicationName: "Executive Packs",
-  title: "Executive Packs | Custom Packaging Manufacturer",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: "Executive Packs | Custom Packaging Manufacturer in Pakistan",
+    template: "%s",
+  },
   description:
-    "Factory-direct custom packaging: Bakery boxes, rigid luxury boxes, carry bags, e-commerce mailers, and custom cartons with direct WhatsApp ordering.",
+    "From Impact to Intact — Factory-direct custom rigid, gable, bakery, carry bag, and retail packaging boxes in Lahore, Pakistan with direct WhatsApp ordering.",
+  keywords: [
+    "custom packaging boxes Pakistan",
+    "custom printed boxes Lahore",
+    "rigid setup boxes Pakistan",
+    "bakery gable boxes",
+    "corrugated mailer boxes",
+    "Executive Packs",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "Packaging Manufacturing",
   manifest: "/manifest.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: SITE_NAME,
+    title: "Executive Packs | Custom Printed Packaging Boxes",
+    description:
+      "From Impact to Intact — Factory-direct custom rigid, gable, bakery & retail packaging. Order from 25 boxes directly on WhatsApp.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Executive Packs — Custom Printed Packaging Boxes Showcase",
+        type: "image/jpeg",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Executive Packs | Custom Printed Packaging Boxes",
+    description:
+      "From Impact to Intact — Factory-direct custom rigid, gable, bakery & retail packaging boxes.",
+    images: [DEFAULT_OG_IMAGE],
+  },
   appleWebApp: {
     capable: true,
     title: "Executive Packs",
@@ -69,6 +123,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakarta.variable} ${spaceGrotesk.variable}`} suppressHydrationWarning>
       <body className="antialiased selection:bg-sky-200 selection:text-[#00184F]" suppressHydrationWarning>
+        <JsonLd data={buildOrganizationJsonLd()} />
         {children}
         <div className="print:hidden">
           <Suspense fallback={null}>

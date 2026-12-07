@@ -1,4 +1,5 @@
 import React, { Suspense } from 'react';
+import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
@@ -7,6 +8,8 @@ import CustomFeaturedShowcase from '@/components/CustomFeaturedShowcase';
 import CategoryShowcase from '@/components/CategoryShowcase';
 import IndustryStylesShowcase from '@/components/IndustryStylesShowcase';
 import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
+import { buildHomepageFaqJsonLd, buildPageMetadata } from '@/lib/seo';
 
 // Code-split below-the-fold interactive modules
 /*
@@ -53,14 +56,26 @@ const TestimonialsSection = dynamic(() => import('@/components/TestimonialsSecti
   ),
 });
 
-export const metadata = {
-  title: 'Executive Packs | Custom Packaging Manufacturer',
-  description: 'Factory-direct custom packaging: Home & Kitchen boxes, E-commerce mailers, Heavy-duty cartons, Jars & Bottles, Wooden baskets, and ThermoCool insulation.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Executive Packs | Custom Printed Packaging Boxes Manufacturer (Est. 1984)',
+  description:
+    'From Impact to Intact — Factory-direct custom rigid boxes, gable boxes, bakery boxes, carry bags, and retail cartons across Pakistan. Order from 25 boxes directly on WhatsApp.',
+  path: '/',
+  keywords: [
+    'custom printed boxes Pakistan',
+    'custom packaging manufacturer Lahore',
+    'rigid boxes wholesale Pakistan',
+    'bakery gable boxes',
+    'sweet gift boxes',
+    'custom corrugated mailers',
+    'Executive Packs',
+  ],
+});
 
 export default function Home() {
   return (
     <main className="min-h-screen bg-[#F5F8FF] text-[#071330] selection:bg-sky-200 selection:text-[#00184F]">
+      <JsonLd data={buildHomepageFaqJsonLd()} />
       {/* 1. Header Navigation */}
       <Navbar />
 

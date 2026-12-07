@@ -1,6 +1,8 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { buildPageMetadata } from '@/lib/seo';
 import { 
   ShieldCheck, 
   Lock, 
@@ -21,10 +23,12 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
-export const metadata = {
-  title: 'Privacy Policy | Executive Packs & packit-pk.myshopify.com',
-  description: 'Learn how personal and order information is collected, used, and protected at Executive Packs and packit-pk.myshopify.com.',
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Privacy Policy | Executive Packs',
+  description:
+    'Learn how personal and custom packaging order information is collected, used, and protected at Executive Packs.',
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (

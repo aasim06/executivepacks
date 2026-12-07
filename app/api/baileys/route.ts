@@ -1,17 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { 
+import {
   getBaileysState, 
   startBaileysSocket, 
   sendBaileysMessage, 
   disconnectBaileysSocket,
   toggleAutoReply 
 } from '@/lib/baileysManager';
+import { verifyAdminRequest } from '@/lib/adminAuth';
 
 // Mark route as dynamic Node.js runtime
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 export async function GET(request: NextRequest) {
+  const auth = verifyAdminRequest(request);
+  if (!auth.ok) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const { searchParams } = new URL(request.url);
     const autoStart = searchParams.get('autoStart');
@@ -33,6 +39,11 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = verifyAdminRequest(request);
+  if (!auth.ok) {
+    return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+  }
+
   try {
     const body = await request.json().catch(() => ({}));
     const { action, to, message } = body;

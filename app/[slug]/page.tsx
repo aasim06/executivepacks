@@ -23,6 +23,14 @@ import {
   Sliders
 } from 'lucide-react';
 import CategoryDetailClient from './CategoryDetailClient';
+import JsonLd from '@/components/JsonLd';
+import {
+  DEFAULT_OG_IMAGE,
+  buildBreadcrumbJsonLd,
+  buildCollectionJsonLd,
+  buildPageMetadata,
+  buildProductJsonLd,
+} from '@/lib/seo';
 
 interface PageProps {
   params: Promise<{
@@ -48,20 +56,26 @@ export async function generateMetadata({ params }: PageProps) {
     // Check if it's a single product (EP Original or Industry Style)
     const prod = getAllOrderableProducts().find(p => p.id === slug);
     if (prod) {
-      return {
+      return buildPageMetadata({
         title: `${prod.name} Wholesale | Executive Packs`,
         description: prod.tagline || prod.description,
-      };
+        path: `/box/${prod.id}`,
+        image: prod.image || DEFAULT_OG_IMAGE,
+        keywords: [prod.name, prod.categoryLabel, 'custom packaging Pakistan'],
+      });
     }
     return {
       title: 'Packaging Category | Executive Packs',
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: meta.metaTitle,
     description: meta.metaDescription,
-  };
+    path: `/${meta.slug}`,
+    image: meta.heroImage || DEFAULT_OG_IMAGE,
+    keywords: [meta.name, meta.h1, ...meta.keywords, 'Executive Packs Pakistan'],
+  });
 }
 
 export default async function DynamicCategoryPage({ params }: PageProps) {
@@ -76,11 +90,21 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
       // Find related products from the same collection
       const related = allProds.filter(p => p.category === matchedProduct.category && p.id !== matchedProduct.id).slice(0, 8);
       return (
-        <CategoryDetailClient 
-          isSingleProduct={true}
-          product={matchedProduct}
-          relatedProducts={related}
-        />
+        <>
+          <JsonLd
+            data={buildBreadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: matchedProduct.categoryLabel, path: `/${matchedProduct.category}` },
+              { name: matchedProduct.name, path: `/box/${matchedProduct.id}` },
+            ])}
+          />
+          <JsonLd data={buildProductJsonLd(matchedProduct, `/box/${matchedProduct.id}`)} />
+          <CategoryDetailClient 
+            isSingleProduct={true}
+            product={matchedProduct}
+            relatedProducts={related}
+          />
+        </>
       );
     }
     notFound();
@@ -118,10 +142,19 @@ export default async function DynamicCategoryPage({ params }: PageProps) {
   }
 
   return (
-    <CategoryDetailClient 
-      isSingleProduct={false}
-      categoryMeta={meta}
-      products={matchedProducts}
-    />
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: meta.name, path: `/${meta.slug}` },
+        ])}
+      />
+      <JsonLd data={buildCollectionJsonLd(meta, matchedProducts)} />
+      <CategoryDetailClient 
+        isSingleProduct={false}
+        categoryMeta={meta}
+        products={matchedProducts}
+      />
+    </>
   );
 }

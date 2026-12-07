@@ -1,7 +1,9 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
+import { buildPageMetadata } from '@/lib/seo';
 import { 
   UtensilsCrossed, 
   Sparkles, 
@@ -12,10 +14,18 @@ import {
   Check
 } from 'lucide-react';
 
-export const metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'About Us | Executive Packs - 42 Years of Packaging Engineering (Est. 1984)',
-  description: 'Executive Packs (Est. 1984 as R.A Publishers) - 42 years of packaging manufacturing excellence. Slogan: From Impact to Intact. Fast food range boxes, custom mailers, and nationwide Pakistan delivery with No MOQ limits.',
-};
+  description:
+    'Executive Packs (Est. 1984 as R.A Publishers) — 42 years of packaging manufacturing excellence in Lahore. Slogan: From Impact to Intact. Custom food boxes, rigid boxes, mailers & nationwide Pakistan delivery.',
+  path: '/about',
+  keywords: [
+    'Executive Packs history',
+    'R.A Publishers Lahore',
+    'packaging factory Pakistan',
+    'From Impact to Intact',
+  ],
+});
 
 export default function AboutPage() {
   return (

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CustomQuoteStudio from '@/components/CustomQuoteStudio';
+import { buildPageMetadata } from '@/lib/seo';
 import { 
   ChevronRight, 
   ShieldCheck, 
@@ -13,17 +14,19 @@ import {
   Truck
 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Custom Packaging Quote & Direct WhatsApp Order | Executive Packs',
-  description: 'Configure and submit your custom packaging specifications directly on WhatsApp. Choose custom dieline dimensions, FSC board grades, luxury embellishments, and quantity with free CAD proofing.',
+  description:
+    'Configure and submit your custom packaging specifications directly on WhatsApp. Choose custom dieline dimensions, FSC board grades, luxury embellishments, and quantity with free CAD proofing.',
+  path: '/get-a-quote',
   keywords: [
     'custom packaging order',
     'custom boxes configurator',
     'dieline CAD proof',
     'rigid luxury packaging order',
-    'corrugated mailer custom boxes'
+    'corrugated mailer custom boxes',
   ],
-};
+});
 
 export default function GetAQuotePage() {
   return (
