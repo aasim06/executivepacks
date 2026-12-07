@@ -329,9 +329,9 @@ export default function Navbar() {
   return (
     <>
       {/* Top Announcement Bar */}
-      <div className="bg-[#000A45] text-slate-200 text-[10px] sm:text-[11px] py-1.5 px-3 text-center font-semibold border-b border-[#011C6B] tracking-wide overflow-hidden">
-        <div className="max-w-[1440px] mx-auto sm:px-5 lg:px-11 xl:px-16 flex items-center justify-between">
-          <div className="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0 truncate">
+      <div className="w-full bg-[#000A45] text-slate-200 text-[10px] sm:text-[11px] py-1.5 px-3 text-center font-semibold border-b border-[#011C6B] tracking-wide overflow-hidden">
+        <div className="max-w-[1440px] mx-auto sm:px-5 lg:px-11 xl:px-16 flex items-center justify-between min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 mx-auto sm:mx-0 min-w-0 max-w-full truncate">
             <span className="inline-block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#3CD4FB] animate-pulse shrink-0"></span>
             <span className="truncate">
               From Impact to Intact • 42 Yrs Excellence • No MOQ Limit • Pakistan Nationwide Delivery
@@ -350,12 +350,12 @@ export default function Navbar() {
       </div>
 
       {/* Main Sleek Navigation Header */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_4px_24px_rgba(1,16,58,0.06)] transition-all">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 xl:px-20 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 relative">
+      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_4px_24px_rgba(1,16,58,0.06)] transition-all">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-8 lg:px-14 xl:px-20 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 relative min-w-0">
 
           {/* Logo */}
-          <Link href="/" className="hover:opacity-95 transition shrink-0" title="Executive Packs Home">
-            <BrandLogo variant="light" size="md" badgeText="B2B" showTaglineLines />
+          <Link href="/" className="hover:opacity-95 transition min-w-0 shrink" title="Executive Packs Home">
+            <BrandLogo variant="light" size="md" badgeText="B2B" showTaglineLines compactOnMobile />
           </Link>
 
           {/* Desktop Navigation Links with Working URLs */}
@@ -746,7 +746,7 @@ export default function Navbar() {
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
             <Link
               href="/get-a-quote"
               className="hidden md:inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#EEF4FF] hover:bg-[#DCEBFF] text-[#0039A2] border border-[#99D6FF] font-bold text-[11px] sm:text-xs transition whitespace-nowrap"
@@ -757,7 +757,7 @@ export default function Navbar() {
 
             <Link
               href="/order"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#011C6B] text-white font-bold text-[11px] sm:text-xs hover:bg-[#0058D4] transition shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#011C6B] text-white font-bold text-[10.5px] sm:text-xs hover:bg-[#0058D4] transition shadow-sm whitespace-nowrap"
             >
               <Package className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#3CD4FB] shrink-0" />
               <span>Place Order</span>

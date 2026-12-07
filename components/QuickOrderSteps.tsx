@@ -27,7 +27,7 @@ export default function QuickOrderSteps() {
   return (
     <section
       aria-label="How Ordering Works"
-      className="bg-[#EEF4FF] border-t border-b border-slate-200/80 py-6 sm:py-8"
+      className="w-full overflow-x-clip bg-[#EEF4FF] border-t border-b border-slate-200/80 py-6 sm:py-8"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-5">

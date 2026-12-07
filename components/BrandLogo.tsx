@@ -5,6 +5,7 @@ interface BrandLogoProps {
   size?: 'sm' | 'md' | 'lg';
   badgeText?: string;
   showTaglineLines?: boolean;
+  compactOnMobile?: boolean;
 }
 
 export default function BrandLogo({
@@ -12,23 +13,30 @@ export default function BrandLogo({
   size = 'md',
   badgeText,
   showTaglineLines = false,
+  compactOnMobile = false,
 }: BrandLogoProps) {
   const isDark = variant === 'dark';
 
   const iconSizes = {
     sm: 'w-8 h-8 rounded-lg',
-    md: 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl',
+    md: compactOnMobile
+      ? 'w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl'
+      : 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl',
     lg: 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl',
   }[size];
 
   const titleSizes = {
     sm: 'text-sm sm:text-base',
-    md: 'text-base sm:text-lg',
+    md: compactOnMobile ? 'text-[13px] sm:text-lg' : 'text-base sm:text-lg',
     lg: 'text-lg sm:text-xl',
   }[size];
 
   return (
-    <div className="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+    <div
+      className={`inline-flex items-center group ${
+        compactOnMobile ? 'gap-1.5 sm:gap-3 min-w-0' : 'gap-2.5 sm:gap-3 shrink-0'
+      }`}
+    >
       {/* Official Executive Packs Logo Emblem */}
       <div
         className={`relative ${iconSizes} overflow-hidden shrink-0 transition-transform duration-300 group-hover:scale-105 ${
@@ -46,8 +54,8 @@ export default function BrandLogo({
       </div>
 
       {/* Crisp Brand Wordmark Matching the Logo */}
-      <div className="flex flex-col leading-none">
-        <div className="flex items-center gap-1.5 sm:gap-2">
+      <div className="flex flex-col leading-none min-w-0">
+        <div className="flex items-center gap-1 sm:gap-2">
           <span
             className={`font-extrabold ${titleSizes} tracking-tight uppercase whitespace-nowrap ${
               isDark ? 'text-white' : 'text-[#041238]'
@@ -62,6 +70,8 @@ export default function BrandLogo({
           {badgeText && (
             <span
               className={`text-[8px] sm:text-[9px] font-mono font-bold px-1.5 py-0.5 rounded uppercase border ${
+                compactOnMobile ? 'hidden sm:inline-block' : ''
+              } ${
                 isDark
                   ? 'bg-[#3CD4FB]/15 text-[#3CD4FB] border-[#3CD4FB]/35'
                   : 'bg-[#E6F4FF] text-[#0039A2] border-[#99D6FF]'
@@ -73,16 +83,26 @@ export default function BrandLogo({
         </div>
 
         {showTaglineLines && (
-          <div className="flex items-center gap-1.5 mt-0.5 sm:mt-1">
-            <span className={`h-[1.5px] w-2.5 sm:w-3.5 rounded-full shrink-0 ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
+          <div className="flex items-center gap-1 sm:gap-1.5 mt-0.5 sm:mt-1">
             <span
-              className={`text-[8px] sm:text-[9px] font-mono font-bold tracking-[0.12em] uppercase whitespace-nowrap ${
-                isDark ? 'text-[#7DD3FC]' : 'text-[#0284C7]'
-              }`}
+              className={`h-[1.5px] rounded-full shrink-0 ${
+                compactOnMobile ? 'w-2 sm:w-3.5' : 'w-2.5 sm:w-3.5'
+              } ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`}
+            />
+            <span
+              className={`font-mono font-bold uppercase whitespace-nowrap ${
+                compactOnMobile
+                  ? 'text-[7px] sm:text-[9px] tracking-[0.06em] sm:tracking-[0.12em]'
+                  : 'text-[8px] sm:text-[9px] tracking-[0.12em]'
+              } ${isDark ? 'text-[#7DD3FC]' : 'text-[#0284C7]'}`}
             >
               From Impact to Intact
             </span>
-            <span className={`h-[1.5px] w-2.5 sm:w-3.5 rounded-full shrink-0 ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`} />
+            <span
+              className={`h-[1.5px] rounded-full shrink-0 ${
+                compactOnMobile ? 'w-2 sm:w-3.5' : 'w-2.5 sm:w-3.5'
+              } ${isDark ? 'bg-[#3CD4FB]' : 'bg-[#0EA5E9]'}`}
+            />
           </div>
         )}
       </div>

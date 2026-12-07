@@ -263,12 +263,12 @@ export default function CategoryShowcase() {
   };
 
   return (
-    <section id="categories-section" className="py-6 sm:py-16 bg-white border-t border-slate-200/80">
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="categories-section" className="w-full overflow-x-clip py-6 sm:py-16 bg-white border-t border-slate-200/80">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Toast Notification */}
         {toastMessage && (
-          <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#011C6B] text-white text-xs font-semibold shadow-2xl border border-[#3CD4FB]/40 animate-in fade-in">
+          <div className="fixed bottom-20 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-6 z-50 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#011C6B] text-white text-xs font-semibold shadow-2xl border border-[#3CD4FB]/40 animate-in fade-in">
             <Check className="w-3.5 h-3.5 text-[#3CD4FB]" />
             <span>{toastMessage}</span>
           </div>
@@ -290,10 +290,10 @@ export default function CategoryShowcase() {
           </div>
 
           {/* Horizontal Pill Tags Toolbar with Native Momentum Scroll */}
-          <div className="relative flex items-center gap-2">
+          <div className="relative flex items-center gap-2 min-w-0">
             <div 
               ref={tagsScrollRef}
-              className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none no-scrollbar flex-1 touch-pan-x"
+              className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto min-w-0 pb-2 scrollbar-none no-scrollbar flex-1 touch-pan-x"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
               {GALLERY_TAGS.map((tag) => {
@@ -414,7 +414,7 @@ function ProductCard({
       onClick={onSelect}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative rounded-2xl overflow-hidden bg-white border border-slate-200/90 hover:border-[#0058D4]/50 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-[#0039A2]/10 transition-all duration-200 flex flex-col justify-between active:scale-[0.98] will-change-transform content-visibility-auto"
+      className="group relative min-w-0 rounded-2xl overflow-hidden bg-white border border-slate-200/90 hover:border-[#0058D4]/50 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-[#0039A2]/10 transition-all duration-200 flex flex-col justify-between active:scale-[0.98] will-change-transform content-visibility-auto"
     >
       {/* Image Container with Smooth Dual-Angle Reveal */}
       <div className="relative w-full aspect-square overflow-hidden bg-slate-100">
@@ -475,8 +475,8 @@ function ProductCard({
       </div>
 
       {/* Card Info Body */}
-      <div className="p-2.5 sm:p-3.5 flex flex-col justify-between flex-1 bg-white">
-        <div>
+      <div className="p-2.5 sm:p-3.5 min-w-0 flex flex-col justify-between flex-1 bg-white">
+        <div className="min-w-0">
           <span className="text-[9px] sm:text-[10px] font-mono font-bold text-[#0039A2] bg-[#E8F5FF] px-1.5 py-0.5 rounded border border-[#BAE6FD] uppercase truncate max-w-full inline-block">
             {product.categoryLabel || 'Custom Box'}
           </span>
@@ -485,12 +485,12 @@ function ProductCard({
           </h3>
         </div>
 
-        <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1">
-          <div>
-            <span className="text-xs sm:text-sm font-extrabold text-[#041238] block leading-tight">
+        <div className="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1 min-w-0">
+          <div className="min-w-0">
+            <span className="text-[11px] sm:text-sm font-extrabold text-[#041238] block leading-tight">
               MOQ: {product.moq} pcs
             </span>
-            <span className="text-[9px] sm:text-[10px] text-emerald-700 font-semibold block">
+            <span className="text-[9px] sm:text-[10px] text-emerald-700 font-semibold block truncate">
               {product.leadTime || '5-7 Business Days'}
             </span>
           </div>

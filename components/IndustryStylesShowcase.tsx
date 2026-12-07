@@ -92,9 +92,9 @@ export default function IndustryStylesShowcase() {
   return (
     <section
       id="industries-showcase-section"
-      className="py-10 sm:py-16 bg-[#F5F8FF] border-t border-slate-200/90"
+      className="w-full overflow-x-clip py-10 sm:py-16 bg-[#F5F8FF] border-t border-slate-200/90"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8">
         {/* Distinct Section Header (Separate from EP Originals above) */}
         <div className="mb-6">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6F4FF] text-[#0039A2] border border-[#99D6FF] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-2.5">
@@ -114,10 +114,10 @@ export default function IndustryStylesShowcase() {
           </div>
 
           {/* 25-Industry Horizontal Filter Bar */}
-          <div className="relative flex items-center gap-2">
+          <div className="relative flex items-center gap-2 min-w-0">
             <div
               ref={tagsScrollRef}
-              className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-2 scrollbar-none no-scrollbar flex-1 touch-pan-x"
+              className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto min-w-0 pb-2 scrollbar-none no-scrollbar flex-1 touch-pan-x"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}
             >
               <button
@@ -181,7 +181,7 @@ export default function IndustryStylesShowcase() {
               type="button"
               onClick={handleLoadMore}
               disabled={isLoadingMore}
-              className="w-full py-3 sm:py-3.5 px-4 rounded-lg border border-slate-200 hover:border-[#0058D4] bg-white hover:bg-[#EEF4FF] text-slate-600 hover:text-[#0039A2] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+              className="w-full py-3 sm:py-3.5 px-4 rounded-lg border border-slate-200 hover:border-[#0058D4] bg-white hover:bg-[#EEF4FF] text-slate-600 hover:text-[#0039A2] text-xs sm:text-sm font-semibold transition-all duration-200 shadow-xs flex items-center justify-center gap-2 cursor-pointer text-center"
             >
               {isLoadingMore ? (
                 <>
@@ -225,7 +225,7 @@ function IndustryStyleCard({
   return (
     <div
       onClick={onSelect}
-      className="group relative rounded-2xl overflow-hidden bg-white border border-slate-200/90 hover:border-[#0058D4]/50 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-[#0039A2]/10 transition-all duration-200 flex flex-col justify-between active:scale-[0.98]"
+      className="group relative min-w-0 rounded-2xl overflow-hidden bg-white border border-slate-200/90 hover:border-[#0058D4]/50 cursor-pointer shadow-xs hover:shadow-xl hover:shadow-[#0039A2]/10 transition-all duration-200 flex flex-col justify-between active:scale-[0.98]"
     >
       <div className="relative w-full aspect-square overflow-hidden bg-[#F2F3F5]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -256,8 +256,8 @@ function IndustryStyleCard({
         </div>
       </div>
 
-      <div className="p-2.5 sm:p-3.5 flex flex-col justify-between flex-1 bg-white">
-        <div>
+      <div className="p-2.5 sm:p-3.5 min-w-0 flex flex-col justify-between flex-1 bg-white">
+        <div className="min-w-0">
           <span className="text-[9px] font-semibold uppercase tracking-wide text-slate-500 block">
             Custom Printed to Order
           </span>

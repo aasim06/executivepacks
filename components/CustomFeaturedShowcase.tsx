@@ -49,7 +49,7 @@ export default function CustomFeaturedShowcase() {
   return (
     <section
       id="featured-showcase-section"
-      className="py-10 sm:py-14 bg-[#F5F8FF] border-t border-slate-200/80"
+      className="w-full overflow-x-clip py-10 sm:py-14 bg-[#F5F8FF] border-t border-slate-200/80"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {hasBanner && (

@@ -74,7 +74,7 @@ export const metadata: Metadata = buildPageMetadata({
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#F5F8FF] text-[#071330] selection:bg-sky-200 selection:text-[#00184F]">
+    <main className="min-h-screen w-full overflow-x-clip bg-[#F5F8FF] text-[#071330] selection:bg-sky-200 selection:text-[#00184F]">
       <JsonLd data={buildHomepageFaqJsonLd()} />
       {/* 1. Header Navigation */}
       <Navbar />
