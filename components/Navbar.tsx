@@ -351,20 +351,20 @@ export default function Navbar() {
 
       {/* Main Sleek Navigation Header */}
       <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_4px_24px_rgba(1,16,58,0.06)] transition-all">
-        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-8 lg:px-14 xl:px-20 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4 relative min-w-0">
+        <div className="max-w-[1440px] mx-auto px-2.5 sm:px-6 xl:px-6 2xl:px-12 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 2xl:gap-4 relative min-w-0">
 
           {/* Logo */}
-          <Link href="/" className="hover:opacity-95 transition min-w-0 shrink" title="Executive Packs Home">
+          <Link href="/" className="hover:opacity-95 transition min-w-0 sm:shrink-0" title="Executive Packs Home">
             <BrandLogo variant="light" size="md" badgeText="B2B" showTaglineLines compactOnMobile />
           </Link>
 
           {/* Desktop Navigation Links with Working URLs */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-[12px] xl:text-[13px] font-bold text-slate-700">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5 text-[11px] 2xl:text-[12px] tracking-normal 2xl:tracking-wide font-bold text-slate-700">
 
             {/* HOME */}
             <Link
               href="/"
-              className={`relative px-2.5 xl:px-3 py-1.5 rounded-lg transition whitespace-nowrap uppercase tracking-wider ${
+              className={`relative px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition whitespace-nowrap uppercase ${
                 isHome
                   ? 'text-[#0039A2]'
                   : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
@@ -374,7 +374,7 @@ export default function Navbar() {
               {isHome && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-2.5 right-2.5 -bottom-[11px] h-[2.5px] rounded-full bg-gradient-to-r from-[#0058D4] to-[#3CD4FB]"
+                  className="absolute left-1.5 right-1.5 2xl:left-2.5 2xl:right-2.5 -bottom-[11px] h-[2.5px] rounded-full bg-gradient-to-r from-[#0058D4] to-[#3CD4FB]"
                 />
               )}
             </Link>
@@ -388,11 +388,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'packaging' ? null : 'packaging')}
-                className={`px-2.5 xl:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase tracking-wider ${activeDropdown === 'packaging' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
+                className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase ${activeDropdown === 'packaging' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
                   }`}
               >
                 <span>Custom Packaging</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'packaging' ? 'rotate-180 text-[#0058D4]' : ''
+                <ChevronDown className={`w-3 h-3 2xl:w-3.5 2xl:h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'packaging' ? 'rotate-180 text-[#0058D4]' : ''
                   }`} />
               </button>
 
@@ -521,11 +521,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'style' ? null : 'style')}
-                className={`px-2.5 xl:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase tracking-wider ${activeDropdown === 'style' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
+                className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase ${activeDropdown === 'style' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
                   }`}
               >
                 <span>Box By Style</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'style' ? 'rotate-180 text-[#0058D4]' : ''
+                <ChevronDown className={`w-3 h-3 2xl:w-3.5 2xl:h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'style' ? 'rotate-180 text-[#0058D4]' : ''
                   }`} />
               </button>
 
@@ -594,11 +594,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'materials' ? null : 'materials')}
-                className={`px-2.5 xl:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase tracking-wider ${activeDropdown === 'materials' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
+                className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase ${activeDropdown === 'materials' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
                   }`}
               >
                 <span>Packaging Materials</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'materials' ? 'rotate-180 text-[#0058D4]' : ''
+                <ChevronDown className={`w-3 h-3 2xl:w-3.5 2xl:h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'materials' ? 'rotate-180 text-[#0058D4]' : ''
                   }`} />
               </button>
 
@@ -666,11 +666,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setActiveDropdown(activeDropdown === 'printing' ? null : 'printing')}
-                className={`px-2.5 xl:px-3 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase tracking-wider ${activeDropdown === 'printing' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
+                className={`px-1.5 2xl:px-2.5 py-1.5 rounded-lg transition flex items-center gap-1 whitespace-nowrap uppercase ${activeDropdown === 'printing' ? 'text-[#0039A2] bg-[#E6F4FF]' : 'hover:text-[#0058D4] hover:bg-[#EEF4FF]'
                   }`}
               >
                 <span>Custom Printing</span>
-                <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'printing' ? 'rotate-180 text-[#0058D4]' : ''
+                <ChevronDown className={`w-3 h-3 2xl:w-3.5 2xl:h-3.5 text-slate-500 transition-transform duration-200 ${activeDropdown === 'printing' ? 'rotate-180 text-[#0058D4]' : ''
                   }`} />
               </button>
 
@@ -738,7 +738,7 @@ export default function Navbar() {
             {/* 5. BLOGS */}
             <Link
               href="/blogs"
-              className="px-2.5 xl:px-3 py-1.5 rounded-lg hover:text-[#0058D4] hover:bg-[#EEF4FF] transition whitespace-nowrap uppercase tracking-wider"
+              className="px-1.5 2xl:px-2.5 py-1.5 rounded-lg hover:text-[#0058D4] hover:bg-[#EEF4FF] transition whitespace-nowrap uppercase"
             >
               Blogs
             </Link>
@@ -746,10 +746,10 @@ export default function Navbar() {
           </nav>
 
           {/* Action CTAs */}
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 2xl:gap-2.5 shrink-0">
             <Link
               href="/get-a-quote"
-              className="hidden md:inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#EEF4FF] hover:bg-[#DCEBFF] text-[#0039A2] border border-[#99D6FF] font-bold text-[11px] sm:text-xs transition whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-1 sm:gap-1.5 px-3 2xl:px-4 py-1.5 sm:py-2 rounded-full bg-[#EEF4FF] hover:bg-[#DCEBFF] text-[#0039A2] border border-[#99D6FF] font-bold text-[11px] 2xl:text-xs transition whitespace-nowrap"
             >
               <FileText className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#0058D4] shrink-0" />
               <span>Free Quote</span>
@@ -757,7 +757,7 @@ export default function Navbar() {
 
             <Link
               href="/order"
-              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#011C6B] text-white font-bold text-[10.5px] sm:text-xs hover:bg-[#0058D4] transition shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 2xl:px-5 py-1.5 sm:py-2 rounded-full bg-[#011C6B] text-white font-bold text-[10.5px] sm:text-[11px] 2xl:text-xs hover:bg-[#0058D4] transition shadow-sm whitespace-nowrap"
             >
               <Package className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#3CD4FB] shrink-0" />
               <span>Place Order</span>
@@ -766,7 +766,7 @@ export default function Navbar() {
             {/* Mobile Menu Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-1.5 sm:p-2 rounded-lg text-slate-700 hover:bg-[#EEF4FF] transition"
+              className="xl:hidden p-1.5 sm:p-2 rounded-lg text-slate-700 hover:bg-[#EEF4FF] transition"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -777,7 +777,7 @@ export default function Navbar() {
 
         {/* Mobile Accordion Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#F5F8FF] border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 text-sm font-bold shadow-xl animate-fade-in max-h-[82vh] overflow-y-auto">
+          <div className="xl:hidden bg-[#F5F8FF] border-b border-slate-200 px-4 pt-3 pb-6 space-y-2 text-sm font-bold shadow-xl animate-fade-in max-h-[82vh] overflow-y-auto">
 
             {/* Home Link */}
             <Link

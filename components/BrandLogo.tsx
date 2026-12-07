@@ -20,21 +20,21 @@ export default function BrandLogo({
   const iconSizes = {
     sm: 'w-8 h-8 rounded-lg',
     md: compactOnMobile
-      ? 'w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl'
+      ? 'w-8 h-8 sm:w-9 sm:h-9 2xl:w-10 2xl:h-10 rounded-lg sm:rounded-xl'
       : 'w-9 h-9 sm:w-10 sm:h-10 rounded-xl',
     lg: 'w-12 h-12 sm:w-14 sm:h-14 rounded-2xl',
   }[size];
 
   const titleSizes = {
     sm: 'text-sm sm:text-base',
-    md: compactOnMobile ? 'text-[13px] sm:text-lg' : 'text-base sm:text-lg',
+    md: compactOnMobile ? 'text-[13px] sm:text-base 2xl:text-lg' : 'text-base sm:text-lg',
     lg: 'text-lg sm:text-xl',
   }[size];
 
   return (
     <div
       className={`inline-flex items-center group ${
-        compactOnMobile ? 'gap-1.5 sm:gap-3 min-w-0' : 'gap-2.5 sm:gap-3 shrink-0'
+        compactOnMobile ? 'gap-1.5 sm:gap-2 2xl:gap-3 min-w-0 sm:shrink-0' : 'gap-2.5 sm:gap-3 shrink-0'
       }`}
     >
       {/* Official Executive Packs Logo Emblem */}

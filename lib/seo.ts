@@ -6,7 +6,7 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : 'https://executivepacks.vercel.app');
+    : 'https://executivepack.net');
 
 export const SITE_NAME = 'Executive Packs';
 export const DEFAULT_OG_IMAGE = '/og-preview.jpg';

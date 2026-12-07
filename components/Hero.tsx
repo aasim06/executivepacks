@@ -621,7 +621,7 @@ export default function Hero() {
         {/* SCROLL-TO-EXPLORE PILL CENTERED NEAR BOTTOM */}
         <div
           ref={scrollHintRef}
-          className="absolute bottom-16 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex justify-center"
+          className="absolute bottom-16 sm:bottom-9 left-1/2 -translate-x-1/2 z-30 pointer-events-none flex justify-center"
         >
           <div className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#DCEBFF] tracking-[0.12em] uppercase font-mono bg-[#031438]/90 px-4 py-1.5 rounded-full border border-[#3CD4FB]/35 backdrop-blur-md shadow-[0_6px_20px_rgba(0,10,40,0.6)] whitespace-nowrap">
             <span>SCROLL TO EXPLORE BOX CARDS</span>

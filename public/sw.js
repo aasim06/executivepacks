@@ -1,5 +1,5 @@
-// Executive Packs Production Service Worker (v6)
-const CACHE_VERSION = 'v6';
+// Executive Packs Production Service Worker (v7)
+const CACHE_VERSION = 'v7';
 const CORE_CACHE = `ep-core-${CACHE_VERSION}`;
 const PAGES_CACHE = `ep-pages-${CACHE_VERSION}`;
 const STATIC_CACHE = `ep-static-${CACHE_VERSION}`;
