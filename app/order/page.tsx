@@ -6,6 +6,12 @@ import { PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
 import { INDUSTRY_STYLE_ITEMS, toPackagingProduct } from '@/data/industryCatalog';
 import { getStoredProducts } from '@/lib/adminStore';
 import {
+  SITE_CMS_EVENT,
+  fetchAndSyncSiteCms,
+  getCachedSiteCms,
+  resolveIndustryStyleItems,
+} from '@/lib/homepageCms';
+import {
   preloadImageAsPngBlob,
   copyImageBlobToClipboard,
   shareBoxPhotoWithText,
@@ -56,19 +62,34 @@ function OrderContent() {
     return combinedFallbackProducts.find(p => p.id === initialProductId) || PACKAGING_PRODUCTS[0];
   });
 
-  // Load latest stored products from Admin & combine with 25-industry reference styles
+  // Load latest stored products from Admin & combine with 25-industry reference styles (including CMS overrides)
   useEffect(() => {
-    const prods = getStoredProducts();
-    const baseProds = prods && prods.length > 0 ? prods : PACKAGING_PRODUCTS;
-    const merged = [...baseProds, ...industryProducts];
-    setAllProducts(merged);
-    const match = merged.find(p => p.id === initialProductId);
-    if (match) {
-      setSelectedProduct(match);
-      if (!(paramQty > 0)) setQuantity(match.moq || 250);
-      if (!paramDims) setDimensions(match.dimensions?.standard || 'Standard Box Size');
-    }
-  }, [initialProductId, industryProducts, paramQty, paramDims]);
+    const syncCatalog = (applyDefaults: boolean) => {
+      const prods = getStoredProducts();
+      const baseProds = prods && prods.length > 0 ? prods : PACKAGING_PRODUCTS;
+      const cmsIndustry = resolveIndustryStyleItems(getCachedSiteCms()).map(toPackagingProduct);
+      const merged = [...baseProds, ...cmsIndustry];
+      setAllProducts(merged);
+      const match = merged.find((p) => p.id === initialProductId);
+      if (match) {
+        setSelectedProduct(match);
+        if (applyDefaults) {
+          if (!(paramQty > 0)) setQuantity(match.moq || 250);
+          if (!paramDims) setDimensions(match.dimensions?.standard || 'Standard Box Size');
+        }
+      }
+    };
+
+    syncCatalog(true);
+    void fetchAndSyncSiteCms().then(() => syncCatalog(false));
+    const onCmsEvent = () => syncCatalog(false);
+    window.addEventListener(SITE_CMS_EVENT, onCmsEvent);
+    window.addEventListener('storage', onCmsEvent);
+    return () => {
+      window.removeEventListener(SITE_CMS_EVENT, onCmsEvent);
+      window.removeEventListener('storage', onCmsEvent);
+    };
+  }, [initialProductId, paramQty, paramDims]);
 
   // Step 1: Specs & Customization
   const [quantity, setQuantity] = useState<number>(

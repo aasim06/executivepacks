@@ -1,10 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { toPackagingProduct } from '@/data/industryCatalog';
+import {
+  SITE_CMS_EVENT,
+  fetchAndSyncSiteCms,
+  getCachedSiteCms,
+  resolveIndustryStyleItems,
+} from '@/lib/homepageCms';
 
 const CategoryModal = dynamic(() => import('@/components/CategoryModal'), { ssr: false });
 const CustomQuoteStudio = dynamic(() => import('@/components/CustomQuoteStudio'), {
@@ -43,6 +50,35 @@ export default function CategoryDetailClient({
   relatedProducts = [],
 }: ClientProps) {
   const [activeModalProduct, setActiveModalProduct] = useState<PackagingProduct | null>(null);
+  const [liveProducts, setLiveProducts] = useState<PackagingProduct[]>(products);
+
+  useEffect(() => {
+    setLiveProducts(products);
+  }, [products]);
+
+  useEffect(() => {
+    const filter = categoryMeta?.targetFilter || '';
+    if (isSingleProduct || !filter.startsWith('industry:')) return;
+
+    const indKey = filter.slice('industry:'.length);
+    const syncCategoryProducts = () => {
+      const resolved = resolveIndustryStyleItems(getCachedSiteCms());
+      const matched =
+        indKey === 'all'
+          ? resolved
+          : resolved.filter((item) => item.industry === indKey);
+      setLiveProducts(matched.map(toPackagingProduct));
+    };
+
+    syncCategoryProducts();
+    void fetchAndSyncSiteCms().then(() => syncCategoryProducts());
+    window.addEventListener(SITE_CMS_EVENT, syncCategoryProducts);
+    window.addEventListener('storage', syncCategoryProducts);
+    return () => {
+      window.removeEventListener(SITE_CMS_EVENT, syncCategoryProducts);
+      window.removeEventListener('storage', syncCategoryProducts);
+    };
+  }, [isSingleProduct, categoryMeta?.targetFilter]);
 
   // If single product page view
   if (isSingleProduct && product) {
@@ -284,7 +320,7 @@ export default function CategoryDetailClient({
                   href="#catalog-grid"
                   className="px-5 py-3.5 rounded-full border border-slate-300 text-slate-700 font-bold text-xs hover:bg-[#EEF4FF] transition inline-flex items-center justify-center whitespace-nowrap shrink-0"
                 >
-                  Browse {products.length} Box Models &darr;
+                  Browse {liveProducts.length} Box Models &darr;
                 </a>
               </div>
             </div>
@@ -321,13 +357,13 @@ export default function CategoryDetailClient({
             </p>
           </div>
           <span className="text-xs font-mono font-bold text-[#0039A2] bg-[#E6F4FF] border border-[#BAE6FD] px-3 py-1 rounded-full shrink-0 whitespace-nowrap">
-            {products.length} Products Found
+            {liveProducts.length} Products Found
           </span>
         </div>
 
         {/* Full-Width 4-Column Box Models Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 mb-16">
-          {products.map((prod) => (
+          {liveProducts.map((prod) => (
             <div 
               key={prod.id}
               className="bg-white rounded-2xl overflow-hidden border border-slate-200/90 hover:border-[#0058D4]/50 shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col group"

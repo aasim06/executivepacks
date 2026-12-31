@@ -9,10 +9,10 @@ import {
   toPackagingProduct,
 } from '@/data/industryCatalog';
 import {
-  CustomShowcaseCard,
   SITE_CMS_EVENT,
   fetchAndSyncSiteCms,
   getCachedSiteCms,
+  resolveIndustryStyleItems,
 } from '@/lib/homepageCms';
 import type { PackagingProduct } from '@/data/categories';
 import { ArrowUpRight, Check, ChevronRight, Layers, Loader2 } from 'lucide-react';
@@ -24,22 +24,12 @@ export default function IndustryStylesShowcase() {
   const [visibleCount, setVisibleCount] = useState<number>(16);
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
   const [activeProduct, setActiveProduct] = useState<PackagingProduct | null>(null);
-  const [cmsIndustryCards, setCmsIndustryCards] = useState<IndustryStyleItem[]>([]);
+  const [allItems, setAllItems] = useState<IndustryStyleItem[]>(INDUSTRY_STYLE_ITEMS);
   const tagsScrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const mapCard = (c: CustomShowcaseCard): IndustryStyleItem => ({
-      id: c.id,
-      name: c.title,
-      industry: c.category.toLowerCase().replace(/[^a-z0-9-]+/g, '-') || 'retail',
-      industryLabel: c.category || 'Featured Style',
-      image: c.image || '/products/ep/bakery-1.jpg',
-    });
     const syncCards = () => {
-      const custom = (getCachedSiteCms().customCards || [])
-        .filter((c) => c.active && c.placement === 'industry-showcase')
-        .map(mapCard);
-      setCmsIndustryCards(custom);
+      setAllItems(resolveIndustryStyleItems(getCachedSiteCms()));
     };
     syncCards();
     void fetchAndSyncSiteCms().then(() => syncCards());
@@ -50,11 +40,6 @@ export default function IndustryStylesShowcase() {
       window.removeEventListener('storage', syncCards);
     };
   }, []);
-
-  const allItems = useMemo(
-    () => [...cmsIndustryCards, ...INDUSTRY_STYLE_ITEMS],
-    [cmsIndustryCards]
-  );
 
   const filteredItems = useMemo(() => {
     if (selectedIndustry === 'all') return allItems;
@@ -129,7 +114,7 @@ export default function IndustryStylesShowcase() {
                     : 'bg-white text-slate-700 border-slate-200 hover:border-[#0058D4] hover:bg-[#EEF4FF]'
                 }`}
               >
-                All Industries ({INDUSTRY_STYLE_ITEMS.length})
+                All Industries ({allItems.length})
               </button>
 
               {INDUSTRY_CATEGORIES_LIST.map((cat) => {
@@ -234,6 +219,9 @@ function IndustryStyleCard({
           alt={item.name}
           loading={index < 4 ? 'eager' : 'lazy'}
           decoding="async"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = '/products/ep/hanger-1.jpg';
+          }}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300 ease-out"
         />
 

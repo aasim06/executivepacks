@@ -59,8 +59,16 @@ import BaileysTerminal from '@/components/BaileysTerminal';
 import BrandLogo from '@/components/BrandLogo';
 import DielineStudio from '@/components/DielineStudio';
 import AdminSiteCmsPanel from '@/components/AdminSiteCmsPanel';
+import AdminIndustryStylesPanel from '@/components/AdminIndustryStylesPanel';
 import AdminLoginScreen from '@/components/AdminLoginScreen';
-import { uploadAdminMediaFile } from '@/lib/homepageCms';
+import {
+  SITE_CMS_EVENT,
+  fetchAndSyncSiteCms,
+  getCachedSiteCms,
+  resolveIndustryStyleItems,
+  uploadAdminMediaFile,
+} from '@/lib/homepageCms';
+import { INDUSTRY_STYLE_ITEMS } from '@/data/industryCatalog';
 import { B2BOrder, CustomerInquiry, PlatformConfig, AIAgentConfig } from '@/types/admin';
 import { 
   INITIAL_ORDERS, 
@@ -143,10 +151,11 @@ function AdminDashboardWorkspace({
   onLogout: () => void;
 }) {
   // Navigation & View States
-  const [activeTab, setActiveTab] = useState<'overview' | 'orders' | 'pipeline' | 'products' | 'dielines' | 'site-cms' | 'ai-agent' | 'inquiries' | 'baileys' | 'settings'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'orders' | 'pipeline' | 'products' | 'industry-styles' | 'dielines' | 'site-cms' | 'ai-agent' | 'inquiries' | 'baileys' | 'settings'>('overview');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [showNotifications, setShowNotifications] = useState(false);
   const [saveBanner, setSaveBanner] = useState<string | null>(null);
+  const [industryStylesCount, setIndustryStylesCount] = useState<number>(INDUSTRY_STYLE_ITEMS.length);
 
   // Data States
   const [orders, setOrders] = useState<B2BOrder[]>(INITIAL_ORDERS);
@@ -201,6 +210,20 @@ function AdminDashboardWorkspace({
     } catch (e) {
       console.error('Error loading admin store from localStorage:', e);
     }
+
+    const syncIndustryCount = () => {
+      setIndustryStylesCount(resolveIndustryStyleItems(getCachedSiteCms()).length);
+    };
+    syncIndustryCount();
+    void fetchAndSyncSiteCms().then((loaded) => {
+      setIndustryStylesCount(resolveIndustryStyleItems(loaded).length);
+    });
+    window.addEventListener(SITE_CMS_EVENT, syncIndustryCount);
+    window.addEventListener('storage', syncIndustryCount);
+    return () => {
+      window.removeEventListener(SITE_CMS_EVENT, syncIndustryCount);
+      window.removeEventListener('storage', syncIndustryCount);
+    };
   }, []);
 
   // Copy helper
@@ -531,6 +554,23 @@ function AdminDashboardWorkspace({
                   </div>
                   <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
                     {products.length}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => setActiveTab('industry-styles')}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition text-left whitespace-nowrap ${
+                    activeTab === 'industry-styles'
+                      ? 'bg-[#EFF6FF] text-[#011C6B] border border-[#BFDBFE] font-bold shadow-xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Layers className={`w-4 h-4 ${activeTab === 'industry-styles' ? 'text-[#0058D4]' : 'text-slate-400'}`} />
+                    <span>Industry Styles</span>
+                  </div>
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                    {industryStylesCount}
                   </span>
                 </button>
 
@@ -1600,6 +1640,13 @@ function AdminDashboardWorkspace({
               </div>
 
             </div>
+          )}
+
+          {/* =========================================================================
+              TAB: INDUSTRY PACKAGING REFERENCE STYLES MANAGER
+             ========================================================================= */}
+          {activeTab === 'industry-styles' && (
+            <AdminIndustryStylesPanel onToast={flashToast} />
           )}
 
           {/* =========================================================================

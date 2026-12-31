@@ -1,3 +1,9 @@
+import {
+  INDUSTRY_CATEGORIES_LIST,
+  INDUSTRY_STYLE_ITEMS,
+  IndustryStyleItem,
+} from '@/data/industryCatalog';
+
 export interface HeroCardOverride {
   id: 'gable-box' | 'rigid-box' | 'hexagon-box' | 'sleeve-box';
   name: string;
@@ -43,6 +49,9 @@ export interface SiteCmsData {
   heroCards: HeroCardOverride[];
   customCards: CustomShowcaseCard[];
   sectionMedia: SectionMediaOverride;
+  industryAdded?: IndustryStyleItem[];
+  industryEdited?: Record<string, IndustryStyleItem>;
+  industryDeletedIds?: string[];
   updatedAt: string;
 }
 
@@ -99,6 +108,9 @@ export const DEFAULT_SITE_CMS: SiteCmsData = {
     aboutSectionImage: '',
     aboutSectionCaption: 'Executive Packs Lahore Manufacturing Floor — Heidelberg Presses & CAD Die Cutting',
   },
+  industryAdded: [],
+  industryEdited: {},
+  industryDeletedIds: [],
   updatedAt: '',
 };
 
@@ -191,13 +203,79 @@ export function normalizeSiteCms(raw?: Partial<SiteCmsData> | null): SiteCmsData
     ...DEFAULT_SITE_CMS.sectionMedia,
     ...(raw?.sectionMedia || {}),
   };
+  const industryAdded = Array.isArray(raw?.industryAdded)
+    ? raw.industryAdded.filter((item): item is IndustryStyleItem => Boolean(item && item.id && item.name))
+    : [];
+  const industryEdited =
+    raw?.industryEdited && typeof raw.industryEdited === 'object' && !Array.isArray(raw.industryEdited)
+      ? (raw.industryEdited as Record<string, IndustryStyleItem>)
+      : {};
+  const industryDeletedIds = Array.isArray(raw?.industryDeletedIds)
+    ? raw.industryDeletedIds.filter((id): id is string => typeof id === 'string')
+    : [];
 
   return {
     heroCards,
     customCards,
     sectionMedia,
+    industryAdded,
+    industryEdited,
+    industryDeletedIds,
     updatedAt: raw?.updatedAt || '',
   };
+}
+
+export function normalizeIndustryCategory(rawCategory: string): { id: string; label: string } {
+  const cleaned = (rawCategory || '').trim();
+  const slug = cleaned.toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+  const matched = INDUSTRY_CATEGORIES_LIST.find(
+    (c) => c.id === slug || c.label.toLowerCase() === cleaned.toLowerCase()
+  );
+  if (matched) return { id: matched.id, label: matched.label };
+  return {
+    id: slug || 'retail',
+    label: cleaned || 'Retail',
+  };
+}
+
+/**
+ * Resolves the complete list of Industry Packaging Reference Styles by combining
+ * custom CMS cards, admin-added items, edited overrides, and deleted ID exclusions.
+ */
+export function resolveIndustryStyleItems(cms: SiteCmsData): IndustryStyleItem[] {
+  const deletedSet = new Set(cms.industryDeletedIds || []);
+  const editedMap = cms.industryEdited || {};
+  const seen = new Set<string>();
+  const result: IndustryStyleItem[] = [];
+
+  const pushIfVisible = (rawItem: IndustryStyleItem) => {
+    if (!rawItem?.id || deletedSet.has(rawItem.id) || seen.has(rawItem.id)) return;
+    seen.add(rawItem.id);
+    const override = editedMap[rawItem.id];
+    result.push(override ? { ...rawItem, ...override, id: rawItem.id } : rawItem);
+  };
+
+  for (const item of cms.industryAdded || []) {
+    pushIfVisible(item);
+  }
+
+  for (const c of cms.customCards || []) {
+    if (!c.active || c.placement !== 'industry-showcase') continue;
+    const cat = normalizeIndustryCategory(c.category);
+    pushIfVisible({
+      id: c.id,
+      name: c.title,
+      industry: cat.id,
+      industryLabel: cat.label,
+      image: c.image || '/products/ep/bakery-1.jpg',
+    });
+  }
+
+  for (const item of INDUSTRY_STYLE_ITEMS) {
+    pushIfVisible(item);
+  }
+
+  return result;
 }
 
 let inflightCmsSync: Promise<SiteCmsData> | null = null;

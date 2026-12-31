@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { PACKAGING_PRODUCTS, PackagingProduct } from '@/data/categories';
-import { INDUSTRY_STYLE_ITEMS, toPackagingProduct } from '@/data/industryCatalog';
+import { toPackagingProduct } from '@/data/industryCatalog';
+import { getServerIndustryStyleItems } from '@/lib/serverSiteCms';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL, buildBreadcrumbJsonLd, buildProductJsonLd } from '@/lib/seo';
 import { ArrowLeft, ArrowRight, Check, Clock, MessageCircle, Ruler, ShieldCheck } from 'lucide-react';
@@ -15,7 +16,7 @@ function findPackagingProductById(rawId: string): PackagingProduct | null {
   const directMatch = PACKAGING_PRODUCTS.find((p) => p.id === decodedId);
   if (directMatch) return directMatch;
 
-  const industryMatch = INDUSTRY_STYLE_ITEMS.find((item) => item.id === decodedId);
+  const industryMatch = getServerIndustryStyleItems().find((item) => item.id === decodedId);
   if (industryMatch) return toPackagingProduct(industryMatch);
 
   return null;
